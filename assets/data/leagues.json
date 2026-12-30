@@ -1,0 +1,10 @@
+[
+{"id":"ENG_1","name":"Premier League","clubIds":["ENG-ARS","ENG-AVL","ENG-BOU","ENG-BRE","ENG-BHA","ENG-CHE","ENG-COV","ENG-CRY","ENG-EVE","ENG-FUL","ENG-HUL","ENG-IPS","ENG-LEE","ENG-LIV","ENG-MCI","ENG-MUN","ENG-NEW","ENG-NFO","ENG-SUN","ENG-TOT"]},
+{"id":"ESP_1","name":"La Liga","clubIds":["ESP-ALA","ESP-ATH","ESP-ATM","ESP-BAR","ESP-BET","ESP-CEL","ESP-DEP","ESP-ELC","ESP-ESP","ESP-GET","ESP-LEV","ESP-MAL","ESP-OSA","ESP-RAC","ESP-RAY","ESP-RMA","ESP-RSO","ESP-SEV","ESP-VAL","ESP-VIL"]},
+{"id":"ITA_1","name":"Serie A","clubIds":["ITA-ATA","ITA-BOL","ITA-CAG","ITA-COM","ITA-FIO","ITA-FRO","ITA-GEN","ITA-INT","ITA-JUV","ITA-LAZ","ITA-LEC","ITA-MIL","ITA-MON","ITA-NAP","ITA-PAR","ITA-ROM","ITA-SAS","ITA-TOR","ITA-UDI","ITA-VEN"]},
+{"id":"FRA_1","name":"Ligue 1","clubIds":["FRA-ANG","FRA-AUX","FRA-BRE","FRA-HAC","FRA-LEM","FRA-RCL","FRA-LIL","FRA-LOR","FRA-LYO","FRA-OM","FRA-ASM","FRA-NIC","FRA-PFC","FRA-PSG","FRA-REN","FRA-STR","FRA-TOU","FRA-TRO","IRN-NAS","IRN-MSB"]},
+{"id":"GER_1","name":"Bundesliga","clubIds":["GER-AUG","GER-B04","GER-BAY","GER-BVB","GER-BMG","GER-SGE","GER-ELV","GER-SCF","GER-HSV","GER-TSG","GER-KOL","GER-RBL","GER-M05","GER-PAD","GER-S04","GER-VFB","GER-UNI","GER-SVW"]},
+{"id":"POR_1","name":"Primeira Liga","clubIds":["POR-ACV","POR-ALV","POR-ARO","POR-BEN","POR-CAS","POR-EST","POR-EAM","POR-FAM","POR-GIL","POR-MAR","POR-MOR","POR-NAC","POR-POR","POR-RIO","POR-SAN","POR-BRA","POR-SCP","POR-VIT"]},
+{"id":"NED_1","name":"Eredivisie","clubIds":["NED-ADO","NED-AJA","NED-AZ","NED-CAM","NED-EXC","NED-FEY","NED-FOR","NED-GAE","NED-GRO","NED-HEE","NED-NEC","NED-PEC","NED-PSV","NED-SPA","NED-TEL","NED-TWE","NED-UTR","NED-WIL"]},
+{"id":"IRN_1","name":"Persian Gulf Pro League","clubIds":["IRN-EST","IRN-PER","IRN-SEP","IRN-TRA","IRN-FOO","IRN-KHO","IRN-ALU","IRN-FAJ","IRN-GOL","IRN-CHA","IRN-PAY","IRN-ZOB","IRN-EKH","IRN-SAN","IRN-SHA","IRN-MAL"]}
+]
