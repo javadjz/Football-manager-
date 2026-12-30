@@ -1,0 +1,702 @@
+[
+  {
+    "countryId": "IRN",
+    "regionBucket": "IRN_WEST_ASIA",
+    "firstNames": [
+      "Taha",
+      "Arman",
+      "Ali"
+    ],
+    "lastNames": [
+      "Rahimi",
+      "Karimi",
+      "Ahmadi"
+    ]
+  },
+  {
+    "countryId": "TUR",
+    "regionBucket": "IRN_WEST_ASIA",
+    "firstNames": [
+      "Emir",
+      "Kerem",
+      "Arda"
+    ],
+    "lastNames": [
+      "Yilmaz",
+      "Kaya",
+      "Demir"
+    ]
+  },
+  {
+    "countryId": "IRQ",
+    "regionBucket": "IRN_WEST_ASIA",
+    "firstNames": [
+      "Ali",
+      "Omar",
+      "Hassan"
+    ],
+    "lastNames": [
+      "Abbas",
+      "Salman",
+      "Hussein"
+    ]
+  },
+  {
+    "countryId": "KSA",
+    "regionBucket": "IRN_WEST_ASIA",
+    "firstNames": [
+      "Faisal",
+      "Saud",
+      "Abdullah"
+    ],
+    "lastNames": [
+      "Alharbi",
+      "Alqahtani",
+      "Alotaibi"
+    ]
+  },
+  {
+    "countryId": "UZB",
+    "regionBucket": "IRN_WEST_ASIA",
+    "firstNames": [
+      "Aziz",
+      "Bekzod",
+      "Sardor"
+    ],
+    "lastNames": [
+      "Karimov",
+      "Rahimov",
+      "Ismoilov"
+    ]
+  },
+  {
+    "countryId": "MAR",
+    "regionBucket": "NORTH_AFRICA",
+    "firstNames": [
+      "Youssef",
+      "Hamza",
+      "Amine"
+    ],
+    "lastNames": [
+      "Amrani",
+      "Idrissi",
+      "El Fassi"
+    ]
+  },
+  {
+    "countryId": "ALG",
+    "regionBucket": "NORTH_AFRICA",
+    "firstNames": [
+      "Rayan",
+      "Anis",
+      "Mehdi"
+    ],
+    "lastNames": [
+      "Benali",
+      "Belhadj",
+      "Brahimi"
+    ]
+  },
+  {
+    "countryId": "TUN",
+    "regionBucket": "NORTH_AFRICA",
+    "firstNames": [
+      "Anis",
+      "Yassine",
+      "Malek"
+    ],
+    "lastNames": [
+      "Trabelsi",
+      "Ayari",
+      "Haddad"
+    ]
+  },
+  {
+    "countryId": "EGY",
+    "regionBucket": "NORTH_AFRICA",
+    "firstNames": [
+      "Omar",
+      "Mostafa",
+      "Ahmed"
+    ],
+    "lastNames": [
+      "Hassan",
+      "Ibrahim",
+      "Farouk"
+    ]
+  },
+  {
+    "countryId": "NGA",
+    "regionBucket": "WEST_AFRICA",
+    "firstNames": [
+      "Chidi",
+      "Emeka",
+      "Tunde"
+    ],
+    "lastNames": [
+      "Okafor",
+      "Adeyemi",
+      "Balogun"
+    ]
+  },
+  {
+    "countryId": "SEN",
+    "regionBucket": "WEST_AFRICA",
+    "firstNames": [
+      "Mamadou",
+      "Ibrahima",
+      "Ousmane"
+    ],
+    "lastNames": [
+      "Diop",
+      "Ndiaye",
+      "Fall"
+    ]
+  },
+  {
+    "countryId": "GHA",
+    "regionBucket": "WEST_AFRICA",
+    "firstNames": [
+      "Kwame",
+      "Kofi",
+      "Kojo"
+    ],
+    "lastNames": [
+      "Mensah",
+      "Owusu",
+      "Boateng"
+    ]
+  },
+  {
+    "countryId": "CIV",
+    "regionBucket": "WEST_AFRICA",
+    "firstNames": [
+      "Kouadio",
+      "Yao",
+      "Serge"
+    ],
+    "lastNames": [
+      "Konan",
+      "Traore",
+      "Kouassi"
+    ]
+  },
+  {
+    "countryId": "MLI",
+    "regionBucket": "WEST_AFRICA",
+    "firstNames": [
+      "Moussa",
+      "Amadou",
+      "Adama"
+    ],
+    "lastNames": [
+      "Coulibaly",
+      "Keita",
+      "Diakite"
+    ]
+  },
+  {
+    "countryId": "CMR",
+    "regionBucket": "CENTRAL_SOUTH_AFRICA",
+    "firstNames": [
+      "Joel",
+      "Samuel",
+      "Eric"
+    ],
+    "lastNames": [
+      "Mbarga",
+      "Ngono",
+      "Fotso"
+    ]
+  },
+  {
+    "countryId": "COD",
+    "regionBucket": "CENTRAL_SOUTH_AFRICA",
+    "firstNames": [
+      "Junior",
+      "Patrick",
+      "Daniel"
+    ],
+    "lastNames": [
+      "Mbala",
+      "Kabongo",
+      "Ilunga"
+    ]
+  },
+  {
+    "countryId": "RSA",
+    "regionBucket": "CENTRAL_SOUTH_AFRICA",
+    "firstNames": [
+      "Thabo",
+      "Sipho",
+      "Lwazi"
+    ],
+    "lastNames": [
+      "Dlamini",
+      "Nkosi",
+      "Mokoena"
+    ]
+  },
+  {
+    "countryId": "ESP",
+    "regionBucket": "MEDITERRANEAN_EUR",
+    "firstNames": [
+      "Hugo",
+      "Adrian",
+      "Diego"
+    ],
+    "lastNames": [
+      "Navarro",
+      "Ruiz",
+      "Romero"
+    ]
+  },
+  {
+    "countryId": "ITA",
+    "regionBucket": "MEDITERRANEAN_EUR",
+    "firstNames": [
+      "Luca",
+      "Matteo",
+      "Marco"
+    ],
+    "lastNames": [
+      "Ricci",
+      "Marino",
+      "Rossi"
+    ]
+  },
+  {
+    "countryId": "POR",
+    "regionBucket": "MEDITERRANEAN_EUR",
+    "firstNames": [
+      "Tiago",
+      "Joao",
+      "Diogo"
+    ],
+    "lastNames": [
+      "Silva",
+      "Costa",
+      "Rocha"
+    ]
+  },
+  {
+    "countryId": "GRE",
+    "regionBucket": "MEDITERRANEAN_EUR",
+    "firstNames": [
+      "Nikos",
+      "Dimitris",
+      "Andreas"
+    ],
+    "lastNames": [
+      "Papadopoulos",
+      "Georgiou",
+      "Ioannou"
+    ]
+  },
+  {
+    "countryId": "ENG",
+    "regionBucket": "WESTERN_CENTRAL_EUR",
+    "firstNames": [
+      "Oliver",
+      "Jack",
+      "Harry"
+    ],
+    "lastNames": [
+      "Walker",
+      "Clarke",
+      "Bennett"
+    ]
+  },
+  {
+    "countryId": "FRA",
+    "regionBucket": "WESTERN_CENTRAL_EUR",
+    "firstNames": [
+      "Louis",
+      "Hugo",
+      "Theo"
+    ],
+    "lastNames": [
+      "Laurent",
+      "Moreau",
+      "Bernard"
+    ]
+  },
+  {
+    "countryId": "GER",
+    "regionBucket": "WESTERN_CENTRAL_EUR",
+    "firstNames": [
+      "Jonas",
+      "Lukas",
+      "Felix"
+    ],
+    "lastNames": [
+      "Schmidt",
+      "Weber",
+      "Hoffmann"
+    ]
+  },
+  {
+    "countryId": "NED",
+    "regionBucket": "WESTERN_CENTRAL_EUR",
+    "firstNames": [
+      "Daan",
+      "Sem",
+      "Thijs"
+    ],
+    "lastNames": [
+      "De Jong",
+      "Bakker",
+      "Visser"
+    ]
+  },
+  {
+    "countryId": "BEL",
+    "regionBucket": "WESTERN_CENTRAL_EUR",
+    "firstNames": [
+      "Noah",
+      "Arthur",
+      "Lucas"
+    ],
+    "lastNames": [
+      "Peeters",
+      "Janssens",
+      "Maes"
+    ]
+  },
+  {
+    "countryId": "SUI",
+    "regionBucket": "WESTERN_CENTRAL_EUR",
+    "firstNames": [
+      "Levin",
+      "Noah",
+      "Luca"
+    ],
+    "lastNames": [
+      "Meier",
+      "Keller",
+      "Fischer"
+    ]
+  },
+  {
+    "countryId": "AUT",
+    "regionBucket": "WESTERN_CENTRAL_EUR",
+    "firstNames": [
+      "Paul",
+      "David",
+      "Julian"
+    ],
+    "lastNames": [
+      "Berger",
+      "Gruber",
+      "Huber"
+    ]
+  },
+  {
+    "countryId": "NOR",
+    "regionBucket": "NORDIC_NORTH_EUR",
+    "firstNames": [
+      "Emil",
+      "Henrik",
+      "Jonas"
+    ],
+    "lastNames": [
+      "Hansen",
+      "Berg",
+      "Larsen"
+    ]
+  },
+  {
+    "countryId": "SWE",
+    "regionBucket": "NORDIC_NORTH_EUR",
+    "firstNames": [
+      "Erik",
+      "Anton",
+      "Oscar"
+    ],
+    "lastNames": [
+      "Andersson",
+      "Lindberg",
+      "Johansson"
+    ]
+  },
+  {
+    "countryId": "DEN",
+    "regionBucket": "NORDIC_NORTH_EUR",
+    "firstNames": [
+      "Mikkel",
+      "Oliver",
+      "Emil"
+    ],
+    "lastNames": [
+      "Jensen",
+      "Nielsen",
+      "Larsen"
+    ]
+  },
+  {
+    "countryId": "FIN",
+    "regionBucket": "NORDIC_NORTH_EUR",
+    "firstNames": [
+      "Eeli",
+      "Onni",
+      "Mikko"
+    ],
+    "lastNames": [
+      "Virtanen",
+      "Korhonen",
+      "Nieminen"
+    ]
+  },
+  {
+    "countryId": "CRO",
+    "regionBucket": "EASTERN_EUR_BALKANS",
+    "firstNames": [
+      "Luka",
+      "Ivan",
+      "Marko"
+    ],
+    "lastNames": [
+      "Kovac",
+      "Horvat",
+      "Babic"
+    ]
+  },
+  {
+    "countryId": "SRB",
+    "regionBucket": "EASTERN_EUR_BALKANS",
+    "firstNames": [
+      "Nikola",
+      "Stefan",
+      "Marko"
+    ],
+    "lastNames": [
+      "Jovanovic",
+      "Petrovic",
+      "Nikolic"
+    ]
+  },
+  {
+    "countryId": "POL",
+    "regionBucket": "EASTERN_EUR_BALKANS",
+    "firstNames": [
+      "Jakub",
+      "Adam",
+      "Filip"
+    ],
+    "lastNames": [
+      "Nowak",
+      "Kowalski",
+      "Zielinski"
+    ]
+  },
+  {
+    "countryId": "UKR",
+    "regionBucket": "EASTERN_EUR_BALKANS",
+    "firstNames": [
+      "Andrii",
+      "Mykola",
+      "Danylo"
+    ],
+    "lastNames": [
+      "Shevchenko",
+      "Melnyk",
+      "Koval"
+    ]
+  },
+  {
+    "countryId": "CZE",
+    "regionBucket": "EASTERN_EUR_BALKANS",
+    "firstNames": [
+      "Jan",
+      "Jakub",
+      "Tomas"
+    ],
+    "lastNames": [
+      "Novak",
+      "Svoboda",
+      "Dvorak"
+    ]
+  },
+  {
+    "countryId": "ROU",
+    "regionBucket": "EASTERN_EUR_BALKANS",
+    "firstNames": [
+      "Andrei",
+      "David",
+      "Mihai"
+    ],
+    "lastNames": [
+      "Popescu",
+      "Ionescu",
+      "Dumitru"
+    ]
+  },
+  {
+    "countryId": "ARG",
+    "regionBucket": "SOUTHERN_CONE_LATAM",
+    "firstNames": [
+      "Mateo",
+      "Santiago",
+      "Thiago"
+    ],
+    "lastNames": [
+      "Romero",
+      "Acosta",
+      "Medina"
+    ]
+  },
+  {
+    "countryId": "URU",
+    "regionBucket": "SOUTHERN_CONE_LATAM",
+    "firstNames": [
+      "Facundo",
+      "Martin",
+      "Bruno"
+    ],
+    "lastNames": [
+      "Pereira",
+      "Suarez",
+      "Cabrera"
+    ]
+  },
+  {
+    "countryId": "PAR",
+    "regionBucket": "SOUTHERN_CONE_LATAM",
+    "firstNames": [
+      "Diego",
+      "Miguel",
+      "Angel"
+    ],
+    "lastNames": [
+      "Benitez",
+      "Vera",
+      "Ortiz"
+    ]
+  },
+  {
+    "countryId": "BRA",
+    "regionBucket": "BRA_AFRO_MIXED_LATAM",
+    "firstNames": [
+      "Lucas",
+      "Joao",
+      "Pedro"
+    ],
+    "lastNames": [
+      "Silva",
+      "Santos",
+      "Oliveira"
+    ]
+  },
+  {
+    "countryId": "COL",
+    "regionBucket": "BRA_AFRO_MIXED_LATAM",
+    "firstNames": [
+      "Santiago",
+      "Juan",
+      "Andres"
+    ],
+    "lastNames": [
+      "Rojas",
+      "Castro",
+      "Moreno"
+    ]
+  },
+  {
+    "countryId": "ECU",
+    "regionBucket": "BRA_AFRO_MIXED_LATAM",
+    "firstNames": [
+      "Jose",
+      "Matias",
+      "Kevin"
+    ],
+    "lastNames": [
+      "Caicedo",
+      "Valencia",
+      "Mendoza"
+    ]
+  },
+  {
+    "countryId": "VEN",
+    "regionBucket": "BRA_AFRO_MIXED_LATAM",
+    "firstNames": [
+      "Diego",
+      "Samuel",
+      "Daniel"
+    ],
+    "lastNames": [
+      "Rodriguez",
+      "Mendoza",
+      "Vargas"
+    ]
+  },
+  {
+    "countryId": "MEX",
+    "regionBucket": "ANDEAN_MESO_AM",
+    "firstNames": [
+      "Santiago",
+      "Emiliano",
+      "Diego"
+    ],
+    "lastNames": [
+      "Hernandez",
+      "Garcia",
+      "Lopez"
+    ]
+  },
+  {
+    "countryId": "CHI",
+    "regionBucket": "ANDEAN_MESO_AM",
+    "firstNames": [
+      "Matias",
+      "Benjamin",
+      "Maximiliano"
+    ],
+    "lastNames": [
+      "Rojas",
+      "Soto",
+      "Munoz"
+    ]
+  },
+  {
+    "countryId": "PER",
+    "regionBucket": "ANDEAN_MESO_AM",
+    "firstNames": [
+      "Diego",
+      "Alonso",
+      "Matias"
+    ],
+    "lastNames": [
+      "Quispe",
+      "Flores",
+      "Castillo"
+    ]
+  },
+  {
+    "countryId": "JPN",
+    "regionBucket": "EAST_ASIA",
+    "firstNames": [
+      "Haruto",
+      "Yuto",
+      "Sota"
+    ],
+    "lastNames": [
+      "Sato",
+      "Tanaka",
+      "Takahashi"
+    ]
+  },
+  {
+    "countryId": "KOR",
+    "regionBucket": "EAST_ASIA",
+    "firstNames": [
+      "Minjun",
+      "Jiho",
+      "Seojun"
+    ],
+    "lastNames": [
+      "Kim",
+      "Lee",
+      "Park"
+    ]
+  }
+]
