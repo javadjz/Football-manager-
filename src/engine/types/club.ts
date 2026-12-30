@@ -1,5 +1,5 @@
 import type {
-  AutoTriageMode, CampTier, LeagueId, RegionBucket, SlotType,
+  AutoTriageMode, CampTier, LeagueId, RegionBucket,
   TrainingMode, TravelTier,
 } from './enums';
 import type { SkillCategory } from './player';
@@ -34,11 +34,15 @@ export interface StaffSettings {
 export interface ScoutMission {
   id: string;
   regionBucket: RegionBucket;
-  lockedSlot: SlotType;
+  countryCode: string;
+  lockedSlot: boolean;
+  slotIndex: number;
   startedDayIndex: number;
   completionDayIndex: number;
   /** Committed scouting cost in millions of euros. */
   cost: number;
+  restrictedPaid: number;
+  cashPaid: number;
 }
 
 export interface OpexPolicies {

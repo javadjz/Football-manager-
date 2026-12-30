@@ -1,0 +1,88 @@
+import { SCOUTING_LEVELS } from '../config/staff';
+import { spendFromScoutingBudget } from '../math/opex';
+import { hashString } from '../rng';
+import type { Club, ScoutMission, StaffDepartment, StaffLevel } from '../types/club';
+import type { Player } from '../types/player';
+import type { WorldState } from '../types/world';
+import { countSquadGoalkeepers, markRecentlySigned, MIN_GOALKEEPERS, SQUAD_MAX } from './squadGuards';
+import { getCareerAbsoluteDay } from './transfersLoans';
+
+export const SCOUT_MISSION_COST = 0.20;
+export const SCOUT_MISSION_DAYS = 14;
+export const SCOUT_EXHAUSTED_REFUND_RATE = 0.75;
+export const LOCKED_MISSION_REFUND_RATE = 0.50;
+
+type MissionStartResult =
+  | {ok:true;state:WorldState;missionId:string}
+  | {ok:false;state:WorldState;reason:'unknown_club'|'unknown_country'|'slots_full'|'insufficient_budget'|'pool_exhausted'};
+
+function refund(club: Club, restrictedPaid: number, cashPaid: number, fraction: number): Club {
+  return {...club,restrictedScoutingBudget:club.restrictedScoutingBudget+restrictedPaid*fraction,cash:club.cash+cashPaid*fraction};
+}
+export function startScoutMission(club: Club,countryCode: string,state: WorldState): MissionStartResult {
+  const current=state.clubs[club.id];
+  if(!current)return {ok:false,state,reason:'unknown_club'};
+  const country=state.scoutCountries[countryCode];
+  if(!country)return {ok:false,state,reason:'unknown_country'};
+  const slots=SCOUTING_LEVELS[current.staffLevels.scouting].concurrentSlots;
+  const occupied=new Set(current.activeScoutMissions.map(m=>m.slotIndex));
+  let slotIndex=0;
+  while(slotIndex<slots&&occupied.has(slotIndex))slotIndex++;
+  if(slotIndex>=slots)return {ok:false,state,reason:'slots_full'};
+  const spend=spendFromScoutingBudget(current,SCOUT_MISSION_COST);
+  if(!spend.success)return {ok:false,state,reason:'insufficient_budget'};
+  const available=state.scoutPoolIds.some(id=>state.players[id]?.nationality===countryCode&&!country.scoutedPlayerIds.includes(id));
+  if(!available){
+    const refunded=refund(spend.club,spend.paidFromRestricted,spend.paidFromCash,SCOUT_EXHAUSTED_REFUND_RATE);
+    return {ok:false,state:{...state,clubs:{...state.clubs,[club.id]:refunded}},reason:'pool_exhausted'};
+  }
+  const day=getCareerAbsoluteDay(state);
+  const baseId='scout:'+hashString(state.careerSeed,club.id,countryCode,day,slotIndex);
+  let id=baseId, suffix=1;
+  while(current.activeScoutMissions.some(m=>m.id===id))id=baseId+':'+suffix++;
+  const mission: ScoutMission={id,countryCode,regionBucket:country.regionBucket,lockedSlot:false,slotIndex,
+    startedDayIndex:day,completionDayIndex:day+SCOUT_MISSION_DAYS,cost:SCOUT_MISSION_COST,
+    restrictedPaid:spend.paidFromRestricted,cashPaid:spend.paidFromCash};
+  return {ok:true,missionId:id,state:{...state,clubs:{...state.clubs,[club.id]:{...spend.club,activeScoutMissions:[...current.activeScoutMissions,mission]}}}};
+}
+
+/** Downgrades are immediate, with no build-cost refund. Existing missions retain their completion day. */
+export function downgradeStaffLevel(club: Club,dept: StaffDepartment,newLvl: StaffLevel): Club {
+  if(newLvl>=club.staffLevels[dept]||newLvl<1)throw new RangeError('Must choose a lower staff level');
+  const staffLevels={...club.staffLevels,[dept]:newLvl};
+  if(dept!=='scouting')return {...club,staffLevels};
+  const slots=SCOUTING_LEVELS[newLvl].concurrentSlots;
+  const ordered=[...club.activeScoutMissions].sort((a,b)=>a.slotIndex-b.slotIndex||a.startedDayIndex-b.startedDayIndex||(a.id<b.id?-1:a.id>b.id?1:0));
+  return {...club,staffLevels,activeScoutMissions:ordered.map((m,slotIndex)=>({...m,slotIndex,lockedSlot:slotIndex>=slots}))};
+}
+export function cancelLockedMission(club: Club,missionId: string,absoluteDayIndex: number): {club:Club; refund:number; cancelled:boolean} {
+  const mission=club.activeScoutMissions.find(m=>m.id===missionId&&m.lockedSlot);
+  if(!mission)return {club,refund:0,cancelled:false};
+  const duration=mission.completionDayIndex-mission.startedDayIndex;
+  if(duration<=0)throw new Error('Invalid mission duration');
+  const remaining=Math.max(0,Math.min(duration,mission.completionDayIndex-absoluteDayIndex));
+  const fraction=LOCKED_MISSION_REFUND_RATE*remaining/duration;
+  const updated=refund(club,mission.restrictedPaid,mission.cashPaid,fraction);
+  return {club:{...updated,activeScoutMissions:club.activeScoutMissions.filter(m=>m.id!==missionId)},refund:mission.cost*fraction,cancelled:true};
+}
+export function revealScoutedPlayer(player: Player): Player {
+  return {...player,portrait:{...player.portrait,isPortraitRevealed:true,
+    portraitCatalogId:player.portrait.portraitType==='fictional'?'fictional:'+player.id:player.portrait.portraitCatalogId??'real:'+player.id}};
+}
+export function getAcademyPromotionQueue(club: Club,players: Readonly<Record<string,Player>>): string[] {
+  return [...new Set(club.academyIds)].filter(id=>(players[id]?.age??0)>=21).sort();
+}
+export function resolveAcademyDecision(state: WorldState,clubId:string,playerId:string,decision:'promote'|'release'): WorldState {
+  const club=state.clubs[clubId],player=state.players[playerId];
+  if(!club||!player||!club.academyIds.includes(playerId)||player.age<21)throw new Error('Player is not in mandatory academy queue');
+  const academyIds=club.academyIds.filter(id=>id!==playerId);
+  if(decision==='promote'){
+    const crisis=player.primaryPosition==='GK'&&countSquadGoalkeepers(club,state.players)<MIN_GOALKEEPERS;
+    if(club.squadIds.length>=SQUAD_MAX||((club.cash<0||club.debtSeasons>0)&&!crisis))throw new Error('Promotion blocked by squad cap or debt');
+    const promoted=markRecentlySigned({...player,clubId},getCareerAbsoluteDay(state));
+    return {...state,clubs:{...state.clubs,[clubId]:{...club,academyIds,squadIds:[...club.squadIds,playerId]}},players:{...state.players,[playerId]:promoted}};
+  }
+  const entry={playerId,releasedDayIndex:state.calendar.dayIndex,releasedSeason:state.calendar.season};
+  return {...state,clubs:{...state.clubs,[clubId]:{...club,academyIds}},players:{...state.players,[playerId]:{...player,clubId:null}},
+    freeAgentIds:[...state.freeAgentIds,playerId],freeAgents:{...state.freeAgents,[playerId]:entry}};
+}
