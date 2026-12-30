@@ -1,0 +1,2179 @@
+{
+  "dataSeason": 2026,
+  "templateOnly": true,
+  "note": "Review placeholder IDs before generating additional league slices. Active leagues.json and clubs.json remain authoritative.",
+  "leagues": [
+    {
+      "id": "ENG_1",
+      "name": "Premier League",
+      "proposedLeagueId": "ENG_1",
+      "requiresConfirmation": false,
+      "clubCount": 20,
+      "clubs": [
+        {
+          "id": "ENG-ARS",
+          "name": "Arsenal",
+          "shortName": "ARS",
+          "leagueId": "ENG_1",
+          "rep": 94,
+          "stadiumLevel": 7,
+          "colors": {
+            "primary": "#CE142E",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "ENG-AVL",
+          "name": "Aston Villa",
+          "shortName": "AVL",
+          "leagueId": "ENG_1",
+          "rep": 83,
+          "stadiumLevel": 6,
+          "colors": {
+            "primary": "#6F2759",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "ENG-BOU",
+          "name": "Bournemouth",
+          "shortName": "BOU",
+          "leagueId": "ENG_1",
+          "rep": 75,
+          "stadiumLevel": 6,
+          "colors": {
+            "primary": "#CE142E",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "ENG-BRE",
+          "name": "Brentford",
+          "shortName": "BRE",
+          "leagueId": "ENG_1",
+          "rep": 73,
+          "stadiumLevel": 5,
+          "colors": {
+            "primary": "#CE142E",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "ENG-BHA",
+          "name": "Brighton & Hove Albion",
+          "shortName": "BHA",
+          "leagueId": "ENG_1",
+          "rep": 77,
+          "stadiumLevel": 6,
+          "colors": {
+            "primary": "#143BAC",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "ENG-CHE",
+          "name": "Chelsea",
+          "shortName": "CHE",
+          "leagueId": "ENG_1",
+          "rep": 88,
+          "stadiumLevel": 7,
+          "colors": {
+            "primary": "#143BAC",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "ENG-COV",
+          "name": "Coventry City",
+          "shortName": "COV",
+          "leagueId": "ENG_1",
+          "rep": 58,
+          "stadiumLevel": 4,
+          "colors": {
+            "primary": "#67B9EE",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "ENG-CRY",
+          "name": "Crystal Palace",
+          "shortName": "CRY",
+          "leagueId": "ENG_1",
+          "rep": 79,
+          "stadiumLevel": 6,
+          "colors": {
+            "primary": "#143BAC",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "ENG-EVE",
+          "name": "Everton",
+          "shortName": "EVE",
+          "leagueId": "ENG_1",
+          "rep": 76,
+          "stadiumLevel": 6,
+          "colors": {
+            "primary": "#143BAC",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "ENG-FUL",
+          "name": "Fulham",
+          "shortName": "FUL",
+          "leagueId": "ENG_1",
+          "rep": 74,
+          "stadiumLevel": 5,
+          "colors": {
+            "primary": "#F5F5F5",
+            "secondary": "#171722"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "ENG-HUL",
+          "name": "Hull City",
+          "shortName": "HUL",
+          "leagueId": "ENG_1",
+          "rep": 55,
+          "stadiumLevel": 4,
+          "colors": {
+            "primary": "#F67918",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "ENG-IPS",
+          "name": "Ipswich Town",
+          "shortName": "IPS",
+          "leagueId": "ENG_1",
+          "rep": 61,
+          "stadiumLevel": 4,
+          "colors": {
+            "primary": "#143BAC",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "ENG-LEE",
+          "name": "Leeds United",
+          "shortName": "LEE",
+          "leagueId": "ENG_1",
+          "rep": 71,
+          "stadiumLevel": 5,
+          "colors": {
+            "primary": "#F5F5F5",
+            "secondary": "#171722"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "ENG-LIV",
+          "name": "Liverpool",
+          "shortName": "LIV",
+          "leagueId": "ENG_1",
+          "rep": 94,
+          "stadiumLevel": 7,
+          "colors": {
+            "primary": "#CE142E",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "ENG-MCI",
+          "name": "Manchester City",
+          "shortName": "MCI",
+          "leagueId": "ENG_1",
+          "rep": 95,
+          "stadiumLevel": 8,
+          "colors": {
+            "primary": "#67B9EE",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "ENG-MUN",
+          "name": "Manchester United",
+          "shortName": "MUN",
+          "leagueId": "ENG_1",
+          "rep": 89,
+          "stadiumLevel": 7,
+          "colors": {
+            "primary": "#CE142E",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "ENG-NEW",
+          "name": "Newcastle United",
+          "shortName": "NEW",
+          "leagueId": "ENG_1",
+          "rep": 84,
+          "stadiumLevel": 6,
+          "colors": {
+            "primary": "#151515",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "ENG-NFO",
+          "name": "Nottingham Forest",
+          "shortName": "NFO",
+          "leagueId": "ENG_1",
+          "rep": 76,
+          "stadiumLevel": 6,
+          "colors": {
+            "primary": "#CE142E",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "ENG-SUN",
+          "name": "Sunderland",
+          "shortName": "SUN",
+          "leagueId": "ENG_1",
+          "rep": 69,
+          "stadiumLevel": 5,
+          "colors": {
+            "primary": "#CE142E",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "ENG-TOT",
+          "name": "Tottenham Hotspur",
+          "shortName": "TOT",
+          "leagueId": "ENG_1",
+          "rep": 84,
+          "stadiumLevel": 6,
+          "colors": {
+            "primary": "#F5F5F5",
+            "secondary": "#171722"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        }
+      ]
+    },
+    {
+      "id": "PENDING_ESP_1",
+      "name": "La Liga",
+      "proposedLeagueId": "ESP_1",
+      "requiresConfirmation": true,
+      "clubCount": 20,
+      "clubs": [
+        {
+          "id": "ESP-ALA",
+          "name": "Alavés",
+          "shortName": "ALA",
+          "leagueId": "PENDING_ESP_1",
+          "rep": 61,
+          "stadiumLevel": 4,
+          "colors": {
+            "primary": "#143BAC",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "ESP-ATH",
+          "name": "Athletic Bilbao",
+          "shortName": "ATH",
+          "leagueId": "PENDING_ESP_1",
+          "rep": 81,
+          "stadiumLevel": 6,
+          "colors": {
+            "primary": "#CE142E",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "ESP-ATM",
+          "name": "Atlético Madrid",
+          "shortName": "ATM",
+          "leagueId": "PENDING_ESP_1",
+          "rep": 89,
+          "stadiumLevel": 7,
+          "colors": {
+            "primary": "#CE142E",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "ESP-BAR",
+          "name": "Barcelona",
+          "shortName": "BAR",
+          "leagueId": "PENDING_ESP_1",
+          "rep": 96,
+          "stadiumLevel": 8,
+          "colors": {
+            "primary": "#143BAC",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "ESP-BET",
+          "name": "Betis",
+          "shortName": "BET",
+          "leagueId": "PENDING_ESP_1",
+          "rep": 81,
+          "stadiumLevel": 6,
+          "colors": {
+            "primary": "#08784E",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "ESP-CEL",
+          "name": "Celta Vigo",
+          "shortName": "CEL",
+          "leagueId": "PENDING_ESP_1",
+          "rep": 74,
+          "stadiumLevel": 5,
+          "colors": {
+            "primary": "#67B9EE",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "ESP-DEP",
+          "name": "Deportivo de A Coruña",
+          "shortName": "DEP",
+          "leagueId": "PENDING_ESP_1",
+          "rep": 60,
+          "stadiumLevel": 4,
+          "colors": {
+            "primary": "#143BAC",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "ESP-ELC",
+          "name": "Elche",
+          "shortName": "ELC",
+          "leagueId": "PENDING_ESP_1",
+          "rep": 60,
+          "stadiumLevel": 4,
+          "colors": {
+            "primary": "#F5F5F5",
+            "secondary": "#171722"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "ESP-ESP",
+          "name": "Espanyol",
+          "shortName": "ESP",
+          "leagueId": "PENDING_ESP_1",
+          "rep": 68,
+          "stadiumLevel": 5,
+          "colors": {
+            "primary": "#143BAC",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "ESP-GET",
+          "name": "Getafe",
+          "shortName": "GET",
+          "leagueId": "PENDING_ESP_1",
+          "rep": 67,
+          "stadiumLevel": 5,
+          "colors": {
+            "primary": "#143BAC",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "ESP-LEV",
+          "name": "Levante",
+          "shortName": "LEV",
+          "leagueId": "PENDING_ESP_1",
+          "rep": 61,
+          "stadiumLevel": 4,
+          "colors": {
+            "primary": "#143BAC",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "ESP-MAL",
+          "name": "Málaga",
+          "shortName": "MAL",
+          "leagueId": "PENDING_ESP_1",
+          "rep": 60,
+          "stadiumLevel": 4,
+          "colors": {
+            "primary": "#67B9EE",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "ESP-OSA",
+          "name": "Osasuna",
+          "shortName": "OSA",
+          "leagueId": "PENDING_ESP_1",
+          "rep": 69,
+          "stadiumLevel": 5,
+          "colors": {
+            "primary": "#CE142E",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "ESP-RAC",
+          "name": "Racing Santander",
+          "shortName": "RAC",
+          "leagueId": "PENDING_ESP_1",
+          "rep": 58,
+          "stadiumLevel": 4,
+          "colors": {
+            "primary": "#08784E",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "ESP-RAY",
+          "name": "Rayo Vallecano",
+          "shortName": "RAY",
+          "leagueId": "PENDING_ESP_1",
+          "rep": 65,
+          "stadiumLevel": 5,
+          "colors": {
+            "primary": "#F5F5F5",
+            "secondary": "#171722"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "ESP-RMA",
+          "name": "Real Madrid",
+          "shortName": "RMA",
+          "leagueId": "PENDING_ESP_1",
+          "rep": 98,
+          "stadiumLevel": 8,
+          "colors": {
+            "primary": "#F5F5F5",
+            "secondary": "#171722"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "ESP-RSO",
+          "name": "Real Sociedad",
+          "shortName": "RSO",
+          "leagueId": "PENDING_ESP_1",
+          "rep": 79,
+          "stadiumLevel": 6,
+          "colors": {
+            "primary": "#143BAC",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "ESP-SEV",
+          "name": "Sevilla",
+          "shortName": "SEV",
+          "leagueId": "PENDING_ESP_1",
+          "rep": 78,
+          "stadiumLevel": 6,
+          "colors": {
+            "primary": "#F5F5F5",
+            "secondary": "#171722"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "ESP-VAL",
+          "name": "Valencia",
+          "shortName": "VAL",
+          "leagueId": "PENDING_ESP_1",
+          "rep": 73,
+          "stadiumLevel": 5,
+          "colors": {
+            "primary": "#F5F5F5",
+            "secondary": "#171722"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "ESP-VIL",
+          "name": "Villarreal",
+          "shortName": "VIL",
+          "leagueId": "PENDING_ESP_1",
+          "rep": 81,
+          "stadiumLevel": 6,
+          "colors": {
+            "primary": "#F5C711",
+            "secondary": "#171722"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        }
+      ]
+    },
+    {
+      "id": "PENDING_ITA_1",
+      "name": "Serie A",
+      "proposedLeagueId": "ITA_1",
+      "requiresConfirmation": true,
+      "clubCount": 20,
+      "clubs": [
+        {
+          "id": "ITA-ATA",
+          "name": "Atalanta",
+          "shortName": "ATA",
+          "leagueId": "PENDING_ITA_1",
+          "rep": 82,
+          "stadiumLevel": 6,
+          "colors": {
+            "primary": "#143BAC",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "ITA-BOL",
+          "name": "Bologna",
+          "shortName": "BOL",
+          "leagueId": "PENDING_ITA_1",
+          "rep": 77,
+          "stadiumLevel": 6,
+          "colors": {
+            "primary": "#CE142E",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "ITA-CAG",
+          "name": "Cagliari",
+          "shortName": "CAG",
+          "leagueId": "PENDING_ITA_1",
+          "rep": 64,
+          "stadiumLevel": 4,
+          "colors": {
+            "primary": "#CE142E",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "ITA-COM",
+          "name": "Como",
+          "shortName": "COM",
+          "leagueId": "PENDING_ITA_1",
+          "rep": 79,
+          "stadiumLevel": 6,
+          "colors": {
+            "primary": "#143BAC",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "ITA-FIO",
+          "name": "Fiorentina",
+          "shortName": "FIO",
+          "leagueId": "PENDING_ITA_1",
+          "rep": 79,
+          "stadiumLevel": 6,
+          "colors": {
+            "primary": "#6F2759",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "ITA-FRO",
+          "name": "Frosinone",
+          "shortName": "FRO",
+          "leagueId": "PENDING_ITA_1",
+          "rep": 57,
+          "stadiumLevel": 4,
+          "colors": {
+            "primary": "#F5C711",
+            "secondary": "#171722"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "ITA-GEN",
+          "name": "Genoa",
+          "shortName": "GEN",
+          "leagueId": "PENDING_ITA_1",
+          "rep": 70,
+          "stadiumLevel": 5,
+          "colors": {
+            "primary": "#CE142E",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "ITA-INT",
+          "name": "Internazionale",
+          "shortName": "INT",
+          "leagueId": "PENDING_ITA_1",
+          "rep": 92,
+          "stadiumLevel": 7,
+          "colors": {
+            "primary": "#143BAC",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "ITA-JUV",
+          "name": "Juventus",
+          "shortName": "JUV",
+          "leagueId": "PENDING_ITA_1",
+          "rep": 90,
+          "stadiumLevel": 7,
+          "colors": {
+            "primary": "#151515",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "ITA-LAZ",
+          "name": "Lazio",
+          "shortName": "LAZ",
+          "leagueId": "PENDING_ITA_1",
+          "rep": 81,
+          "stadiumLevel": 6,
+          "colors": {
+            "primary": "#67B9EE",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "ITA-LEC",
+          "name": "Lecce",
+          "shortName": "LEC",
+          "leagueId": "PENDING_ITA_1",
+          "rep": 62,
+          "stadiumLevel": 4,
+          "colors": {
+            "primary": "#F5C711",
+            "secondary": "#171722"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "ITA-MIL",
+          "name": "Milan",
+          "shortName": "MIL",
+          "leagueId": "PENDING_ITA_1",
+          "rep": 88,
+          "stadiumLevel": 7,
+          "colors": {
+            "primary": "#CE142E",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "ITA-MON",
+          "name": "Monza",
+          "shortName": "MON",
+          "leagueId": "PENDING_ITA_1",
+          "rep": 60,
+          "stadiumLevel": 4,
+          "colors": {
+            "primary": "#CE142E",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "ITA-NAP",
+          "name": "Napoli",
+          "shortName": "NAP",
+          "leagueId": "PENDING_ITA_1",
+          "rep": 88,
+          "stadiumLevel": 7,
+          "colors": {
+            "primary": "#67B9EE",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "ITA-PAR",
+          "name": "Parma",
+          "shortName": "PAR",
+          "leagueId": "PENDING_ITA_1",
+          "rep": 68,
+          "stadiumLevel": 5,
+          "colors": {
+            "primary": "#F5C711",
+            "secondary": "#171722"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "ITA-ROM",
+          "name": "Roma",
+          "shortName": "ROM",
+          "leagueId": "PENDING_ITA_1",
+          "rep": 86,
+          "stadiumLevel": 7,
+          "colors": {
+            "primary": "#88213A",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "ITA-SAS",
+          "name": "Sassuolo",
+          "shortName": "SAS",
+          "leagueId": "PENDING_ITA_1",
+          "rep": 73,
+          "stadiumLevel": 5,
+          "colors": {
+            "primary": "#08784E",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "ITA-TOR",
+          "name": "Torino",
+          "shortName": "TOR",
+          "leagueId": "PENDING_ITA_1",
+          "rep": 72,
+          "stadiumLevel": 5,
+          "colors": {
+            "primary": "#88213A",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "ITA-UDI",
+          "name": "Udinese",
+          "shortName": "UDI",
+          "leagueId": "PENDING_ITA_1",
+          "rep": 71,
+          "stadiumLevel": 5,
+          "colors": {
+            "primary": "#151515",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "ITA-VEN",
+          "name": "Venezia",
+          "shortName": "VEN",
+          "leagueId": "PENDING_ITA_1",
+          "rep": 60,
+          "stadiumLevel": 4,
+          "colors": {
+            "primary": "#08784E",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        }
+      ]
+    },
+    {
+      "id": "PENDING_FRA_1",
+      "name": "Ligue 1",
+      "proposedLeagueId": "FRA_1",
+      "requiresConfirmation": true,
+      "clubCount": 20,
+      "clubs": [
+        {
+          "id": "FRA-ANG",
+          "name": "Angers",
+          "shortName": "ANG",
+          "leagueId": "PENDING_FRA_1",
+          "rep": 57,
+          "stadiumLevel": 4,
+          "colors": {
+            "primary": "#151515",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "FRA-AUX",
+          "name": "Auxerre",
+          "shortName": "AUX",
+          "leagueId": "PENDING_FRA_1",
+          "rep": 58,
+          "stadiumLevel": 4,
+          "colors": {
+            "primary": "#F5F5F5",
+            "secondary": "#171722"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "FRA-BRE",
+          "name": "Brest",
+          "shortName": "BRE",
+          "leagueId": "PENDING_FRA_1",
+          "rep": 69,
+          "stadiumLevel": 5,
+          "colors": {
+            "primary": "#CE142E",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "FRA-HAC",
+          "name": "Le Havre",
+          "shortName": "HAC",
+          "leagueId": "PENDING_FRA_1",
+          "rep": 58,
+          "stadiumLevel": 4,
+          "colors": {
+            "primary": "#67B9EE",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "FRA-LEM",
+          "name": "Le Mans",
+          "shortName": "LEM",
+          "leagueId": "PENDING_FRA_1",
+          "rep": 52,
+          "stadiumLevel": 3,
+          "colors": {
+            "primary": "#F5C711",
+            "secondary": "#171722"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "FRA-RCL",
+          "name": "Lens",
+          "shortName": "RCL",
+          "leagueId": "PENDING_FRA_1",
+          "rep": 78,
+          "stadiumLevel": 6,
+          "colors": {
+            "primary": "#F5C711",
+            "secondary": "#171722"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "FRA-LIL",
+          "name": "Lille",
+          "shortName": "LIL",
+          "leagueId": "PENDING_FRA_1",
+          "rep": 79,
+          "stadiumLevel": 6,
+          "colors": {
+            "primary": "#CE142E",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "FRA-LOR",
+          "name": "Lorient",
+          "shortName": "LOR",
+          "leagueId": "PENDING_FRA_1",
+          "rep": 63,
+          "stadiumLevel": 4,
+          "colors": {
+            "primary": "#F67918",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "FRA-LYO",
+          "name": "Lyon",
+          "shortName": "LYO",
+          "leagueId": "PENDING_FRA_1",
+          "rep": 81,
+          "stadiumLevel": 6,
+          "colors": {
+            "primary": "#F5F5F5",
+            "secondary": "#171722"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "FRA-OM",
+          "name": "Marseille",
+          "shortName": "OM",
+          "leagueId": "PENDING_FRA_1",
+          "rep": 86,
+          "stadiumLevel": 7,
+          "colors": {
+            "primary": "#67B9EE",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "FRA-ASM",
+          "name": "Monaco",
+          "shortName": "ASM",
+          "leagueId": "PENDING_FRA_1",
+          "rep": 83,
+          "stadiumLevel": 6,
+          "colors": {
+            "primary": "#CE142E",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "FRA-NIC",
+          "name": "Nice",
+          "shortName": "NIC",
+          "leagueId": "PENDING_FRA_1",
+          "rep": 76,
+          "stadiumLevel": 6,
+          "colors": {
+            "primary": "#CE142E",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "FRA-PFC",
+          "name": "Paris FC",
+          "shortName": "PFC",
+          "leagueId": "PENDING_FRA_1",
+          "rep": 70,
+          "stadiumLevel": 5,
+          "colors": {
+            "primary": "#143BAC",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "FRA-PSG",
+          "name": "Paris Saint-Germain",
+          "shortName": "PSG",
+          "leagueId": "PENDING_FRA_1",
+          "rep": 97,
+          "stadiumLevel": 8,
+          "colors": {
+            "primary": "#143BAC",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "FRA-REN",
+          "name": "Rennes",
+          "shortName": "REN",
+          "leagueId": "PENDING_FRA_1",
+          "rep": 78,
+          "stadiumLevel": 6,
+          "colors": {
+            "primary": "#CE142E",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "FRA-STR",
+          "name": "Strasbourg",
+          "shortName": "STR",
+          "leagueId": "PENDING_FRA_1",
+          "rep": 75,
+          "stadiumLevel": 6,
+          "colors": {
+            "primary": "#143BAC",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "FRA-TOU",
+          "name": "Toulouse",
+          "shortName": "TOU",
+          "leagueId": "PENDING_FRA_1",
+          "rep": 69,
+          "stadiumLevel": 5,
+          "colors": {
+            "primary": "#6F2759",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "FRA-TRO",
+          "name": "Troyes",
+          "shortName": "TRO",
+          "leagueId": "PENDING_FRA_1",
+          "rep": 55,
+          "stadiumLevel": 4,
+          "colors": {
+            "primary": "#143BAC",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "IRN-NAS",
+          "name": "Nassaji Mazandaran",
+          "shortName": "NAS",
+          "leagueId": "PENDING_FRA_1",
+          "rep": 36,
+          "stadiumLevel": 2,
+          "colors": {
+            "primary": "#CE142E",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "IRN-MSB",
+          "name": "Mes Shahr-e Babak",
+          "shortName": "MSB",
+          "leagueId": "PENDING_FRA_1",
+          "rep": 27,
+          "stadiumLevel": 1,
+          "colors": {
+            "primary": "#F67918",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        }
+      ]
+    },
+    {
+      "id": "PENDING_GER_1",
+      "name": "Bundesliga",
+      "proposedLeagueId": "GER_1",
+      "requiresConfirmation": true,
+      "clubCount": 18,
+      "clubs": [
+        {
+          "id": "GER-AUG",
+          "name": "Augsburg",
+          "shortName": "AUG",
+          "leagueId": "PENDING_GER_1",
+          "rep": 66,
+          "stadiumLevel": 5,
+          "colors": {
+            "primary": "#F5F5F5",
+            "secondary": "#171722"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "GER-B04",
+          "name": "Bayer Leverkusen",
+          "shortName": "B04",
+          "leagueId": "PENDING_GER_1",
+          "rep": 86,
+          "stadiumLevel": 7,
+          "colors": {
+            "primary": "#CE142E",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "GER-BAY",
+          "name": "Bayern Munich",
+          "shortName": "BAY",
+          "leagueId": "PENDING_GER_1",
+          "rep": 96,
+          "stadiumLevel": 8,
+          "colors": {
+            "primary": "#CE142E",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "GER-BVB",
+          "name": "Borussia Dortmund",
+          "shortName": "BVB",
+          "leagueId": "PENDING_GER_1",
+          "rep": 89,
+          "stadiumLevel": 7,
+          "colors": {
+            "primary": "#F5C711",
+            "secondary": "#171722"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "GER-BMG",
+          "name": "Borussia Mönchengladbach",
+          "shortName": "BMG",
+          "leagueId": "PENDING_GER_1",
+          "rep": 74,
+          "stadiumLevel": 5,
+          "colors": {
+            "primary": "#F5F5F5",
+            "secondary": "#171722"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "GER-SGE",
+          "name": "Eintracht Frankfurt",
+          "shortName": "SGE",
+          "leagueId": "PENDING_GER_1",
+          "rep": 80,
+          "stadiumLevel": 6,
+          "colors": {
+            "primary": "#151515",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "GER-ELV",
+          "name": "SV Elversberg",
+          "shortName": "ELV",
+          "leagueId": "PENDING_GER_1",
+          "rep": 50,
+          "stadiumLevel": 3,
+          "colors": {
+            "primary": "#F5F5F5",
+            "secondary": "#171722"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "GER-SCF",
+          "name": "SC Freiburg",
+          "shortName": "SCF",
+          "leagueId": "PENDING_GER_1",
+          "rep": 75,
+          "stadiumLevel": 6,
+          "colors": {
+            "primary": "#CE142E",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "GER-HSV",
+          "name": "Hamburger SV",
+          "shortName": "HSV",
+          "leagueId": "PENDING_GER_1",
+          "rep": 70,
+          "stadiumLevel": 5,
+          "colors": {
+            "primary": "#F5F5F5",
+            "secondary": "#171722"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "GER-TSG",
+          "name": "TSG 1899 Hoffenheim",
+          "shortName": "TSG",
+          "leagueId": "PENDING_GER_1",
+          "rep": 73,
+          "stadiumLevel": 5,
+          "colors": {
+            "primary": "#143BAC",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "GER-KOL",
+          "name": "1.FC Köln",
+          "shortName": "KOL",
+          "leagueId": "PENDING_GER_1",
+          "rep": 68,
+          "stadiumLevel": 5,
+          "colors": {
+            "primary": "#F5F5F5",
+            "secondary": "#171722"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "GER-RBL",
+          "name": "RB Leipzig",
+          "shortName": "RBL",
+          "leagueId": "PENDING_GER_1",
+          "rep": 84,
+          "stadiumLevel": 6,
+          "colors": {
+            "primary": "#F5F5F5",
+            "secondary": "#171722"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "GER-M05",
+          "name": "1.FSV Mainz 05",
+          "shortName": "M05",
+          "leagueId": "PENDING_GER_1",
+          "rep": 71,
+          "stadiumLevel": 5,
+          "colors": {
+            "primary": "#CE142E",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "GER-PAD",
+          "name": "SC Paderborn",
+          "shortName": "PAD",
+          "leagueId": "PENDING_GER_1",
+          "rep": 55,
+          "stadiumLevel": 4,
+          "colors": {
+            "primary": "#143BAC",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "GER-S04",
+          "name": "FC Schalke 04",
+          "shortName": "S04",
+          "leagueId": "PENDING_GER_1",
+          "rep": 70,
+          "stadiumLevel": 5,
+          "colors": {
+            "primary": "#143BAC",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "GER-VFB",
+          "name": "VfB Stuttgart",
+          "shortName": "VFB",
+          "leagueId": "PENDING_GER_1",
+          "rep": 80,
+          "stadiumLevel": 6,
+          "colors": {
+            "primary": "#F5F5F5",
+            "secondary": "#171722"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "GER-UNI",
+          "name": "1.FC Union Berlin",
+          "shortName": "UNI",
+          "leagueId": "PENDING_GER_1",
+          "rep": 69,
+          "stadiumLevel": 5,
+          "colors": {
+            "primary": "#CE142E",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "GER-SVW",
+          "name": "Werder Bremen",
+          "shortName": "SVW",
+          "leagueId": "PENDING_GER_1",
+          "rep": 73,
+          "stadiumLevel": 5,
+          "colors": {
+            "primary": "#08784E",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        }
+      ]
+    },
+    {
+      "id": "PENDING_POR_1",
+      "name": "Primeira Liga",
+      "proposedLeagueId": "POR_1",
+      "requiresConfirmation": true,
+      "clubCount": 18,
+      "clubs": [
+        {
+          "id": "POR-ACV",
+          "name": "Académico de Viseu",
+          "shortName": "ACV",
+          "leagueId": "PENDING_POR_1",
+          "rep": 44,
+          "stadiumLevel": 2,
+          "colors": {
+            "primary": "#08784E",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "POR-ALV",
+          "name": "Alverca",
+          "shortName": "ALV",
+          "leagueId": "PENDING_POR_1",
+          "rep": 48,
+          "stadiumLevel": 3,
+          "colors": {
+            "primary": "#143BAC",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "POR-ARO",
+          "name": "Arouca",
+          "shortName": "ARO",
+          "leagueId": "PENDING_POR_1",
+          "rep": 53,
+          "stadiumLevel": 3,
+          "colors": {
+            "primary": "#F5C711",
+            "secondary": "#171722"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "POR-BEN",
+          "name": "Benfica",
+          "shortName": "BEN",
+          "leagueId": "PENDING_POR_1",
+          "rep": 86,
+          "stadiumLevel": 7,
+          "colors": {
+            "primary": "#CE142E",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "POR-CAS",
+          "name": "Casa Pia",
+          "shortName": "CAS",
+          "leagueId": "PENDING_POR_1",
+          "rep": 54,
+          "stadiumLevel": 3,
+          "colors": {
+            "primary": "#151515",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "POR-EST",
+          "name": "Estoril",
+          "shortName": "EST",
+          "leagueId": "PENDING_POR_1",
+          "rep": 55,
+          "stadiumLevel": 4,
+          "colors": {
+            "primary": "#F5C711",
+            "secondary": "#171722"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "POR-EAM",
+          "name": "Estrela da Amadora",
+          "shortName": "EAM",
+          "leagueId": "PENDING_POR_1",
+          "rep": 49,
+          "stadiumLevel": 3,
+          "colors": {
+            "primary": "#CE142E",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "POR-FAM",
+          "name": "Famalicão",
+          "shortName": "FAM",
+          "leagueId": "PENDING_POR_1",
+          "rep": 61,
+          "stadiumLevel": 4,
+          "colors": {
+            "primary": "#143BAC",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "POR-GIL",
+          "name": "Gil Vicente",
+          "shortName": "GIL",
+          "leagueId": "PENDING_POR_1",
+          "rep": 58,
+          "stadiumLevel": 4,
+          "colors": {
+            "primary": "#CE142E",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "POR-MAR",
+          "name": "Marítimo",
+          "shortName": "MAR",
+          "leagueId": "PENDING_POR_1",
+          "rep": 54,
+          "stadiumLevel": 3,
+          "colors": {
+            "primary": "#08784E",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "POR-MOR",
+          "name": "Moreirense",
+          "shortName": "MOR",
+          "leagueId": "PENDING_POR_1",
+          "rep": 60,
+          "stadiumLevel": 4,
+          "colors": {
+            "primary": "#08784E",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "POR-NAC",
+          "name": "Nacional",
+          "shortName": "NAC",
+          "leagueId": "PENDING_POR_1",
+          "rep": 51,
+          "stadiumLevel": 3,
+          "colors": {
+            "primary": "#151515",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "POR-POR",
+          "name": "FC Porto",
+          "shortName": "POR",
+          "leagueId": "PENDING_POR_1",
+          "rep": 84,
+          "stadiumLevel": 6,
+          "colors": {
+            "primary": "#143BAC",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "POR-RIO",
+          "name": "Rio Ave",
+          "shortName": "RIO",
+          "leagueId": "PENDING_POR_1",
+          "rep": 55,
+          "stadiumLevel": 4,
+          "colors": {
+            "primary": "#08784E",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "POR-SAN",
+          "name": "Santa Clara",
+          "shortName": "SAN",
+          "leagueId": "PENDING_POR_1",
+          "rep": 57,
+          "stadiumLevel": 4,
+          "colors": {
+            "primary": "#CE142E",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "POR-BRA",
+          "name": "Sporting Braga",
+          "shortName": "BRA",
+          "leagueId": "PENDING_POR_1",
+          "rep": 76,
+          "stadiumLevel": 6,
+          "colors": {
+            "primary": "#CE142E",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "POR-SCP",
+          "name": "Sporting CP",
+          "shortName": "SCP",
+          "leagueId": "PENDING_POR_1",
+          "rep": 86,
+          "stadiumLevel": 7,
+          "colors": {
+            "primary": "#08784E",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "POR-VIT",
+          "name": "Vitória Guimarães",
+          "shortName": "VIT",
+          "leagueId": "PENDING_POR_1",
+          "rep": 68,
+          "stadiumLevel": 5,
+          "colors": {
+            "primary": "#F5F5F5",
+            "secondary": "#171722"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        }
+      ]
+    },
+    {
+      "id": "PENDING_NED_1",
+      "name": "Eredivisie",
+      "proposedLeagueId": "NED_1",
+      "requiresConfirmation": true,
+      "clubCount": 18,
+      "clubs": [
+        {
+          "id": "NED-ADO",
+          "name": "ADO Den Haag",
+          "shortName": "ADO",
+          "leagueId": "PENDING_NED_1",
+          "rep": 50,
+          "stadiumLevel": 3,
+          "colors": {
+            "primary": "#F5C711",
+            "secondary": "#171722"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "NED-AJA",
+          "name": "Ajax",
+          "shortName": "AJA",
+          "leagueId": "PENDING_NED_1",
+          "rep": 81,
+          "stadiumLevel": 6,
+          "colors": {
+            "primary": "#CE142E",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "NED-AZ",
+          "name": "AZ Alkmaar",
+          "shortName": "AZ",
+          "leagueId": "PENDING_NED_1",
+          "rep": 74,
+          "stadiumLevel": 5,
+          "colors": {
+            "primary": "#CE142E",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "NED-CAM",
+          "name": "SC Cambuur",
+          "shortName": "CAM",
+          "leagueId": "PENDING_NED_1",
+          "rep": 47,
+          "stadiumLevel": 3,
+          "colors": {
+            "primary": "#F5C711",
+            "secondary": "#171722"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "NED-EXC",
+          "name": "Excelsior",
+          "shortName": "EXC",
+          "leagueId": "PENDING_NED_1",
+          "rep": 45,
+          "stadiumLevel": 3,
+          "colors": {
+            "primary": "#CE142E",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "NED-FEY",
+          "name": "Feyenoord",
+          "shortName": "FEY",
+          "leagueId": "PENDING_NED_1",
+          "rep": 82,
+          "stadiumLevel": 6,
+          "colors": {
+            "primary": "#CE142E",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "NED-FOR",
+          "name": "Fortuna Sittard",
+          "shortName": "FOR",
+          "leagueId": "PENDING_NED_1",
+          "rep": 53,
+          "stadiumLevel": 3,
+          "colors": {
+            "primary": "#F5C711",
+            "secondary": "#171722"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "NED-GAE",
+          "name": "Go Ahead Eagles",
+          "shortName": "GAE",
+          "leagueId": "PENDING_NED_1",
+          "rep": 63,
+          "stadiumLevel": 4,
+          "colors": {
+            "primary": "#CE142E",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "NED-GRO",
+          "name": "FC Groningen",
+          "shortName": "GRO",
+          "leagueId": "PENDING_NED_1",
+          "rep": 58,
+          "stadiumLevel": 4,
+          "colors": {
+            "primary": "#08784E",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "NED-HEE",
+          "name": "SC Heerenveen",
+          "shortName": "HEE",
+          "leagueId": "PENDING_NED_1",
+          "rep": 60,
+          "stadiumLevel": 4,
+          "colors": {
+            "primary": "#143BAC",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "NED-NEC",
+          "name": "NEC Nijmegen",
+          "shortName": "NEC",
+          "leagueId": "PENDING_NED_1",
+          "rep": 69,
+          "stadiumLevel": 5,
+          "colors": {
+            "primary": "#CE142E",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "NED-PEC",
+          "name": "PEC Zwolle",
+          "shortName": "PEC",
+          "leagueId": "PENDING_NED_1",
+          "rep": 54,
+          "stadiumLevel": 3,
+          "colors": {
+            "primary": "#143BAC",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "NED-PSV",
+          "name": "PSV Eindhoven",
+          "shortName": "PSV",
+          "leagueId": "PENDING_NED_1",
+          "rep": 86,
+          "stadiumLevel": 7,
+          "colors": {
+            "primary": "#CE142E",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "NED-SPA",
+          "name": "Sparta Rotterdam",
+          "shortName": "SPA",
+          "leagueId": "PENDING_NED_1",
+          "rep": 60,
+          "stadiumLevel": 4,
+          "colors": {
+            "primary": "#CE142E",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "NED-TEL",
+          "name": "Telstar",
+          "shortName": "TEL",
+          "leagueId": "PENDING_NED_1",
+          "rep": 42,
+          "stadiumLevel": 2,
+          "colors": {
+            "primary": "#F5F5F5",
+            "secondary": "#171722"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "NED-TWE",
+          "name": "FC Twente",
+          "shortName": "TWE",
+          "leagueId": "PENDING_NED_1",
+          "rep": 69,
+          "stadiumLevel": 5,
+          "colors": {
+            "primary": "#CE142E",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "NED-UTR",
+          "name": "FC Utrecht",
+          "shortName": "UTR",
+          "leagueId": "PENDING_NED_1",
+          "rep": 68,
+          "stadiumLevel": 5,
+          "colors": {
+            "primary": "#CE142E",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "NED-WIL",
+          "name": "Willem II",
+          "shortName": "WIL",
+          "leagueId": "PENDING_NED_1",
+          "rep": 50,
+          "stadiumLevel": 3,
+          "colors": {
+            "primary": "#CE142E",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        }
+      ]
+    },
+    {
+      "id": "IRN_1",
+      "name": "Persian Gulf Pro League",
+      "proposedLeagueId": "IRN_1",
+      "requiresConfirmation": false,
+      "clubCount": 16,
+      "clubs": [
+        {
+          "id": "IRN-EST",
+          "name": "Esteghlal",
+          "shortName": "EST",
+          "leagueId": "IRN_1",
+          "rep": 66,
+          "stadiumLevel": 5,
+          "colors": {
+            "primary": "#143BAC",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "IRN-PER",
+          "name": "Persepolis",
+          "shortName": "PER",
+          "leagueId": "IRN_1",
+          "rep": 68,
+          "stadiumLevel": 5,
+          "colors": {
+            "primary": "#CE142E",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "IRN-SEP",
+          "name": "Sepahan",
+          "shortName": "SEP",
+          "leagueId": "IRN_1",
+          "rep": 64,
+          "stadiumLevel": 4,
+          "colors": {
+            "primary": "#F5C711",
+            "secondary": "#171722"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "IRN-TRA",
+          "name": "Tractor Sazi",
+          "shortName": "TRA",
+          "leagueId": "IRN_1",
+          "rep": 65,
+          "stadiumLevel": 5,
+          "colors": {
+            "primary": "#CE142E",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "IRN-FOO",
+          "name": "Foolad",
+          "shortName": "FOO",
+          "leagueId": "IRN_1",
+          "rep": 52,
+          "stadiumLevel": 3,
+          "colors": {
+            "primary": "#CE142E",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "IRN-KHO",
+          "name": "Kheybar Khorramabad",
+          "shortName": "KHO",
+          "leagueId": "IRN_1",
+          "rep": 44,
+          "stadiumLevel": 2,
+          "colors": {
+            "primary": "#08784E",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "IRN-ALU",
+          "name": "Aluminium Arak",
+          "shortName": "ALU",
+          "leagueId": "IRN_1",
+          "rep": 43,
+          "stadiumLevel": 2,
+          "colors": {
+            "primary": "#08784E",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "IRN-FAJ",
+          "name": "Fajr Sepasi",
+          "shortName": "FAJ",
+          "leagueId": "IRN_1",
+          "rep": 40,
+          "stadiumLevel": 2,
+          "colors": {
+            "primary": "#F5C711",
+            "secondary": "#171722"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "IRN-GOL",
+          "name": "Gol Gohar",
+          "shortName": "GOL",
+          "leagueId": "IRN_1",
+          "rep": 52,
+          "stadiumLevel": 3,
+          "colors": {
+            "primary": "#143BAC",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "IRN-CHA",
+          "name": "Chadormalu SC",
+          "shortName": "CHA",
+          "leagueId": "IRN_1",
+          "rep": 40,
+          "stadiumLevel": 2,
+          "colors": {
+            "primary": "#143BAC",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "IRN-PAY",
+          "name": "Paykan",
+          "shortName": "PAY",
+          "leagueId": "IRN_1",
+          "rep": 41,
+          "stadiumLevel": 2,
+          "colors": {
+            "primary": "#143BAC",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "IRN-ZOB",
+          "name": "Zob Ahan",
+          "shortName": "ZOB",
+          "leagueId": "IRN_1",
+          "rep": 47,
+          "stadiumLevel": 3,
+          "colors": {
+            "primary": "#08784E",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "IRN-EKH",
+          "name": "Esteghlal Khuzestan",
+          "shortName": "EKH",
+          "leagueId": "IRN_1",
+          "rep": 39,
+          "stadiumLevel": 2,
+          "colors": {
+            "primary": "#143BAC",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "IRN-SAN",
+          "name": "Sanat Naft",
+          "shortName": "SAN",
+          "leagueId": "IRN_1",
+          "rep": 42,
+          "stadiumLevel": 2,
+          "colors": {
+            "primary": "#F5C711",
+            "secondary": "#171722"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "IRN-SHA",
+          "name": "Shams Azar Qazvin",
+          "shortName": "SHA",
+          "leagueId": "IRN_1",
+          "rep": 35,
+          "stadiumLevel": 2,
+          "colors": {
+            "primary": "#08784E",
+            "secondary": "#FFFFFF"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        },
+        {
+          "id": "IRN-MAL",
+          "name": "Malavan",
+          "shortName": "MAL",
+          "leagueId": "IRN_1",
+          "rep": 46,
+          "stadiumLevel": 3,
+          "colors": {
+            "primary": "#F5F5F5",
+            "secondary": "#171722"
+          },
+          "derbyRivalIds": [],
+          "dataSeason": 2026
+        }
+      ]
+    }
+  ]
+}
