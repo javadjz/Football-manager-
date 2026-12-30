@@ -170,6 +170,7 @@ export interface WorldState {
   freeAgents: Record<string, FreeAgentEntry>;
   offers: Record<string, TransferOffer>;
   lastOffersResolvedDay?: string;
+  preparedDay?: string;
   awards: AwardRecord[];
   competitions: CompetitionState;
   calendar: CalendarState;

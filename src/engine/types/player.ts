@@ -8,7 +8,14 @@ export const SKILLS_BY_CATEGORY = {
   shooting: ['finishing', 'shotPower', 'longShots', 'volleys', 'heading', 'penalties'],
   passing: ['shortPassing', 'longPassing', 'throughBalls', 'crossing', 'freeKickAccuracy', 'curve'],
   dribbling: ['firstTouch', 'dribbling', 'closeControl', 'ballRetention', 'flair', 'bodyFeints'],
-  defending: ['standingTackle', 'slidingTackle', 'interceptions', 'marking', 'defensivePositioning', 'shotBlocking'],
+  defending: [
+    'standingTackle',
+    'slidingTackle',
+    'interceptions',
+    'marking',
+    'defensivePositioning',
+    'shotBlocking',
+  ],
   mental: ['vision', 'composure', 'attackPositioning', 'decisions', 'concentration', 'leadership'],
   goalkeeping: ['gkDiving', 'gkHandling', 'gkReflexes', 'gkPositioning', 'gkKicking', 'gkCommand'],
 } as const;
@@ -78,8 +85,8 @@ export type PlayerTraits =
   | readonly [PlayerTraitId, PlayerTraitId]
   | readonly [PlayerTraitId, PlayerTraitId, PlayerTraitId];
 
-export type HiddenModifier = -10 | -9 | -8 | -7 | -6 | -5 | -4 | -3 | -2 | -1 |
-  0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10;
+export type HiddenModifier =
+  -10 | -9 | -8 | -7 | -6 | -5 | -4 | -3 | -2 | -1 | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10;
 
 export type HiddenModifiers = Partial<Record<keyof DerivedHiddenTraits, HiddenModifier>>;
 
@@ -117,5 +124,9 @@ export interface Player extends RegenFields, PlayerFlags {
   playerTraits: PlayerTraits;
   hiddenModifiers: HiddenModifiers;
   injury?: PlayerInjury;
+  staminaNow?: number;
+  morale?: number;
+  matchXp?: number;
+  trainingXp?: number;
   discipline?: Partial<Record<CompetitionType, CompetitionDiscipline>>;
 }
