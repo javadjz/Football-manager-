@@ -186,6 +186,12 @@ type UpTo<T, N extends number, A extends readonly T[] = readonly []> = A['length
 
 export type ErrorsLog = UpTo<LogEntry, 20>;
 
+export interface CareerInboxAlert {
+  id: string;
+  message: string;
+  read: boolean;
+}
+
 export interface WorldState {
   saveVersion: number;
   dataSeason: number;
@@ -209,6 +215,7 @@ export interface WorldState {
   ovrDriftBaseline: Record<string, number>;
   lastMatchSeed: number | null;
   errorsLog: ErrorsLog;
+  inbox?: CareerInboxAlert[];
   january?: { season: number; steps: string[]; bosmanOpen: boolean; windowOpen: boolean };
   mandatorySquadQueue?: string[];
   academyQueue?: string[];
