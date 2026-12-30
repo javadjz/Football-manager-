@@ -96,7 +96,7 @@ export interface TransferOffer {
   playerId: string;
   fromClubId: string | null;
   toClubId: string;
-  kind: 'transfer' | 'loan' | 'free_agent' | 'bosman';
+  kind: 'transfer' | 'loan' | 'free_agent' | 'scout_pool' | 'bosman';
   /** Monetary values are millions of euros; wage is annual. */
   fee: number;
   wage: number;
@@ -167,6 +167,7 @@ export interface WorldState {
   freeAgentIds: string[];
   freeAgents: Record<string, FreeAgentEntry>;
   offers: Record<string, TransferOffer>;
+  lastOffersResolvedDay?: string;
   awards: AwardRecord[];
   competitions: CompetitionState;
   calendar: CalendarState;
