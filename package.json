@@ -12,6 +12,8 @@
     "sim:all": "node --import tsx tools/sim-harness/run.ts --mode=all"
   },
   "dependencies": {
+    "@capacitor/app": "^9.0.3",
+    "@capacitor/core": "^9.2.1",
     "ajv": "^8.21.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
