@@ -2,14 +2,14 @@ import type { Position, RegionBucket, SlotType } from './enums';
 
 /** Exactly 8 skill categories, each with 6 unique skills. */
 export const SKILLS_BY_CATEGORY = {
-  technical: ['ballControl', 'dribbling', 'firstTouch', 'technique', 'crossing', 'longShots'],
-  finishing: ['finishing', 'shotPower', 'heading', 'volleys', 'penalties', 'freeKicks'],
-  passing: ['shortPassing', 'longPassing', 'vision', 'throughBalls', 'passingAccuracy', 'creativity'],
-  defending: ['standingTackle', 'slidingTackle', 'marking', 'interceptions', 'blocking', 'defensivePositioning'],
-  physical: ['acceleration', 'pace', 'strength', 'stamina', 'agility', 'balance'],
-  mental: ['composure', 'decisions', 'concentration', 'anticipation', 'workRate', 'teamwork'],
-  movement: ['offTheBall', 'positioning', 'reactions', 'jumpingReach', 'attackingAwareness', 'pressing'],
-  goalkeeping: ['reflexes', 'handling', 'diving', 'kicking', 'oneOnOnes', 'commandOfArea'],
+  pace: ['acceleration', 'sprintSpeed', 'speedWithBall', 'agility', 'balance', 'reactions'],
+  physical: ['stamina', 'strength', 'jumping', 'aggression', 'naturalFitness', 'workRate'],
+  shooting: ['finishing', 'shotPower', 'longShots', 'volleys', 'heading', 'penalties'],
+  passing: ['shortPassing', 'longPassing', 'throughBalls', 'crossing', 'freeKickAccuracy', 'curve'],
+  dribbling: ['firstTouch', 'dribbling', 'closeControl', 'ballRetention', 'flair', 'bodyFeints'],
+  defending: ['standingTackle', 'slidingTackle', 'interceptions', 'marking', 'defensivePositioning', 'shotBlocking'],
+  mental: ['vision', 'composure', 'attackPositioning', 'decisions', 'concentration', 'leadership'],
+  goalkeeping: ['gkDiving', 'gkHandling', 'gkReflexes', 'gkPositioning', 'gkKicking', 'gkCommand'],
 } as const;
 
 export type SkillCategory = keyof typeof SKILLS_BY_CATEGORY;
@@ -17,12 +17,14 @@ export type SkillId = (typeof SKILLS_BY_CATEGORY)[SkillCategory][number];
 export type PlayerSkills = Record<SkillId, number>;
 
 export interface DerivedHiddenTraits {
-  professionalism: number;
-  ambition: number;
-  adaptability: number;
+  bigMatches: number;
   consistency: number;
-  pressureHandling: number;
+  discipline: number;
   injuryProneness: number;
+  teamwork: number;
+  ambition: number;
+  loyalty: number;
+  adaptability: number;
 }
 
 export type PreferredFoot = 'left' | 'right';
@@ -89,7 +91,8 @@ export interface Player extends RegenFields, PlayerFlags {
   primaryPosition: Position;
   secondaryPositions: Position[];
   skills: PlayerSkills;
-  derivedHiddenTraits: DerivedHiddenTraits;
+  /** True potential is private to the engine; derived traits are calculated live. */
+  potential: number;
   preferredFoot: PreferredFoot;
   weakFootStars: WeakFootStars;
   contract: Contract;
