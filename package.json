@@ -12,6 +12,7 @@
     "sim:all": "tsx tools/sim-harness/index.ts --all"
   },
   "dependencies": {
+    "ajv": "^8.21.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
