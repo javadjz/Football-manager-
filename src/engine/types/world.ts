@@ -1,0 +1,169 @@
+import type { LogEntry, SaveSlotId } from '../interfaces';
+import type { Club } from './club';
+import type { LeagueId, RegionBucket, SlotType } from './enums';
+import type { MatchFixture, MatchResult } from './match';
+import type { Player } from './player';
+
+export interface StandingsRow {
+  clubId: string;
+  played: number;
+  won: number;
+  drawn: number;
+  lost: number;
+  goalsFor: number;
+  goalsAgainst: number;
+  goalDifference: number;
+  points: number;
+}
+
+export interface League {
+  id: LeagueId;
+  name: string;
+  season: number;
+  clubIds: string[];
+  standings: StandingsRow[];
+  fixtures: MatchFixture[];
+  results: Record<string, MatchResult>;
+}
+
+export interface KnockoutRound {
+  id: string;
+  fixtureIds: string[];
+  qualifiedClubIds: string[];
+}
+
+export interface CupState {
+  id: string;
+  leagueId: LeagueId;
+  season: number;
+  clubIds: string[];
+  fixtures: MatchFixture[];
+  results: Record<string, MatchResult>;
+  knockoutRounds: KnockoutRound[];
+  winnerClubId: string | null;
+}
+
+export interface UclGroup {
+  id: string;
+  clubIds: string[];
+  standings: StandingsRow[];
+  fixtureIds: string[];
+}
+
+export type UclPots = readonly [readonly string[], readonly string[], readonly string[], readonly string[]];
+
+export interface UclState {
+  season: number;
+  pots: UclPots;
+  groups: UclGroup[];
+  knockoutRounds: KnockoutRound[];
+  fixtures: MatchFixture[];
+  results: Record<string, MatchResult>;
+  winnerClubId: string | null;
+}
+
+export interface CompetitionState {
+  leagues: Record<LeagueId, League>;
+  cups: Record<string, CupState>;
+  ucl: UclState | null;
+}
+
+export type TransferOfferStatus = 'pending' | 'accepted' | 'rejected' | 'withdrawn' | 'expired';
+
+export interface TransferOffer {
+  id: string;
+  playerId: string;
+  fromClubId: string | null;
+  toClubId: string;
+  kind: 'transfer' | 'loan' | 'free_agent' | 'bosman';
+  /** Monetary values are millions of euros; wage is annual. */
+  fee: number;
+  wage: number;
+  signingBonus: number;
+  expiresJuneYear: number;
+  createdDayIndex: number;
+  expiresDayIndex: number;
+  status: TransferOfferStatus;
+  loanReturn?: { season: number; slot: SlotType };
+}
+
+export interface ScoutCountryState {
+  countryId: string;
+  regionBucket: RegionBucket;
+  scoutedPlayerIds: string[];
+  lastScoutedDayIndex: number | null;
+}
+
+export interface FreeAgentEntry {
+  playerId: string;
+  releasedDayIndex: number;
+  releasedSeason: number;
+}
+
+export interface AwardRecord {
+  id: string;
+  season: number;
+  award: 'golden_boot' | 'ballon_dor';
+  playerId: string;
+  clubId: string | null;
+  competitionId?: string;
+}
+
+export interface RolloverState {
+  phase: 'idle' | 'in_progress' | 'completed';
+  season: number;
+  completedSteps: string[];
+  idempotencyKey: string;
+}
+
+type Enumerate<N extends number, A extends number[] = []> =
+  A['length'] extends N ? A[number] : Enumerate<N, [...A, A['length']]>;
+
+export type CalendarWeek = Exclude<Enumerate<44>, 0>;
+
+export interface CalendarState {
+  season: number;
+  dayIndex: number;
+  utcYear: number;
+  isLeapYear: boolean;
+  currentCW: CalendarWeek;
+}
+
+type UpTo<T, N extends number, A extends readonly T[] = readonly []> =
+  A['length'] extends N ? A : A | UpTo<T, N, readonly [...A, T]>;
+
+export type ErrorsLog = UpTo<LogEntry, 20>;
+
+export interface WorldState {
+  saveVersion: number;
+  dataSeason: number;
+  careerSeed: number;
+  playerClubId: string;
+  clubs: Record<string, Club>;
+  players: Record<string, Player>;
+  scoutPoolIds: string[];
+  scoutCountries: Record<string, ScoutCountryState>;
+  freeAgentIds: string[];
+  freeAgents: Record<string, FreeAgentEntry>;
+  offers: Record<string, TransferOffer>;
+  awards: AwardRecord[];
+  competitions: CompetitionState;
+  calendar: CalendarState;
+  rolloverState: RolloverState;
+  /** Baseline OVR by player ID for seasonal drift monitoring. */
+  ovrDriftBaseline: Record<string, number>;
+  lastMatchSeed: number | null;
+  errorsLog: ErrorsLog;
+}
+
+export interface SaveSlotMeta {
+  slotId: SaveSlotId;
+  saveVersion: number;
+  dataSeason: number;
+  playerClubId: string;
+  clubName: string;
+  season: number;
+  dayIndex: number;
+  createdUtcMs: number;
+  updatedUtcMs: number;
+}
