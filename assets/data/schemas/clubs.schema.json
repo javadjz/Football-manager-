@@ -1,0 +1,538 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Option File – clubs",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "name": {
+        "type": "string",
+        "minLength": 1
+      },
+      "shortName": {
+        "type": "string",
+        "minLength": 1
+      },
+      "leagueId": {
+        "description": "Stable identifier supplied by the league data catalogue.",
+        "type": "string",
+        "minLength": 1
+      },
+      "isPlayerClub": {
+        "type": "boolean"
+      },
+      "reputation": {
+        "$ref": "#/definitions/ClubReputation"
+      },
+      "colors": {
+        "$ref": "#/definitions/ClubColors"
+      },
+      "stadiumLevel": {
+        "$ref": "#/definitions/StadiumLevel"
+      },
+      "stadiumUpgradePending": {
+        "$ref": "#/definitions/StadiumUpgradePending"
+      },
+      "cash": {
+        "description": "All financial fields are in millions of euros.",
+        "type": "number"
+      },
+      "restrictedScoutingBudget": {
+        "type": "number"
+      },
+      "sponsorAnnual": {
+        "type": "number"
+      },
+      "debtSeasons": {
+        "type": "number"
+      },
+      "squadIds": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "academyIds": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "staffLevels": {
+        "$ref": "#/definitions/StaffLevels"
+      },
+      "staffSettings": {
+        "$ref": "#/definitions/StaffSettings"
+      },
+      "activeScoutMissions": {
+        "type": "array",
+        "items": {
+          "$ref": "#/definitions/ScoutMission"
+        }
+      },
+      "opexPolicies": {
+        "$ref": "#/definitions/OpexPolicies"
+      },
+      "currentMonthAccrued": {
+        "$ref": "#/definitions/FinancialAccrual"
+      },
+      "monthlyLedger": {
+        "type": "array",
+        "maxItems": 12,
+        "items": {
+          "$ref": "#/definitions/MonthlyLedgerEntry"
+        }
+      },
+      "seasonalLedgerSummary": {
+        "$ref": "#/definitions/SeasonalLedgerSummary"
+      },
+      "teamRoles": {
+        "$ref": "#/definitions/TeamRoles"
+      },
+      "trainingMode": {
+        "$ref": "#/definitions/TrainingMode"
+      },
+      "individualFocusMap": {
+        "$ref": "#/definitions/IndividualFocus"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "academyIds",
+      "activeScoutMissions",
+      "cash",
+      "colors",
+      "currentMonthAccrued",
+      "debtSeasons",
+      "id",
+      "individualFocusMap",
+      "isPlayerClub",
+      "leagueId",
+      "monthlyLedger",
+      "name",
+      "opexPolicies",
+      "reputation",
+      "restrictedScoutingBudget",
+      "seasonalLedgerSummary",
+      "shortName",
+      "sponsorAnnual",
+      "squadIds",
+      "stadiumLevel",
+      "staffLevels",
+      "staffSettings",
+      "teamRoles",
+      "trainingMode"
+    ]
+  },
+  "definitions": {
+    "ClubReputation": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100
+    },
+    "ClubColors": {
+      "type": "object",
+      "properties": {
+        "primary": {
+          "type": "string"
+        },
+        "secondary": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": ["primary", "secondary"]
+    },
+    "StadiumLevel": {
+      "enum": [1, 10, 11, 2, 3, 4, 5, 6, 7, 8, 9],
+      "type": "number"
+    },
+    "StadiumUpgradePending": {
+      "type": "object",
+      "properties": {
+        "targetLevel": {
+          "$ref": "#/definitions/StadiumLevel"
+        },
+        "depositPaid": {
+          "description": "Deposit already paid, in millions of euros.",
+          "type": "number"
+        },
+        "orderedDayIndex": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false,
+      "required": ["depositPaid", "orderedDayIndex", "targetLevel"]
+    },
+    "StaffLevels": {
+      "type": "object",
+      "properties": {
+        "analyst": {
+          "$ref": "#/definitions/StaffLevel"
+        },
+        "fitness": {
+          "$ref": "#/definitions/StaffLevel"
+        },
+        "medical": {
+          "$ref": "#/definitions/StaffLevel"
+        },
+        "academy": {
+          "$ref": "#/definitions/StaffLevel"
+        },
+        "scouting": {
+          "$ref": "#/definitions/StaffLevel"
+        }
+      },
+      "additionalProperties": false,
+      "required": ["academy", "analyst", "fitness", "medical", "scouting"]
+    },
+    "StaffLevel": {
+      "enum": [1, 2, 3, 4, 5],
+      "type": "number"
+    },
+    "StaffSettings": {
+      "type": "object",
+      "properties": {
+        "autoTriageMode": {
+          "$ref": "#/definitions/AutoTriageMode"
+        },
+        "adviceEnabled": {
+          "$ref": "#/definitions/AdviceSettings"
+        }
+      },
+      "additionalProperties": false,
+      "required": ["adviceEnabled", "autoTriageMode"]
+    },
+    "AutoTriageMode": {
+      "enum": ["BALANCED", "CONSERVATIVE", "MANUAL", "RISKY"],
+      "type": "string"
+    },
+    "ScoutMission": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "regionBucket": {
+          "$ref": "#/definitions/RegionBucket"
+        },
+        "countryCode": {
+          "type": "string"
+        },
+        "lockedSlot": {
+          "type": "boolean"
+        },
+        "slotIndex": {
+          "type": "number"
+        },
+        "startedDayIndex": {
+          "type": "number"
+        },
+        "completionDayIndex": {
+          "type": "number"
+        },
+        "cost": {
+          "description": "Committed scouting cost in millions of euros.",
+          "type": "number"
+        },
+        "restrictedPaid": {
+          "type": "number"
+        },
+        "cashPaid": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "cashPaid",
+        "completionDayIndex",
+        "cost",
+        "countryCode",
+        "id",
+        "lockedSlot",
+        "regionBucket",
+        "restrictedPaid",
+        "slotIndex",
+        "startedDayIndex"
+      ]
+    },
+    "RegionBucket": {
+      "enum": [
+        "ANDEAN_MESO_AM",
+        "BRA_AFRO_MIXED_LATAM",
+        "CENTRAL_SOUTH_AFRICA",
+        "EASTERN_EUR_BALKANS",
+        "EAST_ASIA",
+        "IRN_WEST_ASIA",
+        "MEDITERRANEAN_EUR",
+        "NORDIC_NORTH_EUR",
+        "NORTH_AFRICA",
+        "SOUTHERN_CONE_LATAM",
+        "WESTERN_CENTRAL_EUR",
+        "WEST_AFRICA"
+      ],
+      "type": "string"
+    },
+    "OpexPolicies": {
+      "type": "object",
+      "properties": {
+        "preSeasonCampTier": {
+          "$ref": "#/definitions/CampTier"
+        },
+        "travelTier": {
+          "$ref": "#/definitions/TravelTier"
+        }
+      },
+      "additionalProperties": false,
+      "required": ["preSeasonCampTier", "travelTier"]
+    },
+    "CampTier": {
+      "enum": ["BASIC", "NONE", "PREMIUM", "STANDARD"],
+      "type": "string"
+    },
+    "TravelTier": {
+      "enum": ["ECONOMY", "PREMIUM", "STANDARD"],
+      "type": "string"
+    },
+    "FinancialAccrual": {
+      "description": "All ledger amounts are in millions of euros; costs are nonnegative.",
+      "type": "object",
+      "properties": {
+        "income": {
+          "type": "number"
+        },
+        "wages": {
+          "type": "number"
+        },
+        "signingBonuses": {
+          "type": "number"
+        },
+        "transferExpenses": {
+          "type": "number"
+        },
+        "scoutingExpenses": {
+          "type": "number"
+        },
+        "staffExpenses": {
+          "type": "number"
+        },
+        "stadiumExpenses": {
+          "type": "number"
+        },
+        "campExpenses": {
+          "type": "number"
+        },
+        "travelExpenses": {
+          "type": "number"
+        },
+        "otherExpenses": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "campExpenses",
+        "income",
+        "otherExpenses",
+        "scoutingExpenses",
+        "signingBonuses",
+        "stadiumExpenses",
+        "staffExpenses",
+        "transferExpenses",
+        "travelExpenses",
+        "wages"
+      ]
+    },
+    "MonthlyLedgerEntry": {
+      "type": "object",
+      "properties": {
+        "year": {
+          "type": "number"
+        },
+        "month": {
+          "type": "number"
+        },
+        "closingCash": {
+          "type": "number"
+        },
+        "income": {
+          "type": "number"
+        },
+        "wages": {
+          "type": "number"
+        },
+        "signingBonuses": {
+          "type": "number"
+        },
+        "transferExpenses": {
+          "type": "number"
+        },
+        "scoutingExpenses": {
+          "type": "number"
+        },
+        "staffExpenses": {
+          "type": "number"
+        },
+        "stadiumExpenses": {
+          "type": "number"
+        },
+        "campExpenses": {
+          "type": "number"
+        },
+        "travelExpenses": {
+          "type": "number"
+        },
+        "otherExpenses": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "campExpenses",
+        "closingCash",
+        "income",
+        "month",
+        "otherExpenses",
+        "scoutingExpenses",
+        "signingBonuses",
+        "stadiumExpenses",
+        "staffExpenses",
+        "transferExpenses",
+        "travelExpenses",
+        "wages",
+        "year"
+      ]
+    },
+    "SeasonalLedgerSummary": {
+      "type": "object",
+      "properties": {
+        "season": {
+          "type": "number"
+        },
+        "openingCash": {
+          "type": "number"
+        },
+        "closingCash": {
+          "type": "number"
+        },
+        "income": {
+          "type": "number"
+        },
+        "wages": {
+          "type": "number"
+        },
+        "signingBonuses": {
+          "type": "number"
+        },
+        "transferExpenses": {
+          "type": "number"
+        },
+        "scoutingExpenses": {
+          "type": "number"
+        },
+        "staffExpenses": {
+          "type": "number"
+        },
+        "stadiumExpenses": {
+          "type": "number"
+        },
+        "campExpenses": {
+          "type": "number"
+        },
+        "travelExpenses": {
+          "type": "number"
+        },
+        "otherExpenses": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "campExpenses",
+        "closingCash",
+        "income",
+        "openingCash",
+        "otherExpenses",
+        "scoutingExpenses",
+        "season",
+        "signingBonuses",
+        "stadiumExpenses",
+        "staffExpenses",
+        "transferExpenses",
+        "travelExpenses",
+        "wages"
+      ]
+    },
+    "TeamRoles": {
+      "type": "object",
+      "properties": {
+        "captain": {
+          "type": ["null", "string"]
+        },
+        "viceCaptain": {
+          "type": ["null", "string"]
+        },
+        "penaltyTaker": {
+          "type": ["null", "string"]
+        },
+        "freeKickTaker": {
+          "type": ["null", "string"]
+        },
+        "cornerLeftTaker": {
+          "type": ["null", "string"]
+        },
+        "cornerRightTaker": {
+          "type": ["null", "string"]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "captain",
+        "cornerLeftTaker",
+        "cornerRightTaker",
+        "freeKickTaker",
+        "penaltyTaker",
+        "viceCaptain"
+      ]
+    },
+    "TrainingMode": {
+      "enum": ["balanced", "intense", "recovery"],
+      "type": "string"
+    },
+    "AdviceSettings": {
+      "type": "object",
+      "properties": {
+        "analyst": {
+          "type": "boolean"
+        },
+        "fitness": {
+          "type": "boolean"
+        },
+        "medical": {
+          "type": "boolean"
+        },
+        "academy": {
+          "type": "boolean"
+        },
+        "scouting": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false,
+      "required": ["academy", "analyst", "fitness", "medical", "scouting"]
+    },
+    "IndividualFocus": {
+      "description": "Player IDs map to individually selected training categories.",
+      "type": "object",
+      "additionalProperties": {
+        "enum": ["pace", "physical", "shooting", "passing", "dribbling", "defending", "mental", "goalkeeping"]
+      }
+    }
+  },
+  "minItems": 150,
+  "maxItems": 150
+}

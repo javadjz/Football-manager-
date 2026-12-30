@@ -1,0 +1,597 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Option File \u2013 players",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "name": {
+        "type": "string",
+        "minLength": 1
+      },
+      "clubId": {
+        "type": ["null", "string"]
+      },
+      "nationality": {
+        "type": "string",
+        "minLength": 1
+      },
+      "age": {
+        "type": "integer",
+        "minimum": 16
+      },
+      "primaryPosition": {
+        "$ref": "#/definitions/Position"
+      },
+      "secondaryPositions": {
+        "type": "array",
+        "items": {
+          "enum": [
+            "CAM",
+            "CB",
+            "CDM",
+            "CF",
+            "CM",
+            "GK",
+            "LB",
+            "LM",
+            "LW",
+            "LWB",
+            "RB",
+            "RM",
+            "RW",
+            "RWB",
+            "ST"
+          ],
+          "type": "string"
+        }
+      },
+      "skills": {
+        "$ref": "#/definitions/PlayerSkills"
+      },
+      "potential": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 99
+      },
+      "preferredFoot": {
+        "$ref": "#/definitions/PreferredFoot"
+      },
+      "weakFootStars": {
+        "$ref": "#/definitions/WeakFootStars"
+      },
+      "contract": {
+        "$ref": "#/definitions/Contract"
+      },
+      "portrait": {
+        "$ref": "#/definitions/PortraitRef"
+      },
+      "linePerkId": {
+        "description": "Identifier into the line-perk catalogue, not an embedded object.",
+        "anyOf": [
+          {
+            "enum": [
+              "atk_chaos_creator",
+              "atk_clinical_killer",
+              "atk_counter_spear",
+              "atk_target_beacon",
+              "def_aerial_fortress",
+              "def_ball_playing",
+              "def_iron_wall",
+              "def_offside_trap",
+              "gk_air_command",
+              "gk_penalty_specialist",
+              "gk_sweeper_libero",
+              "gk_wall_reflex",
+              "mid_maestro",
+              "mid_press_engine",
+              "mid_shield_breaker",
+              "mid_visionary"
+            ],
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "playerTraits": {
+        "$ref": "#/definitions/PlayerTraits"
+      },
+      "hiddenModifiers": {
+        "$ref": "#/definitions/HiddenModifiers"
+      },
+      "injury": {
+        "$ref": "#/definitions/PlayerInjury"
+      },
+      "staminaNow": {
+        "type": "number"
+      },
+      "morale": {
+        "type": "number"
+      },
+      "matchXp": {
+        "type": "number"
+      },
+      "trainingXp": {
+        "type": "number"
+      },
+      "discipline": {
+        "$ref": "#/definitions/Discipline"
+      },
+      "rootPlayerId": {
+        "type": "string",
+        "minLength": 1
+      },
+      "generation": {
+        "type": "number"
+      },
+      "originClubId": {
+        "type": "string",
+        "minLength": 1
+      },
+      "hasGoldenBootBoost": {
+        "type": "boolean"
+      },
+      "hasBallonDorBoost": {
+        "type": "boolean"
+      },
+      "recentlySignedUntilDay": {
+        "type": "number"
+      },
+      "isTemporaryMatchPlayer": {
+        "type": "boolean"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "age",
+      "clubId",
+      "contract",
+      "generation",
+      "hasBallonDorBoost",
+      "hasGoldenBootBoost",
+      "hiddenModifiers",
+      "id",
+      "isTemporaryMatchPlayer",
+      "linePerkId",
+      "name",
+      "nationality",
+      "originClubId",
+      "playerTraits",
+      "portrait",
+      "potential",
+      "preferredFoot",
+      "primaryPosition",
+      "rootPlayerId",
+      "secondaryPositions",
+      "skills",
+      "weakFootStars"
+    ]
+  },
+  "definitions": {
+    "Position": {
+      "enum": ["CAM", "CB", "CDM", "CF", "CM", "GK", "LB", "LM", "LW", "LWB", "RB", "RM", "RW", "RWB", "ST"],
+      "type": "string"
+    },
+    "PlayerSkills": {
+      "type": "object",
+      "properties": {
+        "acceleration": {
+          "$ref": "#/definitions/Skill"
+        },
+        "sprintSpeed": {
+          "$ref": "#/definitions/Skill"
+        },
+        "speedWithBall": {
+          "$ref": "#/definitions/Skill"
+        },
+        "agility": {
+          "$ref": "#/definitions/Skill"
+        },
+        "balance": {
+          "$ref": "#/definitions/Skill"
+        },
+        "reactions": {
+          "$ref": "#/definitions/Skill"
+        },
+        "stamina": {
+          "$ref": "#/definitions/Skill"
+        },
+        "strength": {
+          "$ref": "#/definitions/Skill"
+        },
+        "jumping": {
+          "$ref": "#/definitions/Skill"
+        },
+        "aggression": {
+          "$ref": "#/definitions/Skill"
+        },
+        "naturalFitness": {
+          "$ref": "#/definitions/Skill"
+        },
+        "workRate": {
+          "$ref": "#/definitions/Skill"
+        },
+        "finishing": {
+          "$ref": "#/definitions/Skill"
+        },
+        "shotPower": {
+          "$ref": "#/definitions/Skill"
+        },
+        "longShots": {
+          "$ref": "#/definitions/Skill"
+        },
+        "volleys": {
+          "$ref": "#/definitions/Skill"
+        },
+        "heading": {
+          "$ref": "#/definitions/Skill"
+        },
+        "penalties": {
+          "$ref": "#/definitions/Skill"
+        },
+        "shortPassing": {
+          "$ref": "#/definitions/Skill"
+        },
+        "longPassing": {
+          "$ref": "#/definitions/Skill"
+        },
+        "throughBalls": {
+          "$ref": "#/definitions/Skill"
+        },
+        "crossing": {
+          "$ref": "#/definitions/Skill"
+        },
+        "freeKickAccuracy": {
+          "$ref": "#/definitions/Skill"
+        },
+        "curve": {
+          "$ref": "#/definitions/Skill"
+        },
+        "firstTouch": {
+          "$ref": "#/definitions/Skill"
+        },
+        "dribbling": {
+          "$ref": "#/definitions/Skill"
+        },
+        "closeControl": {
+          "$ref": "#/definitions/Skill"
+        },
+        "ballRetention": {
+          "$ref": "#/definitions/Skill"
+        },
+        "flair": {
+          "$ref": "#/definitions/Skill"
+        },
+        "bodyFeints": {
+          "$ref": "#/definitions/Skill"
+        },
+        "standingTackle": {
+          "$ref": "#/definitions/Skill"
+        },
+        "slidingTackle": {
+          "$ref": "#/definitions/Skill"
+        },
+        "interceptions": {
+          "$ref": "#/definitions/Skill"
+        },
+        "marking": {
+          "$ref": "#/definitions/Skill"
+        },
+        "defensivePositioning": {
+          "$ref": "#/definitions/Skill"
+        },
+        "shotBlocking": {
+          "$ref": "#/definitions/Skill"
+        },
+        "vision": {
+          "$ref": "#/definitions/Skill"
+        },
+        "composure": {
+          "$ref": "#/definitions/Skill"
+        },
+        "attackPositioning": {
+          "$ref": "#/definitions/Skill"
+        },
+        "decisions": {
+          "$ref": "#/definitions/Skill"
+        },
+        "concentration": {
+          "$ref": "#/definitions/Skill"
+        },
+        "leadership": {
+          "$ref": "#/definitions/Skill"
+        },
+        "gkDiving": {
+          "$ref": "#/definitions/Skill"
+        },
+        "gkHandling": {
+          "$ref": "#/definitions/Skill"
+        },
+        "gkReflexes": {
+          "$ref": "#/definitions/Skill"
+        },
+        "gkPositioning": {
+          "$ref": "#/definitions/Skill"
+        },
+        "gkKicking": {
+          "$ref": "#/definitions/Skill"
+        },
+        "gkCommand": {
+          "$ref": "#/definitions/Skill"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "acceleration",
+        "aggression",
+        "agility",
+        "attackPositioning",
+        "balance",
+        "ballRetention",
+        "bodyFeints",
+        "closeControl",
+        "composure",
+        "concentration",
+        "crossing",
+        "curve",
+        "decisions",
+        "defensivePositioning",
+        "dribbling",
+        "finishing",
+        "firstTouch",
+        "flair",
+        "freeKickAccuracy",
+        "gkCommand",
+        "gkDiving",
+        "gkHandling",
+        "gkKicking",
+        "gkPositioning",
+        "gkReflexes",
+        "heading",
+        "interceptions",
+        "jumping",
+        "leadership",
+        "longPassing",
+        "longShots",
+        "marking",
+        "naturalFitness",
+        "penalties",
+        "reactions",
+        "shortPassing",
+        "shotBlocking",
+        "shotPower",
+        "slidingTackle",
+        "speedWithBall",
+        "sprintSpeed",
+        "stamina",
+        "standingTackle",
+        "strength",
+        "throughBalls",
+        "vision",
+        "volleys",
+        "workRate"
+      ]
+    },
+    "PreferredFoot": {
+      "enum": ["left", "right"],
+      "type": "string"
+    },
+    "WeakFootStars": {
+      "enum": [1, 2, 3, 4, 5],
+      "type": "number"
+    },
+    "Contract": {
+      "type": "object",
+      "properties": {
+        "wage": {
+          "description": "Wage in millions of euros per year.",
+          "type": "number"
+        },
+        "expiresJuneYear": {
+          "type": "number"
+        },
+        "signingBonus": {
+          "description": "Signing bonus in millions of euros.",
+          "type": "number"
+        },
+        "isOnFarewellContract": {
+          "type": "boolean"
+        },
+        "farewellEndSeason": {
+          "type": "number"
+        },
+        "hasPendingTransfer": {
+          "type": "boolean"
+        },
+        "loan": {
+          "$ref": "#/definitions/LoanContract"
+        }
+      },
+      "additionalProperties": false,
+      "required": ["expiresJuneYear", "hasPendingTransfer", "isOnFarewellContract", "signingBonus", "wage"]
+    },
+    "LoanContract": {
+      "type": "object",
+      "properties": {
+        "fromClubId": {
+          "type": "string"
+        },
+        "toClubId": {
+          "type": "string"
+        },
+        "returnSeason": {
+          "type": "number"
+        },
+        "returnSlot": {
+          "$ref": "#/definitions/SlotType"
+        }
+      },
+      "additionalProperties": false,
+      "required": ["fromClubId", "returnSeason", "returnSlot", "toClubId"]
+    },
+    "SlotType": {
+      "enum": ["A", "B"],
+      "type": "string"
+    },
+    "PortraitRef": {
+      "type": "object",
+      "properties": {
+        "portraitType": {
+          "enum": ["fictional", "real"],
+          "type": "string"
+        },
+        "portraitCatalogId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "variantGroupId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "isPortraitRevealed": {
+          "type": "boolean"
+        },
+        "regionBucket": {
+          "$ref": "#/definitions/RegionBucket"
+        }
+      },
+      "additionalProperties": false,
+      "required": ["isPortraitRevealed", "portraitType", "regionBucket"]
+    },
+    "RegionBucket": {
+      "enum": [
+        "ANDEAN_MESO_AM",
+        "BRA_AFRO_MIXED_LATAM",
+        "CENTRAL_SOUTH_AFRICA",
+        "EASTERN_EUR_BALKANS",
+        "EAST_ASIA",
+        "IRN_WEST_ASIA",
+        "MEDITERRANEAN_EUR",
+        "NORDIC_NORTH_EUR",
+        "NORTH_AFRICA",
+        "SOUTHERN_CONE_LATAM",
+        "WESTERN_CENTRAL_EUR",
+        "WEST_AFRICA"
+      ],
+      "type": "string"
+    },
+    "PlayerTraits": {
+      "type": "array",
+      "maxItems": 3,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "PlayerInjury": {
+      "type": "object",
+      "properties": {
+        "severity": {
+          "$ref": "#/definitions/InjurySeverity"
+        },
+        "recoveryDayIndex": {
+          "description": "Season-relative day recovery becomes effective.",
+          "type": "number"
+        }
+      },
+      "additionalProperties": false,
+      "required": ["recoveryDayIndex", "severity"]
+    },
+    "InjurySeverity": {
+      "enum": ["LIGHT_KNOCK", "MINOR", "MODERATE", "SEVERE"],
+      "type": "string"
+    },
+    "CompetitionDiscipline": {
+      "type": "object",
+      "properties": {
+        "cumulativeYellows": {
+          "type": "number"
+        },
+        "seasonYellows": {
+          "type": "number"
+        },
+        "seasonReds": {
+          "type": "number"
+        },
+        "suspensionMatches": {
+          "type": "number"
+        },
+        "resetYellowsOnServe": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "cumulativeYellows",
+        "resetYellowsOnServe",
+        "seasonReds",
+        "seasonYellows",
+        "suspensionMatches"
+      ]
+    },
+    "Skill": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 99
+    },
+    "HiddenModifiers": {
+      "type": "object",
+      "properties": {
+        "bigMatches": {
+          "enum": [-1, -10, -2, -3, -4, -5, -6, -7, -8, -9, 0, 1, 10, 2, 3, 4, 5, 6, 7, 8, 9],
+          "type": "number"
+        },
+        "consistency": {
+          "enum": [-1, -10, -2, -3, -4, -5, -6, -7, -8, -9, 0, 1, 10, 2, 3, 4, 5, 6, 7, 8, 9],
+          "type": "number"
+        },
+        "discipline": {
+          "enum": [-1, -10, -2, -3, -4, -5, -6, -7, -8, -9, 0, 1, 10, 2, 3, 4, 5, 6, 7, 8, 9],
+          "type": "number"
+        },
+        "injuryProneness": {
+          "enum": [-1, -10, -2, -3, -4, -5, -6, -7, -8, -9, 0, 1, 10, 2, 3, 4, 5, 6, 7, 8, 9],
+          "type": "number"
+        },
+        "teamwork": {
+          "enum": [-1, -10, -2, -3, -4, -5, -6, -7, -8, -9, 0, 1, 10, 2, 3, 4, 5, 6, 7, 8, 9],
+          "type": "number"
+        },
+        "ambition": {
+          "enum": [-1, -10, -2, -3, -4, -5, -6, -7, -8, -9, 0, 1, 10, 2, 3, 4, 5, 6, 7, 8, 9],
+          "type": "number"
+        },
+        "loyalty": {
+          "enum": [-1, -10, -2, -3, -4, -5, -6, -7, -8, -9, 0, 1, 10, 2, 3, 4, 5, 6, 7, 8, 9],
+          "type": "number"
+        },
+        "adaptability": {
+          "enum": [-1, -10, -2, -3, -4, -5, -6, -7, -8, -9, 0, 1, 10, 2, 3, 4, 5, 6, 7, 8, 9],
+          "type": "number"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Discipline": {
+      "type": "object",
+      "properties": {
+        "league": {
+          "$ref": "#/definitions/CompetitionDiscipline"
+        },
+        "cup": {
+          "$ref": "#/definitions/CompetitionDiscipline"
+        },
+        "ucl": {
+          "$ref": "#/definitions/CompetitionDiscipline"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

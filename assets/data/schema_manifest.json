@@ -1,0 +1,20 @@
+{
+  "dataSeason": 2026,
+  "schemaVersion": 1,
+  "expectedCounts": {
+    "leagues": 8,
+    "clubs": 150,
+    "main": 3300,
+    "academy": 1650,
+    "scoutPool": 1650,
+    "players": 6600
+  },
+  "schemas": {
+    "clubs": "schemas/clubs.schema.json",
+    "players": "schemas/players.schema.json",
+    "leagues": "schemas/leagues.schema.json",
+    "countries": "schemas/countries.schema.json",
+    "fixtures": "schemas/fixtures.schema.json"
+  },
+  "description": "Counts describe the initialized world. players.json and scoutPool.json use the players schema. Academy players and schedules are generated at career creation."
+}

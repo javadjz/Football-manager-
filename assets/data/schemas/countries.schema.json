@@ -1,0 +1,49 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Option File \u2013 countries",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "countryId": {
+        "type": "string",
+        "minLength": 1
+      },
+      "regionBucket": {
+        "$ref": "#/definitions/RegionBucket"
+      },
+      "scoutedPlayerIds": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "lastScoutedDayIndex": {
+        "type": ["null", "number"]
+      }
+    },
+    "additionalProperties": false,
+    "required": ["countryId", "lastScoutedDayIndex", "regionBucket", "scoutedPlayerIds"]
+  },
+  "definitions": {
+    "RegionBucket": {
+      "enum": [
+        "ANDEAN_MESO_AM",
+        "BRA_AFRO_MIXED_LATAM",
+        "CENTRAL_SOUTH_AFRICA",
+        "EASTERN_EUR_BALKANS",
+        "EAST_ASIA",
+        "IRN_WEST_ASIA",
+        "MEDITERRANEAN_EUR",
+        "NORDIC_NORTH_EUR",
+        "NORTH_AFRICA",
+        "SOUTHERN_CONE_LATAM",
+        "WESTERN_CENTRAL_EUR",
+        "WEST_AFRICA"
+      ],
+      "type": "string"
+    }
+  },
+  "minItems": 50,
+  "maxItems": 50
+}

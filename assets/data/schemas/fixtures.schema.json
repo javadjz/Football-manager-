@@ -1,0 +1,70 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Option File \u2013 fixtures",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "competitionId": {
+        "type": "string",
+        "minLength": 1
+      },
+      "competitionType": {
+        "$ref": "#/definitions/CompetitionType"
+      },
+      "leagueId": {
+        "description": "Stable identifier supplied by the league data catalogue.",
+        "type": "string",
+        "minLength": 1
+      },
+      "season": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "slot": {
+        "$ref": "#/definitions/SlotType"
+      },
+      "dayIndex": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 365
+      },
+      "homeClubId": {
+        "type": "string",
+        "minLength": 1
+      },
+      "awayClubId": {
+        "type": "string",
+        "minLength": 1
+      },
+      "isNeutralFinal": {
+        "type": "boolean"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "awayClubId",
+      "competitionId",
+      "competitionType",
+      "dayIndex",
+      "homeClubId",
+      "id",
+      "season",
+      "slot"
+    ]
+  },
+  "definitions": {
+    "CompetitionType": {
+      "enum": ["cup", "league", "ucl"],
+      "type": "string"
+    },
+    "SlotType": {
+      "enum": ["A", "B"],
+      "type": "string"
+    }
+  }
+}
