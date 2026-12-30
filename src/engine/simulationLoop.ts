@@ -5,7 +5,7 @@ import { postMatch } from './match/postMatch';
 import { getCalendarWeek, dayIndexToUtcDate, getSeasonLength, COMPETITION_CALENDAR } from './calendar';
 import type { WorldState, MatchFixture, MatchResult, MonthlyLedger, FinancialAccrual } from './types';
 import type { RngProvider, StateStore } from './interfaces';
-import { matchSeed } from './rng';
+import { matchSeed, createRng, hashString } from './rng';
 import { calculateMonthlyClubOpEx, getSponsorInstallment } from './math/opex';
 import { runJan1Transition, runJuly1Rollover } from './rules/rolloverRegenAwards';
 import { getCareerAbsoluteDay, resolveEndOfDayOffers } from './rules/transfersLoans';
@@ -201,7 +201,13 @@ export async function advanceSeasonDay(state: WorldState, rng: RngProvider, opts
           );
   }
   s = resolveEndOfDayOffers(s, rng);
-  if (dayIndex + 1 === getSeasonLength(utcYear)) s = await runJuly1Rollover(s, rng, opts.store, opts.slot);
+  if (dayIndex + 1 === getSeasonLength(utcYear))
+    s = await runJuly1Rollover(
+      s,
+      createRng(hashString(s.careerSeed, season, 'rollover')),
+      opts.store,
+      opts.slot,
+    );
   else s.calendar = { ...s.calendar, dayIndex: dayIndex + 1, currentCW: getCalendarWeek(dayIndex + 1) };
   return { state: s, deferred: null };
 }
