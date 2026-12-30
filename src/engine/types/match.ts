@@ -94,6 +94,7 @@ export interface MatchFixture {
   dayIndex: number;
   homeClubId: string;
   awayClubId: string;
+  isNeutralFinal?: boolean;
 }
 
 export type MatchEventType =

@@ -26,6 +26,25 @@ export interface League {
   results: Record<string, MatchResult>;
 }
 
+export type FixtureParticipant =
+  | { kind: 'club'; clubId: string }
+  | { kind: 'winner'; tieId: string }
+  | { kind: 'group'; groupId: string; rank: 1 | 2 };
+
+export interface KnockoutFixturePlan {
+  id: string;
+  tieId: string;
+  competitionId: string;
+  competitionType: 'cup' | 'ucl';
+  leagueId?: LeagueId;
+  season: number;
+  slot: SlotType;
+  dayIndex: number;
+  home: FixtureParticipant;
+  away: FixtureParticipant;
+  neutralFinal: boolean;
+}
+
 export interface KnockoutRound {
   id: string;
   fixtureIds: string[];
@@ -40,6 +59,7 @@ export interface CupState {
   fixtures: MatchFixture[];
   results: Record<string, MatchResult>;
   knockoutRounds: KnockoutRound[];
+  knockoutPlans: KnockoutFixturePlan[];
   winnerClubId: string | null;
 }
 
@@ -57,6 +77,7 @@ export interface UclState {
   pots: UclPots;
   groups: UclGroup[];
   knockoutRounds: KnockoutRound[];
+  knockoutPlans: KnockoutFixturePlan[];
   fixtures: MatchFixture[];
   results: Record<string, MatchResult>;
   winnerClubId: string | null;
