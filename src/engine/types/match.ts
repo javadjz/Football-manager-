@@ -30,8 +30,8 @@ export const LINE_PERK_IDS = [
 export type LinePerkId = (typeof LINE_PERK_IDS)[number];
 
 export const FORMATION_IDS = [
-  '4-4-2', '4-3-3', '4-2-3-1', '4-1-4-1', '4-4-1-1',
-  '4-3-1-2', '3-4-3', '3-5-2', '3-4-2-1', '5-3-2', '5-4-1',
+  '4-3-3-holding', '4-3-3-attack', '4-2-3-1', '4-4-2-flat', '4-4-2-diamond',
+  '4-4-1-1', '4-1-4-1', '4-3-1-2', '3-5-2', '3-4-3', '5-3-2',
 ] as const;
 export type FormationId = (typeof FORMATION_IDS)[number];
 
