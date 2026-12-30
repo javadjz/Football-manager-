@@ -55,6 +55,7 @@ export function createEngine(ctx: MatchContext) {
   return {
     ctx: { ...ctx, home: clone(ctx.home), away: clone(ctx.away) },
     result,
+    compact: false,
     minute: 0,
     rng: createRng(ctx.matchSeed),
     possession: 0,
@@ -104,6 +105,11 @@ export function emit(
   payload?: MatchPayload,
   relatedPlayerId?: string,
 ) {
+  if (
+    e.compact &&
+    ['shot', 'cross', 'corner', 'offside', 'foul', 'save', 'kickoff', 'half_time'].includes(type)
+  )
+    return;
   e.result.events.push({
     id: e.result.fixtureId + ':' + e.result.events.length,
     clubId: e.ctx[s].club.id,
@@ -147,7 +153,7 @@ export function playMinute(e: Engine, resolve: (e: Engine, phase: AttackPhase) =
     control(home) -
     control(away) +
     counter * scale(counter > 0 ? home : away) +
-    (fixture.isNeutralFinal ? 0 : 3);
+    (fixture.isNeutralFinal ? 0 : 5);
   const share = bounded(0.5 + diff * 0.006, 0.25, 0.75);
   e.possession += share;
   const side = rng.chance(share) ? 'home' : 'away';
