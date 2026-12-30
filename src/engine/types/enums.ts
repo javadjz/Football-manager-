@@ -50,7 +50,7 @@ export type CampTier = (typeof CAMP_TIERS)[number];
 export const TRAVEL_TIERS = ['ECONOMY', 'STANDARD', 'PREMIUM'] as const;
 export type TravelTier = (typeof TRAVEL_TIERS)[number];
 
-export const AUTO_TRIAGE_MODES = ['MANUAL', 'CONSERVATIVE', 'BALANCED', 'AGGRESSIVE'] as const;
+export const AUTO_TRIAGE_MODES = ['MANUAL', 'CONSERVATIVE', 'BALANCED', 'RISKY'] as const;
 export type AutoTriageMode = (typeof AUTO_TRIAGE_MODES)[number];
 
 export const ALERT_PRIORITIES = ['CRITICAL', 'TACTICAL', 'INFO'] as const;
