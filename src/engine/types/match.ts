@@ -5,7 +5,7 @@ import type {
 import type { StaffDepartment } from './club';
 
 export const TACTICAL_STYLE_IDS = [
-  'balanced', 'possession', 'gegenpress', 'counter', 'direct', 'low_block',
+  'possession_control', 'gegenpress', 'low_block_counter', 'wing_play', 'direct_route', 'balanced_midblock',
 ] as const;
 export type TacticalStyleId = (typeof TACTICAL_STYLE_IDS)[number];
 
