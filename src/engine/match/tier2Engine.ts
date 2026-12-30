@@ -32,6 +32,7 @@ export function resolveAvailability(e: Engine, auto: boolean) {
 }
 export function finishResult(e: Engine) {
   const r = e.result;
+  r.finalStamina = Object.fromEntries(e.stamina);
   const rated = r.playerLines.map((l) => {
     const side = l.clubId === e.ctx.home.club.id ? ('home' as const) : ('away' as const);
     const row = {

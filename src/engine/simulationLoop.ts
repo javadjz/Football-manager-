@@ -1,3 +1,7 @@
+import { pickNpcLineup } from './ai/npcLineupTactics';
+import { createMatchContext } from './match/context';
+import { simulateTier2 } from './match/tier2Engine';
+import { postMatch } from './match/postMatch';
 import { getCalendarWeek, dayIndexToUtcDate, getSeasonLength, COMPETITION_CALENDAR } from './calendar';
 import type { WorldState, MatchFixture, MatchResult, MonthlyLedger, FinancialAccrual } from './types';
 import type { RngProvider, StateStore } from './interfaces';
@@ -15,7 +19,7 @@ export interface AdvanceOptions {
   slot?: string;
   autoSkip?: boolean;
   liveResult?: MatchResult;
-  simulate: (fixture: MatchFixture, state: WorldState, seed: number) => MatchResult;
+  simulate?: (fixture: MatchFixture, state: WorldState, seed: number) => MatchResult;
   afterMatch?: (state: WorldState, fixture: MatchFixture, result: MatchResult) => WorldState;
 }
 function prepare(s: WorldState) {
@@ -163,7 +167,8 @@ export async function advanceSeasonDay(state: WorldState, rng: RngProvider, opts
   if (live && !opts.autoSkip && !opts.liveResult) return { state: s, deferred: live };
   for (const f of due) {
     const seed = matchSeed(s.careerSeed, season, f.slot, f.id);
-    const r = f === live && opts.liveResult ? opts.liveResult : opts.simulate(f, s, seed);
+    const r =
+      f === live && opts.liveResult ? opts.liveResult : (opts.simulate ?? simulateScheduled)(f, s, seed);
     if (r.fixtureId !== f.id || r.matchSeed !== seed) throw Error('Result mismatch');
     const comp =
       f.competitionType === 'league'
@@ -174,6 +179,11 @@ export async function advanceSeasonDay(state: WorldState, rng: RngProvider, opts
     comp.results[f.id] = r;
     s.lastMatchSeed = seed;
     if (opts.afterMatch) s = opts.afterMatch(s, f, r);
+    else {
+      const settled = postMatch(s, f, r);
+      s = settled.state;
+      comp.results[f.id] = settled.result;
+    }
   }
   if (due.length) {
     for (const l of Object.values(nextComp.leagues))
@@ -197,4 +207,30 @@ export async function advanceSeasonDay(state: WorldState, rng: RngProvider, opts
 }
 function structuredCopy<T>(data: T): T {
   return JSON.parse(JSON.stringify(data));
+}
+
+function simulateScheduled(f: MatchFixture, s: WorldState, seed: number) {
+  const select = (id: string) => {
+    const club = s.clubs[id]!;
+    return {
+      club,
+      ...pickNpcLineup(club, s.players, f, {
+        doubleWeek: f.slot === 'B',
+        stamina: Object.fromEntries(club.squadIds.map((id) => [id, s.players[id]?.staminaNow ?? 100])),
+      }),
+    };
+  };
+  const ctx = createMatchContext(f, select(f.homeClubId), select(f.awayClubId), seed);
+  const u = s.competitions.ucl;
+  if (
+    f.competitionType === 'ucl' &&
+    f.id.endsWith(':2') &&
+    !u?.groups.some((g) => g.fixtureIds.includes(f.id))
+  ) {
+    const first = u?.results[f.id.slice(0, -1) + '1'];
+    if (!first) throw Error('Missing first leg ' + f.id);
+    ctx.knockout = true;
+    ctx.aggregateDiff = first.awayScore - first.homeScore;
+  }
+  return simulateTier2(ctx);
 }

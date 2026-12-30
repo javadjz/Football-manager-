@@ -233,6 +233,8 @@ export interface MatchResult {
   playerLines: PlayerMatchLine[];
   ratings: Record<string, number>;
   motmPlayerId: string | null;
+  finalStamina?: Record<string, number>;
+  scoutingNotes?: string[];
   /** Match revenue in millions of euros. */
   revenue: number;
   matchSeed: number;
