@@ -137,9 +137,19 @@ export function validateOptionFiles(input: unknown, expectedSeason = manifest.da
 
 /** Only top-level data files are bundled. Test fixtures live in a separate subdirectory. */
 export async function loadOptionFiles(expectedSeason = manifest.dataSeason): Promise<OptionFiles> {
-  const sources = import.meta.glob(['../../assets/data/*.json', '!../../assets/data/schema_manifest.json'], {
-    import: 'default',
-  });
+  const sources = import.meta.glob(
+    [
+      '../../assets/data/leagues.json',
+      '../../assets/data/clubs.json',
+      '../../assets/data/players.json',
+      '../../assets/data/countries.json',
+      '../../assets/data/scoutPool.json',
+      '../../assets/data/fixtures.json',
+    ],
+    {
+      import: 'default',
+    },
+  );
   const raw: Record<string, unknown> = { ...manifest };
   for (const name of ['leagues', 'clubs', 'players', 'countries', 'scoutPool', 'fixtures']) {
     const load = sources['../../assets/data/' + name + '.json'];
