@@ -28,7 +28,7 @@ function clubFixture(overrides: Partial<Club> = {}): Club {
     currentMonthAccrued: { ...accrual }, monthlyLedger: [],
     seasonalLedgerSummary: { ...accrual, season: 1, openingCash: 30, closingCash: 30 },
     teamRoles: { captain: null, viceCaptain: null, penaltyTaker: null, freeKickTaker: null, cornerLeftTaker: null, cornerRightTaker: null },
-    trainingMode: 'BALANCED', individualFocusMap: {}, ...overrides,
+    trainingMode: 'balanced', individualFocusMap: {}, ...overrides,
   };
 }
 

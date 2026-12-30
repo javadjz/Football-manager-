@@ -41,7 +41,7 @@ export type RegionBucket = (typeof REGION_BUCKETS)[number];
 export const INJURY_SEVERITIES = ['LIGHT_KNOCK', 'MINOR', 'MODERATE', 'SEVERE'] as const;
 export type InjurySeverity = (typeof INJURY_SEVERITIES)[number];
 
-export const TRAINING_MODES = ['RECOVERY', 'LIGHT', 'BALANCED', 'INTENSIVE'] as const;
+export const TRAINING_MODES = ['recovery', 'balanced', 'intense'] as const;
 export type TrainingMode = (typeof TRAINING_MODES)[number];
 
 export const CAMP_TIERS = ['NONE', 'BASIC', 'STANDARD', 'PREMIUM'] as const;
