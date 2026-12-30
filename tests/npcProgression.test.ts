@@ -5,6 +5,9 @@ import { npcFinanceStaff } from '@/engine/ai/npcFinanceStaff';
 import { npcCanSell, targetOvrBand } from '@/engine/ai/npcTransfers';
 import { guardOvrDrift, progressPlayer } from '@/engine/ai/seasonProgression';
 import { advanceSeasonDay } from '@/engine/simulationLoop';
+import { getSeasonLength } from '@/engine/calendar';
+import { LEAGUE_CONFIG } from '@/engine/config/competitions';
+import { assertInvariants } from '../tools/sim-harness/invariants';
 import { calculateOVR } from '@/engine/math/ovr';
 import { SKILL_KEYS } from '@/engine/math/skills';
 import { validateSquad } from '@/engine/rules/squadGuards';
@@ -45,7 +48,7 @@ it('requires 18 natural appearances to unlock', () => {
   expect(check(17)).toBeNull();
   expect(check(18)).toBe('gk_wall_reflex');
 });
-it('advances all 2945 synthetic fixtures through rollover', async () => {
+it('advances 5890 synthetic fixtures through two consecutive seasons including leap year', async () => {
   const team: TeamMatchStats = {
     goals: 0,
     xG: 0,
@@ -72,37 +75,62 @@ it('advances all 2945 synthetic fixtures through rollover', async () => {
       saved = null;
     },
   };
-  for (let day = 0; day < 365; day++) {
-    s = (
-      await advanceSeasonDay(s, rng, {
-        store,
-        autoSkip: true,
-        simulate: (f, _, seed): MatchResult => {
-          count++;
-          return {
-            fixtureId: f.id,
-            matchSeed: seed,
-            homeScore: 1,
-            awayScore: 0,
-            homeXg: 1,
-            awayXg: 0,
-            stats: { home: { ...team, goals: 1, xG: 1 }, away: team },
-            playerLines: [],
-            events: [],
-            ratings: {},
-            motmPlayerId: null,
-            revenue: 0,
-            appliedCommands: [],
-            staffNotes: [],
-            isExtraTime: false,
-            penalties: { home: 5, away: 4 },
-          };
-        },
-      })
-    ).state;
+  for (let season = 1; season <= 2; season++) {
+    const days = getSeasonLength(s.calendar.utcYear);
+    const oldFixtureIds = new Set(
+      Object.values(s.competitions.leagues).flatMap((league) => league.fixtures.map((f) => f.id)),
+    );
+    for (let day = 0; day < days; day++) {
+      s = (
+        await advanceSeasonDay(s, rng, {
+          store,
+          autoSkip: true,
+          simulate: (f, _, seed): MatchResult => {
+            count++;
+            return {
+              fixtureId: f.id,
+              matchSeed: seed,
+              homeScore: 1,
+              awayScore: 0,
+              homeXg: 1,
+              awayXg: 0,
+              stats: { home: { ...team, goals: 1, xG: 1 }, away: team },
+              playerLines: [],
+              events: [],
+              ratings: {},
+              motmPlayerId: null,
+              revenue: 0,
+              appliedCommands: [],
+              staffNotes: [],
+              isExtraTime: false,
+              penalties: { home: 5, away: 4 },
+            };
+          },
+        })
+      ).state;
+    }
+    expect(count).toBe(2945 * season);
+    expect(s.calendar.season).toBe(season + 1);
+    expect(s.seasonHistory?.map((entry) => entry.season)).toEqual(
+      Array.from({ length: season }, (_, i) => i + 1),
+    );
+    expect(s.seasonHistory?.at(-1)?.scores).toHaveLength(2945);
+    for (const league of Object.values(s.competitions.leagues)) {
+      expect(league.season).toBe(season + 1);
+      expect(league.fixtures.every((f) => !oldFixtureIds.has(f.id))).toBe(true);
+      expect(league.standings.every((row) => row.played === 0)).toBe(true);
+      expect(Object.keys(league.results)).toHaveLength(0);
+    }
+    const ucl = s.competitions.ucl!;
+    const previous = s.seasonHistory!.at(-1)!;
+    expect(ucl.pots[0]).toContain(previous.uclWinner);
+    expect(ucl.pots.flat()).toHaveLength(32);
+    for (const config of LEAGUE_CONFIG)
+      expect(ucl.pots.flat().filter((id) => s.clubs[id]!.leagueId === config.id)).toHaveLength(
+        config.uclBerths,
+      );
+    assertInvariants(s);
   }
-  expect(count).toBe(2945);
-  expect(s.calendar.season).toBe(2);
   expect(
     Object.values(s.clubs).every((x) => Number.isFinite(x.cash) && validateSquad(x, s.players).valid),
   ).toBe(true);
@@ -111,4 +139,4 @@ it('advances all 2945 synthetic fixtures through rollover', async () => {
       (p) => Number.isFinite(p.staminaNow ?? 100) && Object.values(p.skills).every(Number.isFinite),
     ),
   ).toBe(true);
-}, 60000);
+}, 120000);

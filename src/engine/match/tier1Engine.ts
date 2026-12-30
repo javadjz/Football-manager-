@@ -1,5 +1,5 @@
 import { createRng } from '../rng';
-import { TACTICAL_COUNTER_MATRIX, TACTICAL_STYLES, getGegenpressBonusScale } from '../config/tactics';
+import { TACTICAL_COUNTER_MATRIX, TACTICAL_COUNTER_MULTIPLIER, TACTICAL_STYLES, getGegenpressBonusScale } from '../config/tactics';
 import { createSubTracker } from '../rules/disciplineSubs';
 import { POSITION_LINE } from '../config/ovrWeights';
 import type { MatchContext, Side, Athlete, MatchTeamContext } from './context';
@@ -152,7 +152,7 @@ export function playMinute(e: Engine, resolve: (e: Engine, phase: AttackPhase) =
   const diff =
     control(home) -
     control(away) +
-    counter * scale(counter > 0 ? home : away) +
+    counter * TACTICAL_COUNTER_MULTIPLIER * scale(counter > 0 ? home : away) +
     (fixture.isNeutralFinal ? 0 : 5);
   const share = bounded(0.5 + diff * 0.006, 0.25, 0.75);
   e.possession += share;

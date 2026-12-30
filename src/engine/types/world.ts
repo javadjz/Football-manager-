@@ -1,7 +1,7 @@
 import type { LogEntry, SaveSlotId } from '../interfaces';
 import type { Club } from './club';
 import type { LeagueId, RegionBucket, SlotType } from './enums';
-import type { MatchFixture, MatchResult } from './match';
+import type { AppliedMatchCommand, MatchFixture, MatchResult, PenaltyShootoutResult } from './match';
 import type { Player } from './player';
 
 export interface StandingsRow {
@@ -89,6 +89,35 @@ export interface CompetitionState {
   ucl: UclState | null;
 }
 
+/** Compact completed-season history. No raw event logs, media or per-minute snapshots. */
+export interface ArchivedMatchScore {
+  fixtureId: string;
+  competitionId: string;
+  homeClubId: string;
+  awayClubId: string;
+  dayIndex: number;
+  homeScore: number;
+  awayScore: number;
+  matchSeed: number;
+  penalties?: PenaltyShootoutResult;
+  appliedCommands: AppliedMatchCommand[];
+}
+export interface ArchivedPlayerSeason {
+  appearances: number;
+  minutes: number;
+  goals: number;
+  assists: number;
+  averageRating: number;
+}
+export interface ArchivedSeason {
+  season: number;
+  standings: Record<LeagueId, StandingsRow[]>;
+  cupWinners: Record<string, string | null>;
+  uclWinner: string | null;
+  scores: ArchivedMatchScore[];
+  playerStats: Record<string, ArchivedPlayerSeason>;
+}
+
 export type TransferOfferStatus = 'pending' | 'accepted' | 'rejected' | 'withdrawn' | 'expired';
 
 export interface TransferOffer {
@@ -173,6 +202,7 @@ export interface WorldState {
   preparedDay?: string;
   awards: AwardRecord[];
   competitions: CompetitionState;
+  seasonHistory?: ArchivedSeason[];
   calendar: CalendarState;
   rolloverState: RolloverState;
   /** Baseline OVR by player ID for seasonal drift monitoring. */

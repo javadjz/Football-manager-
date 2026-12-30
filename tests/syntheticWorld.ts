@@ -72,7 +72,7 @@ export function syntheticWorld() {
     createFictionalPlayer(
       {
         id: 's' + i,
-        clubId: 'pool',
+        clubId: clubs[i % clubs.length]!.id,
         nationality: 'C' + (i % 50),
         regionBucket: 'EAST_ASIA',
         position: 'CM',

@@ -14,6 +14,7 @@ import {
   recordSubstitution,
   startExtraTime,
 } from '@/engine/rules/disciplineSubs';
+import { nextSeasonCompetitions } from '@/engine/rules/seasonSchedule';
 import { runJan1Transition, runJuly1Rollover } from '@/engine/rules/rolloverRegenAwards';
 import type { WorldState, Club, FinancialAccrual, MatchFixture } from '@/engine/types';
 import { syntheticWorld } from './syntheticWorld';
@@ -143,7 +144,14 @@ it('resumes atomic checkpoints with one prize and regen, aging before queue', as
   const youth = Object.values(world.clubs).flatMap((x) => x.academyIds)[0]!;
   const s = {
     ...world,
-    players: { ...world.players, [youth]: { ...world.players[youth]!, age: 20 } },
+    players: {
+      ...world.players,
+      [youth]: {
+        ...world.players[youth]!,
+        age: 20,
+        injury: { severity: 'MINOR' as const, recoveryDayIndex: 370 },
+      },
+    },
     settlement: { season: 1, grossPrizes: { user: 10 }, retiringIds: [p.id] },
   };
   let saved: WorldState | null = null,
@@ -163,7 +171,10 @@ it('resumes atomic checkpoints with one prize and regen, aging before queue', as
   const out = await runJuly1Rollover(s, rng, store);
   expect(out.clubs.user!.cash).toBeCloseTo(c.cash + 9);
   expect(out.academyQueue).toContain(youth);
+  expect(out.seasonHistory).toHaveLength(1);
+  expect(out.competitions.ucl?.season).toBe(2);
   expect(out.players[youth]!.age).toBe(21);
+  expect(out.players[youth]!.injury?.recoveryDayIndex).toBe(5);
   expect(
     Object.values(out.players)
       .filter((x) => x.rootPlayerId === p.rootPlayerId)
@@ -172,3 +183,20 @@ it('resumes atomic checkpoints with one prize and regen, aging before queue', as
   expect(await runJuly1Rollover(s, rng, store)).toBe(out === saved ? out : saved);
   expect(await runJuly1Rollover(out, rng, store)).toBe(out);
 }, 30000);
+
+it('qualifies the defending UCL holder outside its domestic berth without adding a 33rd club', () => {
+  const state = structuredClone(world);
+  const old = state.competitions.leagues.ENG_1!;
+  const holder = old.standings.at(-1)!.clubId;
+  state.competitions.ucl!.winnerClubId = holder;
+  const next = nextSeasonCompetitions(state, 2);
+  expect(nextSeasonCompetitions(state, 2)).toEqual(next);
+  const ucl = next.ucl!;
+  const english = ucl.pots.flat().filter((id) => state.clubs[id]!.leagueId === 'ENG_1');
+  expect(english.sort()).toEqual([...old.standings.slice(0, 4).map((row) => row.clubId), holder].sort());
+  expect(ucl.pots[0][0]).toBe(holder);
+  expect(ucl.pots.flat()).toHaveLength(32);
+  expect(Object.values(next.leagues).reduce((n, league) => n + league.fixtures.length, 0)).toBe(2678);
+  expect(Object.values(next.cups).reduce((n, cup) => n + cup.knockoutPlans.length, 0)).toBe(142);
+  expect(ucl.fixtures.length + ucl.knockoutPlans.length).toBe(125);
+});

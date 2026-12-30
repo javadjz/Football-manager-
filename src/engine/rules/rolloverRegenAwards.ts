@@ -8,6 +8,7 @@ import { completeStadiumUpgradesOnJuly1 } from './stadiumFinance';
 import { validateSquad } from './squadGuards';
 import { getAcademyPromotionQueue } from './scoutingAcademy';
 import { createFictionalPlayer } from './worldInit';
+import { archiveSeason, nextSeasonCompetitions } from './seasonSchedule';
 import { POSITION_LINE } from '../config/ovrWeights';
 import { LEAGUE_CONFIG, UCL_PRIZES, REPUTATION_ANNUAL_CHANGE_CAP } from '../config/competitions';
 
@@ -340,6 +341,21 @@ export async function runJuly1Rollover(
         break;
       case 'final_squad_check':
         check(s);
+        // Calendar, compact archive and new competitions are saved together with the final checkpoint.
+        const nextCompetitions = nextSeasonCompetitions(s, season + 1);
+        s.seasonHistory = [
+          ...(s.seasonHistory ?? []).filter((entry) => entry.season !== season),
+          archiveSeason(s.competitions, season),
+        ];
+        s.competitions = nextCompetitions;
+        // A June injury that extends into July must carry only its remaining duration.
+        for (const p of Object.values(s.players)) {
+          if (p.injury) {
+            const remaining = p.injury.recoveryDayIndex - getSeasonLength(utcYear);
+            if (remaining <= 0) delete p.injury;
+            else p.injury.recoveryDayIndex = remaining;
+          }
+        }
         s.calendar = {
           season: season + 1,
           utcYear: utcYear + 1,

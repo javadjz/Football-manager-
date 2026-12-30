@@ -23,16 +23,17 @@ export class RingBufferLogger implements Logger {
     return this.entries.map((e) => ({ ...e }));
   }
 }
-function lastMatch(state: WorldState): MatchResult | undefined {
+function lastMatch(state: WorldState): Pick<MatchResult, 'appliedCommands'> | undefined {
   const competitions = [
     ...Object.values(state.competitions.leagues),
     ...Object.values(state.competitions.cups),
     ...(state.competitions.ucl ? [state.competitions.ucl] : []),
   ];
   if (state.lastMatchSeed === null) return undefined;
-  return competitions
-    .flatMap((c) => Object.values(c.results))
-    .find((r) => r.matchSeed === state.lastMatchSeed);
+  return (
+    competitions.flatMap((c) => Object.values(c.results)).find((r) => r.matchSeed === state.lastMatchSeed) ??
+    state.seasonHistory?.at(-1)?.scores.find((r) => r.matchSeed === state.lastMatchSeed)
+  );
 }
 export function buildDebugBundle(state: WorldState, logger: Logger): string {
   const logs = [...state.errorsLog, ...logger.getRecent()]

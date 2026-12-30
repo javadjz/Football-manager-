@@ -9,6 +9,7 @@ import { writeReport, hasFailures } from '../tools/sim-harness/reportWriter';
 import { syntheticWorld } from './syntheticWorld';
 import { pickNpcLineup } from '@/engine/ai/npcLineupTactics';
 import { createMatchContext } from '@/engine/match/context';
+import { archiveSeason, nextSeasonCompetitions } from '@/engine/rules/seasonSchedule';
 import { simulateMatch } from '@/engine/match/runner';
 import type { WorldState } from '@/engine/types';
 import { mkdtemp, readFile, rm } from 'node:fs/promises';
@@ -99,6 +100,19 @@ describe('storage boundaries', () => {
     expect(saved).toEqual({ ...original, events: [], staffNotes: [] });
     expect(backup.players).toEqual(world.players);
     expect(() => assertNoMedia(backup)).not.toThrow();
+  });
+
+  it('keeps final scores, player season stats and debug commands across rollover', () => {
+    const archived = archiveSeason(world.competitions, 1);
+    expect(archived.scores).toHaveLength(1);
+    expect(Object.keys(archived.playerStats).length).toBeGreaterThan(0);
+    expect(archived.scores[0]).not.toHaveProperty('events');
+    const next = { ...world, competitions: nextSeasonCompetitions(world, 2), seasonHistory: [archived] };
+    const backup = JSON.parse(exportQuickBackup(next)) as WorldState;
+    expect(backup.seasonHistory).toEqual([archived]);
+    expect(JSON.parse(buildDebugBundle(next, new RingBufferLogger())).appliedCommands).toEqual(
+      archived.scores[0]!.appliedCommands,
+    );
   });
 
   it('coalesces double taps and serializes actions even after rejection', async () => {

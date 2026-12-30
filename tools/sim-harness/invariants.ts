@@ -72,6 +72,17 @@ export function checkInvariants(state: WorldState, previous?: WorldState): Invar
     ...Object.values(state.competitions.cups),
     ...(state.competitions.ucl ? [state.competitions.ucl] : []),
   ];
+  for (const c of comps) {
+    if (c.season !== state.calendar.season) fail('competition_season', String(c.season));
+    if (c.fixtures.some((f) => f.season !== c.season)) fail('fixture_season', String(c.season));
+  }
+  const history = state.seasonHistory ?? [];
+  unique(
+    history.map((entry) => String(entry.season)),
+    'archived season',
+  );
+  if (history.some((entry) => entry.season >= state.calendar.season))
+    fail('archive_season', 'Archive must precede current season');
   const fixtures = comps.flatMap((c) => c.fixtures);
   unique(
     fixtures.map((f) => f.id),
