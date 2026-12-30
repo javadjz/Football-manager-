@@ -1,4 +1,4 @@
-import { pickNpcLineup } from './ai/npcLineupTactics';
+import { selectClubLineup } from './rules/clubSelection';
 import { createMatchContext } from './match/context';
 import { simulateTier2 } from './match/tier2Engine';
 import { postMatch } from './match/postMatch';
@@ -218,13 +218,7 @@ function structuredCopy<T>(data: T): T {
 function simulateScheduled(f: MatchFixture, s: WorldState, seed: number) {
   const select = (id: string) => {
     const club = s.clubs[id]!;
-    return {
-      club,
-      ...pickNpcLineup(club, s.players, f, {
-        doubleWeek: f.slot === 'B',
-        stamina: Object.fromEntries(club.squadIds.map((id) => [id, s.players[id]?.staminaNow ?? 100])),
-      }),
-    };
+    return selectClubLineup(club, s.players, f);
   };
   const ctx = createMatchContext(f, select(f.homeClubId), select(f.awayClubId), seed);
   const u = s.competitions.ucl;

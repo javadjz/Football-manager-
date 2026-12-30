@@ -1,11 +1,10 @@
-import type {
-  AutoTriageMode, CampTier, LeagueId, RegionBucket,
-  TrainingMode, TravelTier,
-} from './enums';
+import type { AutoTriageMode, CampTier, LeagueId, RegionBucket, TrainingMode, TravelTier } from './enums';
+import type { ClubTactics } from './match';
 import type { SkillCategory } from './player';
 
-type Enumerate<N extends number, A extends number[] = []> =
-  A['length'] extends N ? A[number] : Enumerate<N, [...A, A['length']]>;
+type Enumerate<N extends number, A extends number[] = []> = A['length'] extends N
+  ? A[number]
+  : Enumerate<N, [...A, A['length']]>;
 
 export type ClubReputation = Exclude<Enumerate<101>, 0>;
 export type StadiumLevel = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11;
@@ -70,8 +69,9 @@ export interface MonthlyLedgerEntry extends FinancialAccrual {
   closingCash: number;
 }
 
-type UpTo<T, N extends number, A extends readonly T[] = readonly []> =
-  A['length'] extends N ? A : A | UpTo<T, N, readonly [...A, T]>;
+type UpTo<T, N extends number, A extends readonly T[] = readonly []> = A['length'] extends N
+  ? A
+  : A | UpTo<T, N, readonly [...A, T]>;
 
 /** At most the latest twelve closed months, ordered oldest to newest. */
 export type MonthlyLedger = UpTo<MonthlyLedgerEntry, 12>;
@@ -119,6 +119,7 @@ export interface Club {
   monthlyLedger: MonthlyLedger;
   seasonalLedgerSummary: SeasonalLedgerSummary;
   teamRoles: TeamRoles;
+  tactics?: ClubTactics;
   trainingMode: TrainingMode;
   individualFocusMap: IndividualFocusMap;
 }
