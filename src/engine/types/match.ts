@@ -10,14 +10,14 @@ export const TACTICAL_STYLE_IDS = [
 export type TacticalStyleId = (typeof TACTICAL_STYLE_IDS)[number];
 
 export const POSITION_ROLE_IDS = [
-  'default',
-  'sweeper_keeper', 'shot_stopper',
-  'ball_playing_defender', 'no_nonsense_defender', 'full_back', 'wing_back',
-  'inverted_full_back', 'anchor', 'ball_winning_midfielder',
-  'deep_lying_playmaker', 'box_to_box', 'central_midfielder',
-  'advanced_playmaker', 'attacking_midfielder', 'wide_midfielder',
-  'winger', 'inverted_winger', 'inside_forward', 'false_nine',
-  'target_forward', 'poacher', 'pressing_forward',
+  'default', 'sweeper_keeper', 'traditional_shot_stopper',
+  'ball_playing_cb', 'stopper_cb', 'cover_cb',
+  'attacking_overlap', 'inverted_fb', 'stay_back_fb',
+  'anchor_man', 'deep_lying_playmaker', 'ball_winning_mid',
+  'box_to_box', 'mezzala_runner', 'holding_controller',
+  'classic_no10', 'shadow_striker',
+  'inside_forward', 'traditional_winger', 'tracking_wide_mid',
+  'poacher', 'target_man', 'false_nine',
 ] as const;
 export type PositionRoleId = (typeof POSITION_ROLE_IDS)[number];
 
