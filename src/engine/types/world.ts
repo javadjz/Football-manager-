@@ -137,8 +137,9 @@ export interface RolloverState {
   idempotencyKey: string;
 }
 
-type Enumerate<N extends number, A extends number[] = []> =
-  A['length'] extends N ? A[number] : Enumerate<N, [...A, A['length']]>;
+type Enumerate<N extends number, A extends number[] = []> = A['length'] extends N
+  ? A[number]
+  : Enumerate<N, [...A, A['length']]>;
 
 export type CalendarWeek = Exclude<Enumerate<44>, 0>;
 
@@ -150,8 +151,9 @@ export interface CalendarState {
   currentCW: CalendarWeek;
 }
 
-type UpTo<T, N extends number, A extends readonly T[] = readonly []> =
-  A['length'] extends N ? A : A | UpTo<T, N, readonly [...A, T]>;
+type UpTo<T, N extends number, A extends readonly T[] = readonly []> = A['length'] extends N
+  ? A
+  : A | UpTo<T, N, readonly [...A, T]>;
 
 export type ErrorsLog = UpTo<LogEntry, 20>;
 
@@ -176,6 +178,16 @@ export interface WorldState {
   ovrDriftBaseline: Record<string, number>;
   lastMatchSeed: number | null;
   errorsLog: ErrorsLog;
+  january?: { season: number; steps: string[]; bosmanOpen: boolean; windowOpen: boolean };
+  mandatorySquadQueue?: string[];
+  academyQueue?: string[];
+  settlement?: {
+    season: number;
+    grossPrizes?: Record<string, number>;
+    reputation?: Record<string, number>;
+    retiringIds?: string[];
+    minutes18Months?: Record<string, { played: number; possible: number }>;
+  };
 }
 
 export interface SaveSlotMeta {
