@@ -1,4 +1,4 @@
-import type { Position, RegionBucket, SlotType } from './enums';
+import type { CompetitionType, InjurySeverity, Position, RegionBucket, SlotType } from './enums';
 import type { LinePerkId } from './match';
 
 /** Exactly 8 skill categories, each with 6 unique skills. */
@@ -83,6 +83,20 @@ export type HiddenModifier = -10 | -9 | -8 | -7 | -6 | -5 | -4 | -3 | -2 | -1 |
 
 export type HiddenModifiers = Partial<Record<keyof DerivedHiddenTraits, HiddenModifier>>;
 
+export interface PlayerInjury {
+  severity: InjurySeverity;
+  /** Season-relative day recovery becomes effective. */
+  recoveryDayIndex: number;
+}
+
+export interface CompetitionDiscipline {
+  cumulativeYellows: number;
+  seasonYellows: number;
+  seasonReds: number;
+  suspensionMatches: number;
+  resetYellowsOnServe: boolean;
+}
+
 export interface Player extends RegenFields, PlayerFlags {
   id: string;
   name: string;
@@ -102,4 +116,6 @@ export interface Player extends RegenFields, PlayerFlags {
   linePerkId: LinePerkId | null;
   playerTraits: PlayerTraits;
   hiddenModifiers: HiddenModifiers;
+  injury?: PlayerInjury;
+  discipline?: Partial<Record<CompetitionType, CompetitionDiscipline>>;
 }
