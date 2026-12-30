@@ -1,4 +1,5 @@
 import type { Position, RegionBucket, SlotType } from './enums';
+import type { LinePerkId } from './match';
 
 /** Exactly 8 skill categories, each with 6 unique skills. */
 export const SKILLS_BY_CATEGORY = {
@@ -98,7 +99,7 @@ export interface Player extends RegenFields, PlayerFlags {
   contract: Contract;
   portrait: PortraitRef;
   /** Identifier into the line-perk catalogue, not an embedded object. */
-  linePerkId: string | null;
+  linePerkId: LinePerkId | null;
   playerTraits: PlayerTraits;
   hiddenModifiers: HiddenModifiers;
 }

@@ -22,10 +22,10 @@ export const POSITION_ROLE_IDS = [
 export type PositionRoleId = (typeof POSITION_ROLE_IDS)[number];
 
 export const LINE_PERK_IDS = [
-  'gk_reflexes', 'gk_command', 'gk_distribution', 'gk_one_on_one',
-  'def_marking', 'def_interceptions', 'def_aerial', 'def_organization',
-  'mid_retention', 'mid_transition', 'mid_creativity', 'mid_pressing',
-  'atk_finishing', 'atk_movement', 'atk_aerial', 'atk_pressing',
+  'gk_wall_reflex', 'gk_air_command', 'gk_sweeper_libero', 'gk_penalty_specialist',
+  'def_iron_wall', 'def_offside_trap', 'def_aerial_fortress', 'def_ball_playing',
+  'mid_maestro', 'mid_press_engine', 'mid_shield_breaker', 'mid_visionary',
+  'atk_clinical_killer', 'atk_counter_spear', 'atk_target_beacon', 'atk_chaos_creator',
 ] as const;
 export type LinePerkId = (typeof LINE_PERK_IDS)[number];
 
