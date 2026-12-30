@@ -1,37 +1,84 @@
 import type {
-  AlertPriority, AutoTriageMode, CompetitionType, LeagueId, Position,
-  PositionLine, SlotType, TrainingMode,
+  AlertPriority,
+  AutoTriageMode,
+  CompetitionType,
+  LeagueId,
+  Position,
+  PositionLine,
+  SlotType,
+  TrainingMode,
 } from './enums';
 import type { StaffDepartment } from './club';
 
 export const TACTICAL_STYLE_IDS = [
-  'possession_control', 'gegenpress', 'low_block_counter', 'wing_play', 'direct_route', 'balanced_midblock',
+  'possession_control',
+  'gegenpress',
+  'low_block_counter',
+  'wing_play',
+  'direct_route',
+  'balanced_midblock',
 ] as const;
 export type TacticalStyleId = (typeof TACTICAL_STYLE_IDS)[number];
 
 export const POSITION_ROLE_IDS = [
-  'default', 'sweeper_keeper', 'traditional_shot_stopper',
-  'ball_playing_cb', 'stopper_cb', 'cover_cb',
-  'attacking_overlap', 'inverted_fb', 'stay_back_fb',
-  'anchor_man', 'deep_lying_playmaker', 'ball_winning_mid',
-  'box_to_box', 'mezzala_runner', 'holding_controller',
-  'classic_no10', 'shadow_striker',
-  'inside_forward', 'traditional_winger', 'tracking_wide_mid',
-  'poacher', 'target_man', 'false_nine',
+  'default',
+  'sweeper_keeper',
+  'traditional_shot_stopper',
+  'ball_playing_cb',
+  'stopper_cb',
+  'cover_cb',
+  'attacking_overlap',
+  'inverted_fb',
+  'stay_back_fb',
+  'anchor_man',
+  'deep_lying_playmaker',
+  'ball_winning_mid',
+  'box_to_box',
+  'mezzala_runner',
+  'holding_controller',
+  'classic_no10',
+  'shadow_striker',
+  'inside_forward',
+  'traditional_winger',
+  'tracking_wide_mid',
+  'poacher',
+  'target_man',
+  'false_nine',
 ] as const;
 export type PositionRoleId = (typeof POSITION_ROLE_IDS)[number];
 
 export const LINE_PERK_IDS = [
-  'gk_wall_reflex', 'gk_air_command', 'gk_sweeper_libero', 'gk_penalty_specialist',
-  'def_iron_wall', 'def_offside_trap', 'def_aerial_fortress', 'def_ball_playing',
-  'mid_maestro', 'mid_press_engine', 'mid_shield_breaker', 'mid_visionary',
-  'atk_clinical_killer', 'atk_counter_spear', 'atk_target_beacon', 'atk_chaos_creator',
+  'gk_wall_reflex',
+  'gk_air_command',
+  'gk_sweeper_libero',
+  'gk_penalty_specialist',
+  'def_iron_wall',
+  'def_offside_trap',
+  'def_aerial_fortress',
+  'def_ball_playing',
+  'mid_maestro',
+  'mid_press_engine',
+  'mid_shield_breaker',
+  'mid_visionary',
+  'atk_clinical_killer',
+  'atk_counter_spear',
+  'atk_target_beacon',
+  'atk_chaos_creator',
 ] as const;
 export type LinePerkId = (typeof LINE_PERK_IDS)[number];
 
 export const FORMATION_IDS = [
-  '4-3-3-holding', '4-3-3-attack', '4-2-3-1', '4-4-2-flat', '4-4-2-diamond',
-  '4-4-1-1', '4-1-4-1', '4-3-1-2', '3-5-2', '3-4-3', '5-3-2',
+  '4-3-3-holding',
+  '4-3-3-attack',
+  '4-2-3-1',
+  '4-4-2-flat',
+  '4-4-2-diamond',
+  '4-4-1-1',
+  '4-1-4-1',
+  '4-3-1-2',
+  '3-5-2',
+  '3-4-3',
+  '5-3-2',
 ] as const;
 export type FormationId = (typeof FORMATION_IDS)[number];
 
@@ -69,7 +116,10 @@ export type AppliedMatchCommand = {
 
 /** JSON-compatible payload values only; no binary or platform objects. */
 export type MatchPayloadValue =
-  | string | number | boolean | null
+  | string
+  | number
+  | boolean
+  | null
   | readonly MatchPayloadValue[]
   | { readonly [key: string]: MatchPayloadValue };
 
@@ -98,9 +148,25 @@ export interface MatchFixture {
 }
 
 export type MatchEventType =
-  | 'kickoff' | 'goal' | 'own_goal' | 'shot' | 'save' | 'yellow_card'
-  | 'red_card' | 'injury' | 'substitution' | 'half_time'
-  | 'extra_time' | 'penalty' | 'full_time';
+  | 'cross'
+  | 'offside'
+  | 'corner'
+  | 'foul'
+  | 'shootout'
+  | 'second_yellow'
+  | 'kickoff'
+  | 'goal'
+  | 'own_goal'
+  | 'shot'
+  | 'save'
+  | 'yellow_card'
+  | 'red_card'
+  | 'injury'
+  | 'substitution'
+  | 'half_time'
+  | 'extra_time'
+  | 'penalty'
+  | 'full_time';
 
 export interface MatchEvent {
   id: string;
