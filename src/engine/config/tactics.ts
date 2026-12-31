@@ -54,7 +54,7 @@ export const TACTICAL_STYLES = {
 
 /** Row advantage over column, measured in tactical-fit points. Antisymmetric by construction. */
 /** Calibrated influence on midfield control and chance creation; matrix remains zero-sum. */
-export const TACTICAL_COUNTER_MULTIPLIER = 2;
+export const TACTICAL_COUNTER_MULTIPLIER = 1.88;
 
 type CounterValue = -3 | -2 | 0 | 2 | 3;
 type CounterMatrix = Readonly<Record<TacticalStyleId, Readonly<Record<TacticalStyleId, CounterValue>>>>;
