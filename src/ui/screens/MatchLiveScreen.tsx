@@ -7,7 +7,7 @@ import { selectClubLineup } from '@/engine/rules/clubSelection';
 import { matchSeed } from '@/engine/rng';
 import type { AppliedMatchCommand, MatchFixture, MatchResult, WorldState, StaffAdviceEvent } from '@/engine/types';
 import { getLocale } from '@/i18n';
-import { Badge, Button, Card, EmptyState, StatBar } from '../components';
+import { Badge, Button, Card, EmptyState, StatBar, PlayerPortrait, resolvePlayerPortraits } from '../components';
 import { HalftimePanel } from '../components/match/HalftimePanel';
 import { PenaltyShootoutView } from '../components/match/PenaltyShootoutView';
 import { PostMatchModal } from '../components/match/PostMatchModal';
@@ -99,6 +99,7 @@ function MatchPanel({ world, fixture, store, onFinished }: { world: WorldState; 
   useEffect(() => { if (feed.current) feed.current.scrollTop = feed.current.scrollHeight; }, [match?.session.engine.result.events.length]);
   if (!match) return <Card role="alert" className="text-critical">{fa ? 'ترکیب پیش از بازی را اصلاح کنید.' : 'Fix the pre-kickoff lineup.'} {entry.error}</Card>;
   const e = match.session.engine, result = match.result ?? e.result, team = e.ctx[match.side], report = match.session.advisor.report;
+  const portraits=resolvePlayerPortraits(world,team.xi.map(a=>a.player));
   const staff = team.club.staffLevels;
   const activeAdvice = visibleAdvice(result.staffNotes, e.minute, dismissed).filter(n => n.payload.kind !== 'YELLOW_KNOCK' || e.knocks.has(String(n.payload.playerId)));
   const dismiss = (a: StaffAdviceEvent) => { match.session.advisor.dismiss(a.id, e.minute); setDismissed(old => ({ ...old, [a.id]: e.minute + a.dismissLockMinutes })); };
@@ -167,7 +168,7 @@ function MatchPanel({ world, fixture, store, onFinished }: { world: WorldState; 
       </div>
     </Card>
     <Card className="space-y-2"><h2 className="font-medium">{fa ? 'استقامت ترکیب' : 'XI stamina'}</h2>
-      {team.xi.map(a => <StatBar key={a.player.id} label={a.position + ' · ' + a.player.name} value={Math.round(a.stamina)} tone={a.stamina <= 40 ? 'critical' : a.stamina <= 55 ? 'tactical' : 'neutral'}/>)}
+      {team.xi.map(a => <div key={a.player.id} className="flex items-center gap-2"><PlayerPortrait player={a.player} world={world} resolved={portraits.get(a.player.id)} className="w-9"/><div className="flex-1"><StatBar label={a.position + ' · ' + a.player.name} value={Math.round(a.stamina)} tone={a.stamina <= 40 ? 'critical' : a.stamina <= 55 ? 'tactical' : 'neutral'}/></div></div>)}
     </Card>
   </section>;
 }

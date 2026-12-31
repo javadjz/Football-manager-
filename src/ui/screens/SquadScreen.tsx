@@ -1,3 +1,4 @@
+import { audioAdapter } from '@/audio/audioAdapter';
 import { useMemo, useState } from 'react';
 import { POSITION_LINE } from '@/engine/config/ovrWeights';
 import { calculateOVR } from '@/engine/math/ovr';
@@ -8,7 +9,7 @@ import { TacticsScreen } from './TacticsScreen';
 import { PlayerProfileModal } from './PlayerProfileModal';
 import { getLocale } from '@/i18n';
 import type { Player, WorldState } from '@/engine/types';
-import { Badge, Button, Card, Chip, EmptyState, StatBar } from '../components';
+import { Badge, Button, Card, Chip, EmptyState, StatBar, PlayerPortrait, resolvePlayerPortraits } from '../components';
 import { gameStore, useGameStore, type GameStore } from '../hooks/useGameStore';
 const filters = ['All', 'GK', 'DEF', 'MID', 'ATK', 'U21', 'Expiring'] as const;
 type Filter = (typeof filters)[number];
@@ -82,6 +83,7 @@ export function SquadScreen({
         (ascending ? 1 : -1) * (sort === 'name' ? a.name.localeCompare(b.name) : score(a) - score(b)) ||
         a.id.localeCompare(b.id),
     );
+  const portraits=resolvePlayerPortraits(world,list);
   return (
     <section className="space-y-3">
       <header className="flex items-center justify-between gap-2">
@@ -149,9 +151,10 @@ export function SquadScreen({
           <Card key={p.id} className="space-y-2 p-3">
             <button
               type="button"
-              onClick={() => onPlayer ? onPlayer(p.id) : setProfileId(p.id)}
+              onClick={() => { audioAdapter.playSfx('ui_tap'); if(onPlayer)onPlayer(p.id);else setProfileId(p.id); }}
               className="flex min-h-11 w-full items-center gap-3 text-start"
             >
+              <PlayerPortrait player={p} world={world} resolved={portraits.get(p.id)} className="w-12" />
               <Badge>{p.primaryPosition}</Badge>
               <div className="min-w-0 flex-1">
                 <h3 className="truncate font-medium">{p.name}</h3>

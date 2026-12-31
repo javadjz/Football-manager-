@@ -11,3 +11,5 @@ export * from './EmptyState';
 export * from './Toast';
 export * from './overlay';
 export type { Tone } from './styles';
+
+export * from './PlayerPortrait';

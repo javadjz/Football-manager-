@@ -31,7 +31,7 @@ export function FinanceStaffScreen({store=gameStore}:{store?:GameStore}){
     const cost=STAFF_UPGRADE_COST[level],next={...club,cash:club.cash-cost,staffLevels:{...club.staffLevels,[dept]:level},currentMonthAccrued:{...club.currentMonthAccrued,staffExpenses:club.currentMonthAccrued.staffExpenses+cost}};
     if(dept==='scouting')next.activeScoutMissions=next.activeScoutMissions.map(m=>({...m,lockedSlot:m.slotIndex>=SCOUTING_LEVELS[level].concurrentSlots}));
     return next;
-  },op.kind==='cancel'?'coin':'upgrade');setConfirm(null);};
+  },op.kind==='cancel'?'coin':op.kind==='staff'&&op.level<c.staffLevels[op.dept]?undefined:'upgrade');setConfirm(null);};
   return <section className="space-y-3"><h1 className="text-xl font-semibold">{fa?'مالی و کارکنان':'Finance & staff'}</h1>
     <Card className="flex justify-between"><span>{fa?'موجودی':'Cash'}</span><strong className={debt?'text-critical':''}>{money(c.cash)}</strong></Card>
     {debt&&<Card className="border-critical text-critical text-sm">{fa?'قفل بدهی؛ سفر و اردو اقتصادی، ارتقا ممنوع.':'Debt lock: economy travel and camp, no upgrades.'}</Card>}

@@ -6,7 +6,7 @@ import { getCareerAbsoluteDay } from '@/engine/rules/transfersLoans';
 import { calculateOVR } from '@/engine/math/ovr';
 import { REGION_BUCKETS } from '@/engine/types';
 import { getLocale } from '@/i18n';
-import { Badge, Button, Card, EmptyState, StatBar } from '../components';
+import { Badge, Button, Card, EmptyState, StatBar, PlayerPortrait, resolvePlayerPortraits } from '../components';
 import { gameStore, useGameStore, type GameStore } from '../hooks/useGameStore';
 import { PlayerProfileModal } from './PlayerProfileModal';
 
@@ -25,6 +25,7 @@ export function ScoutingScreen({store=gameStore,onReveal}:{store?:GameStore;onRe
   const club=world.clubs[world.playerClubId]!,config=SCOUTING_LEVELS[club.staffLevels.scouting],day=getCareerAbsoluteDay(world),locked=busy||navigationBlocked,debt=club.cash<0||club.debtSeasons>0;
   const countries=Object.values(world.scoutCountries),selected=country||countries[0]?.countryId||'';
   const reports=countries.flatMap(c=>c.scoutedPlayerIds).filter(id=>world.scoutPoolIds.includes(id)&&world.players[id]?.portrait.isPortraitRevealed);
+  const portraits=resolvePlayerPortraits(world,reports.map(id=>world.players[id]!));
   const missionRows=Array.from({length:Math.max(config.concurrentSlots,...club.activeScoutMissions.map(m=>m.slotIndex+1))},(_,i)=>({index:i,mission:club.activeScoutMissions.find(m=>m.slotIndex===i)}));
   const refundAlerts=(world.inbox??[]).filter(a=>a.id.startsWith('scout-refund:')&&!a.read);
   return <section className="space-y-3"><h1 className="text-xl font-semibold">{fa?'استعدادیابی':'Scouting'}</h1>
@@ -39,7 +40,7 @@ export function ScoutingScreen({store=gameStore,onReveal}:{store?:GameStore;onRe
     </Card>
     <h2 className="font-medium">{fa?'گزارش‌ها':'Reports'} · ±{config.potentialError}</h2>
     {!reports.length&&<EmptyState title={fa?'گزارشی موجود نیست':'No reports yet'}/>}
-    {reports.map(id=>{const p=world.players[id]!,band=scoutedPotentialBand(world,p);return <Card key={id} className={revealed.includes(id)?'motion-safe:animate-pulse border-info':''}><button className="flex min-h-11 w-full justify-between items-center gap-2 text-start" onClick={()=>setProfile(id)}><span>{p.name}<span className="block text-xs text-muted">{p.nationality} · {p.age} · {p.primaryPosition}</span></span><span className="text-end"><strong>{calculateOVR(p.skills,p.primaryPosition)}</strong><span className="block text-xs text-muted">{fa?'پتانسیل تخمینی':'Estimated potential'} {band.join('–')}</span></span></button></Card>;})}
+    {reports.map(id=>{const p=world.players[id]!,band=scoutedPotentialBand(world,p);return <Card key={id} className={revealed.includes(id)?'motion-safe:animate-pulse border-info':''}><button className="flex min-h-11 w-full justify-between items-center gap-2 text-start" onClick={()=>{audioAdapter.playSfx('ui_tap');setProfile(id);}}><PlayerPortrait player={p} world={world} resolved={portraits.get(id)} className="w-12"/><span className="flex-1">{p.name}<span className="block text-xs text-muted">{p.nationality} · {p.age} · {p.primaryPosition}</span></span><span className="text-end"><strong>{calculateOVR(p.skills,p.primaryPosition)}</strong><span className="block text-xs text-muted">{fa?'پتانسیل تخمینی':'Estimated potential'} {band.join('–')}</span></span></button></Card>;})}
     <PlayerProfileModal store={store} playerId={profile} onClose={()=>setProfile(null)}/>
   </section>;
 }

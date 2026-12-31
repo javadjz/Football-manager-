@@ -4,11 +4,10 @@ import { computeSectionAverages, SKILL_CATEGORIES, SKILLS_BY_CATEGORY } from '@/
 import { applyProfileAction, profileBids, profileDepartureBlock, profileReleaseFee, profileRenewalQuote, profileTraits, type ProfileAction } from '@/engine/rules/playerProfileActions';
 import { recentlySignedLock } from '@/engine/rules/squadGuards';
 import { getCareerAbsoluteDay } from '@/engine/rules/transfersLoans';
-import { portraitResolver } from '@/game/portraits/portraitResolver';
-import { FictionalPortrait } from '@/game/portraits/FictionalPortrait';
+import { audioAdapter } from '@/audio/audioAdapter';
 import type { Player, PortraitRef, SkillCategory, WorldState } from '@/engine/types';
 import { dir, getLocale } from '@/i18n';
-import { Badge, Button, Card, Modal, StatBar } from '../components';
+import { Badge, Button, Card, Modal, StatBar, PlayerPortrait } from '../components';
 import { gameStore, useGameStore, type GameStore } from '../hooks/useGameStore';
 
 const categoryNames: Record<SkillCategory, string> = {
@@ -30,21 +29,6 @@ export interface PlayerProfileModalProps {
   store?: GameStore;
   /** Resolve only locally installed, approved catalog assets; never generate a face here. */
   resolvePortraitUrl?: (ref: PortraitRef) => string | undefined;
-}
-
-function PortraitSlot({ player, world, resolvePortraitUrl }: {
-  player: Player; world: WorldState; resolvePortraitUrl?: PlayerProfileModalProps['resolvePortraitUrl'];
-}) {
-  const [failedUrl, setFailedUrl] = useState<string>();
-  const colors = (player.clubId ? world.clubs[player.clubId]?.colors : undefined) ?? { primary: '#15151a', secondary: '#8e8e96' };
-  const roster = Object.values(world.players).filter(p => player.clubId ? p.clubId === player.clubId : !p.clubId && p.nationality === player.nationality && p.portrait.isPortraitRevealed);
-  const resolved = portraitResolver.resolveRoster([...roster, player], player.clubId ?? player.nationality, colors).get(player.id);
-  const url = (player.portrait.isPortraitRevealed ? resolvePortraitUrl?.(player.portrait) : undefined) ?? resolved?.url;
-  return <div className="w-24 shrink-0 overflow-hidden rounded-md border border-border bg-background">
-    {url && failedUrl !== url
-      ? <img src={url} alt={player.name} onError={() => setFailedUrl(url)} className="aspect-[100/112] w-full object-contain" />
-      : <FictionalPortrait player={{ ...player, portrait: { ...player.portrait, isPortraitRevealed: false } }} colors={colors} number={resolved?.number} className="w-full" />}
-  </div>;
 }
 
 function ProfileContent({ player, world, store, onClose, resolvePortraitUrl }: {
@@ -70,6 +54,7 @@ function ProfileContent({ player, world, store, onClose, resolvePortraitUrl }: {
     void actions.update('player-profile:' + player.id, state => applyProfileAction(state, player.id, action))
       .then(() => {
         setConfirmation(null);
+        if (action.kind === 'renew' || action.kind === 'release') audioAdapter.playSfx('coin');
         if (action.kind === 'release') onClose();
         else setMessage(action.kind === 'transfer' || action.kind === 'loan' ? (fa ? 'پیشنهاد در صف پایان روز ثبت شد.' : 'Offer queued for end-of-day resolution.') : (fa ? 'ذخیره شد.' : 'Saved.'));
       }).catch(error => setMessage(error instanceof Error ? error.message : String(error)));
@@ -78,7 +63,7 @@ function ProfileContent({ player, world, store, onClose, resolvePortraitUrl }: {
 
   return <div dir={dir()} className="space-y-3">
     <Card className="flex items-start gap-3 p-3">
-      <PortraitSlot player={player} world={world} {...(resolvePortraitUrl ? { resolvePortraitUrl } : {})} />
+      <PlayerPortrait className="w-24" player={player} world={world} {...(resolvePortraitUrl ? { resolvePortraitUrl } : {})} />
       <div className="min-w-0 flex-1 space-y-2">
         <div className="flex flex-wrap items-center gap-2"><Badge>{player.primaryPosition}</Badge><span className="text-2xl font-semibold tabular-nums">{calculateOVR(player.skills, player.primaryPosition)}</span><Badge>{player.nationality}</Badge></div>
         <dl className="space-y-1 text-sm">
