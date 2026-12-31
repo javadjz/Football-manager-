@@ -7,6 +7,9 @@ import { matchSeed } from '@/engine/rng';
 import type { AppliedMatchCommand, MatchFixture, MatchResult, WorldState, StaffAdviceEvent } from '@/engine/types';
 import { getLocale } from '@/i18n';
 import { Badge, Button, Card, EmptyState, StatBar } from '../components';
+import { HalftimePanel } from '../components/match/HalftimePanel';
+import { PenaltyShootoutView } from '../components/match/PenaltyShootoutView';
+import { PostMatchModal } from '../components/match/PostMatchModal';
 import { StaffAdviceChip, visibleAdvice } from '../components/match/StaffAdviceChip';
 import { InjuryTriageModal } from '../components/match/InjuryTriageModal';
 import { MatchSubsTacticsDrawer, commandMinute } from '../components/match/MatchSubsTacticsDrawer';
@@ -48,6 +51,7 @@ function MatchPanel({ world, fixture, store, onFinished }: { world: WorldState; 
   const [speed, setSpeed] = useState<0 | 1 | 2 | 4>(0);
   const [started, setStarted] = useState(() => !!match?.session.engine.minute);
   const [, render] = useState(0);
+  const [postOpen, setPostOpen] = useState(!!match?.result && !match.settled);
   const [saving, setSaving] = useState(false);
   const [settlementError, setSettlementError] = useState('');
   const feed = useRef<HTMLDivElement>(null);
@@ -65,6 +69,7 @@ function MatchPanel({ world, fixture, store, onFinished }: { world: WorldState; 
     if (!match || match.result) return;
     setSpeed(0);
     match.result = skip ? match.session.skip() : match.session.finish();
+    setPostOpen(!match.result.penalties || skip);
     refresh();
   };
   useEffect(() => {
@@ -135,7 +140,10 @@ function MatchPanel({ world, fixture, store, onFinished }: { world: WorldState; 
     {!match.result ? <div className="grid grid-cols-5 gap-1">
       {([0,1,2,4] as const).map(s => <Button key={s} className="px-1" variant={speed === s ? 'primary' : 'secondary'} disabled={paused && s !== 0} onClick={() => { if (s) setStarted(true); setSpeed(s); }}>{s ? s + 'x' : fa ? 'توقف' : 'Pause'}</Button>)}
       <Button className="px-1" variant="secondary" disabled={paused} onClick={() => { setStarted(true); finish(true); }}>{fa ? 'رد' : 'Skip'}</Button>
-    </div> : <Button className="w-full" busy={saving || busy} disabled={!!match.settled} onClick={() => void settle()}>{match.settled ? (fa ? 'ثبت شد' : 'Saved') : (fa ? 'ثبت نتیجه و ادامه' : 'Save result & advance')}</Button>}
+    </div> : <Button className="w-full" busy={saving || busy} disabled={!!match.settled} onClick={() => setPostOpen(true)}>{match.settled ? (fa ? 'ثبت شد' : 'Saved') : (fa ? 'ثبت نتیجه و ادامه' : 'Save result & advance')}</Button>}
+    {!match.result && e.minute === 45 && speed === 0 && <HalftimePanel session={match.session} side={match.side} onReview={id=>{setSelectedPlayer(id);setDrawer(true);}} onResume={()=>setSpeed(1)}/>}
+    {match.result?.penalties && <PenaltyShootoutView result={match.result} team={team} world={world} homeClubId={fixture.homeClubId} awayClubId={fixture.awayClubId}/>}
+    {postOpen && match.result && !match.settled && <PostMatchModal world={world} fixture={fixture} result={match.result} busy={saving || busy} onClose={()=>setPostOpen(false)} onConfirm={()=>void settle()}/>}
     {!match.result && started && <Button className="w-full" variant="secondary" onClick={() => { setSpeed(0); setDrawer(true); setSelectedPlayer(undefined); }}>{fa ? 'تعویض و تاکتیک' : 'Subs & tactics'}</Button>}
     {!match.result && activeAdvice.map(a => <StaffAdviceChip key={a.id} advice={a} {...(typeof a.payload.playerId === 'string' ? { playerName: lookup(a.payload.playerId) } : {})} onApply={() => showAdvice(a)} onDismiss={() => dismiss(a)}/>)}
     {drawer && <MatchSubsTacticsDrawer open session={match.session} side={match.side} {...(selectedPlayer ? {initialPlayerId:selectedPlayer} : {})} onClose={() => setDrawer(false)} onCommand={command}/>}
