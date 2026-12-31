@@ -35,8 +35,8 @@ function row(capacity: number, cumulative: number, prior: number, baseMatchday: 
 
 /** All costs in millions of euros. Upgrade cost is the deposit for the target level. */
 export const CLUB_OPEX_CONFIG: Readonly<Record<StadiumLevel, StadiumOpexRow>> = {
-  1: row(5000, 0, 0, 0.015),
-  2: row(10000, 10, 0, 0.030),
+  1: row(12500, 0, 0, 0.015),
+  2: row(15000, 10, 0, 0.030),
   3: row(20000, 25, 10, 0.060),
   4: row(30000, 60, 25, 0.100),
   5: row(40000, 120, 60, 0.150),

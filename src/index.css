@@ -98,3 +98,17 @@
   .club-hub-card { min-height: 10rem; }
   .club-shell main { padding-block-start:.5rem; }
 }
+
+@layer components {
+  .club-hub-card:has(.hub-photograph) { min-height: 15rem; }
+  .hub-photo-shade { background: linear-gradient(180deg,rgba(8,18,29,.83) 0%,rgba(8,18,29,.15) 48%,rgba(8,18,29,.9) 100%); }
+  .hub-photo-shade ~ span { text-shadow: 0 1px 3px #0b1725; }
+  .stadium-hero { min-height: clamp(10rem, 27vw, 22rem); }
+  .stadium-caption { min-height: inherit; background: linear-gradient(180deg,transparent 30%,rgba(8,18,29,.88) 100%); }
+  .scene-backdrop { mask-image: linear-gradient(black 50%,transparent); }
+  .screen-scene section.bg-surface { background-color: #14283ae6; }
+}
+@media (orientation: landscape) and (max-height: 600px) {
+  .club-hub-card:has(.hub-photograph) { min-height: 12rem; }
+  .stadium-hero { min-height: 11rem; }
+}

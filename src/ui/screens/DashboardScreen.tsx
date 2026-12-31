@@ -4,6 +4,7 @@ import { dayIndexToUtcDate, COMPETITION_CALENDAR } from '@/engine/calendar';
 import { getAcademyPromotionQueue } from '@/engine/rules/scoutingAcademy';
 import { countSquadGoalkeepers } from '@/engine/rules/squadGuards';
 import type { WorldState, MatchFixture } from '@/engine/types';
+import { StadiumHero } from '../components/SceneArtwork';
 import { getLocale } from '@/i18n';
 import { Badge, Button, Card, Chip, EmptyState } from '../components';
 import { gameStore, useGameStore, type GameStore } from '../hooks/useGameStore';
@@ -103,6 +104,7 @@ export function DashboardScreen({ store = gameStore, navigate, onAcademyQueue }:
           <Badge>{fixture ? 'Slot ' + fixture.slot : fa ? 'استراحت' : 'Rest'}</Badge>
         </div>
       </header>
+      <StadiumHero club={c}/>
       <Card className="fixture-banner space-y-3">
         <h2 className="text-center text-xs uppercase text-gold">{fixture?fixture.competitionId:fa?'مسابقه بعدی':'Next match'}</h2>
         {fixture && opponent ? <>
@@ -111,10 +113,7 @@ export function DashboardScreen({ store = gameStore, navigate, onAcademyQueue }:
             <div><p className="text-4xl font-black text-gold">VS</p><p className="text-xs text-muted">{fa?'روز':'Day'} {fixture.dayIndex} · {fixture.slot}</p></div>
             <div className="flex flex-col items-center gap-1"><span className="club-mark">{home?opponent.shortName:c.shortName}</span><strong>{home?opponent.name:c.name}</strong><Badge>{fixture.isNeutralFinal?'Neutral':fa?'میهمان':'Away'}</Badge></div>
           </div>
-          <div className="football-pitch relative h-24 overflow-hidden rounded-md border border-border">
-            <div className="absolute inset-2 rounded-sm border border-white/40"><div className="absolute inset-y-0 start-1/2 border-s border-white/40"/><div className="absolute start-1/2 top-1/2 size-12 -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/40"/></div>
-            <div className="absolute inset-x-0 bottom-0 flex justify-between bg-black/50 px-3 py-1 text-xs text-white"><span>{fa?'روز مسابقه':'Match day'} · {fixture.dayIndex}</span><span>{Math.max(0,fixture.dayIndex-world.calendar.dayIndex)} {fa?'روز مانده':'days remaining'}</span></div>
-          </div>
+          <p className="text-center text-xs text-muted">Match day {fixture.dayIndex} · {Math.max(0,fixture.dayIndex-world.calendar.dayIndex)} days remaining</p>
         </>:<p className="text-center">{fa?'مسابقه‌ای برنامه‌ریزی نشده':'No scheduled match'}</p>}
       </Card>
       {opponent&&<div className="grid gap-3 min-[640px]:grid-cols-2">

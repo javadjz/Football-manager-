@@ -7,7 +7,7 @@ function tree(path:string):{path:string;bytes:number}[] {
   return readdirSync(path).flatMap(name=>tree(join(path,name)));
 }
 const mb=(n:number)=>(n/1_000_000).toFixed(2);
-const dirs=['dist','assets/data','assets/portraits','assets/audio'];
+const dirs=['dist','assets/data','assets/portraits','assets/audio','assets/backgrounds'];
 const sizes=dirs.map(path=>({path,files:tree(path),exists:existsSync(path)}));
 console.table(sizes.map(({path,files,exists})=>({path,files:files.length,MB:mb(files.reduce((s,f)=>s+f.bytes,0)),status:exists?'present':'missing'})));
 const dist=sizes[0]!;
