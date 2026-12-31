@@ -134,6 +134,8 @@ export interface TransferOffer {
   createdDayIndex: number;
   expiresDayIndex: number;
   status: TransferOfferStatus;
+  /** Explicit approval for a transfer out of the player-controlled club. */
+  sellerApproved?: boolean;
   loanReturn?: { season: number; slot: SlotType };
 }
 

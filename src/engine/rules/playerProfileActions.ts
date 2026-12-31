@@ -80,7 +80,7 @@ export function applyProfileAction(state: WorldState, playerId: string, action: 
   if (action.kind === 'transfer' || action.kind === 'loan') {
     const offer = profileBids(state, player, action.kind).find(bid => bid.toClubId === action.buyerId);
     if (!offer || !canSubmitTransferOffer(state, offer)) throw Error('Bid is no longer available');
-    state.offers[offer.id] = offer;
+    state.offers[offer.id] = { ...offer, sellerApproved: true };
     return state;
   }
   if (player.contract.loan || pending(state, player)) throw Error('Outstanding loan or transfer');

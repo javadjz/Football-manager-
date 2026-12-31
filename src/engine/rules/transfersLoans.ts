@@ -55,7 +55,7 @@ export function canSubmitTransferOffer(state: WorldState, offer: TransferOffer):
   if(offer.kind==='free_agent')return offer.fee===0&&state.freeAgentIds.includes(player.id)&&player.clubId===null;
   if(offer.kind==='scout_pool')return offer.fee===0&&state.scoutPoolIds.includes(player.id)&&player.clubId===null;
   if(offer.kind==='bosman')return offer.fee===0&&canMakeBosmanOffer(player,year,day);
-  if(!isTransferWindowOpen(year,day)||!player.clubId||player.contract.loan||offer.fromClubId!==player.clubId)return false;
+  if(!isTransferWindowOpen(year,day)||!player.clubId||player.contract.loan||player.contract.hasPendingTransfer||offer.fromClubId!==player.clubId)return false;
   const seller=state.clubs[player.clubId];
   if(!seller||!seller.squadIds.includes(player.id)||seller.squadIds.length<=SQUAD_MIN||
     (player.primaryPosition==='GK'&&countSquadGoalkeepers(seller,state.players)<=MIN_GOALKEEPERS))return false;
@@ -100,6 +100,7 @@ export function resolveEndOfDayOffers(state: WorldState,rng: RngProvider): World
     if(offer.status!=='pending')continue;
     if(offer.expiresDayIndex<state.calendar.dayIndex){next.offers[offer.id]={...offer,status:'expired'};continue;}
     if(offer.createdDayIndex>state.calendar.dayIndex)continue;
+    if(offer.fromClubId===state.playerClubId&&offer.sellerApproved!==true)continue;
     const list=groups.get(offer.playerId)??[];list.push(offer);groups.set(offer.playerId,list);
   }
   for(const id of [...groups.keys()].sort()){
@@ -117,4 +118,20 @@ export function resolveEndOfDayOffers(state: WorldState,rng: RngProvider): World
     for(const offer of list)next.offers[offer.id]={...offer,status:offer.id===winner?'accepted':'rejected'};
   }
   return {...next,lastOffersResolvedDay:dayKey};
+}
+
+/** Complete accepted January–June pre-contracts on July 1, exactly once within rollover. */
+export function completeBosmanTransfers(state: WorldState): void {
+  for (const offer of Object.values(state.offers).filter(o=>o.kind==='bosman'&&o.status==='accepted').sort((a,b)=>a.id.localeCompare(b.id))) {
+    const p=state.players[offer.playerId], buyer=state.clubs[offer.toClubId];
+    if(!p?.contract.hasPendingTransfer||p.clubId!==offer.fromClubId||p.contract.expiresJuneYear>state.calendar.utcYear+1)continue;
+    const seller=p.clubId?state.clubs[p.clubId]:undefined;
+    if(!buyer||!seller||buyer.cash<offer.signingBonus||debtLocked(buyer)||buyer.squadIds.length>=SQUAD_MAX||
+       seller.squadIds.length<=SQUAD_MIN||(p.primaryPosition==='GK'&&countSquadGoalkeepers(seller,state.players)<=MIN_GOALKEEPERS)||p.contract.isOnFarewellContract){
+      p.contract.hasPendingTransfer=false;offer.status='rejected';continue;
+    }
+    state.clubs[seller.id]=removeSquadPlayer(seller,p.id);
+    buyer.squadIds.push(p.id);buyer.cash-=offer.signingBonus;buyer.currentMonthAccrued.signingBonuses+=offer.signingBonus;
+    p.clubId=buyer.id;p.contract={...p.contract,wage:offer.wage,signingBonus:offer.signingBonus,expiresJuneYear:offer.expiresJuneYear,hasPendingTransfer:false,isOnFarewellContract:false};
+  }
 }

@@ -10,6 +10,7 @@ import { getAcademyPromotionQueue } from './scoutingAcademy';
 import { createFictionalPlayer } from './worldInit';
 import { archiveSeason, nextSeasonCompetitions } from './seasonSchedule';
 import { POSITION_LINE } from '../config/ovrWeights';
+import { completeBosmanTransfers } from './transfersLoans';
 import { collectSeasonPerformance, progressClubPlayers } from '../ai/playerProgression';
 import { LEAGUE_CONFIG, UCL_PRIZES, REPUTATION_ANNUAL_CHANGE_CAP } from '../config/competitions';
 
@@ -293,6 +294,7 @@ export async function runJuly1Rollover(
         // Persist development and age together so recovery never applies growth twice.
         s.players = progressClubPlayers(s, rng.fork('annual_player_progression'), collectSeasonPerformance(s));
         returnLoans(s, 'A', season + 1);
+        completeBosmanTransfers(s);
         const frozen = new Set(s.scoutPoolIds);
         for (const p of Object.values(s.players)) if (!frozen.has(p.id)) p.age++;
         break;
