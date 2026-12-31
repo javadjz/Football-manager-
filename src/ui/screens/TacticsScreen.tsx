@@ -64,9 +64,9 @@ export function previewTeamFit(world: WorldState, club: Club, tactics: ClubTacti
   const gk = fits.filter(f => f.gk), field = fits.filter(f => !f.gk), share = TACTICAL_STYLES[style].teamStyleFit.goalkeeperShare;
   return gk.length && field.length ? average(gk) * share + average(field) * (1 - share) : average(fits);
 }
-export function TacticsScreen({ store = gameStore, onBack }: { store?: GameStore; onBack?: () => void }) {
+export function TacticsScreen({ store = gameStore, onBack, initialTab = 'styles' }: { store?: GameStore; onBack?: () => void; initialTab?: Tab }) {
   const { world, busy, navigationBlocked, actions } = useGameStore(store), fa = getLocale() === 'fa';
-  const [tab, setTab] = useState<Tab>('styles'), [slotIndex, setSlotIndex] = useState(0);
+  const [tab, setTab] = useState<Tab>(initialTab), [slotIndex, setSlotIndex] = useState(0);
   const tactics = useMemo(() => world ? currentTactics(world, world.clubs[world.playerClubId]!) : null, [world]);
   if (!world || !tactics) return <EmptyState title={fa ? 'بازی فعال نیست' : 'No active career'} />;
   const club = world.clubs[world.playerClubId]!, locked = busy || navigationBlocked;
@@ -79,7 +79,7 @@ export function TacticsScreen({ store = gameStore, onBack }: { store?: GameStore
     if (locked) return;
     void actions.update('tactics', s => { fn(s.clubs[s.playerClubId]!, s); return s; }).catch(() => {});
   };
-  const stylesPanel = <div className="space-y-3">
+  const stylesPanel = <div className="grid gap-3 min-[700px]:grid-cols-2">
     {TACTICAL_STYLE_IDS.map(style => {
       const fit = previewTeamFit(world, club, tactics, style), chosen = tactics.styleId === style;
       const counters = TACTICAL_STYLE_IDS.filter(id => id !== style);
@@ -132,13 +132,13 @@ export function TacticsScreen({ store = gameStore, onBack }: { store?: GameStore
       }}><option value="">{fa ? 'بدون انتخاب' : 'Unassigned'}</option>{roster.map(p => <option value={p.id} key={p.id}>{p.name} · {p.primaryPosition}</option>)}</select>
     </label>)}
   </Card>;
-  const trainingPanel = <div className="space-y-3">
+  const trainingPanel = <div className="grid gap-3 min-[700px]:grid-cols-3">
     {TRAINING_MODES.map(mode => { const config = TRAINING_MODE_CONFIG[mode]; return <Card key={mode} className="space-y-2">
       <h3 className="font-medium">{fa ? modeFa[mode] : title(mode)}</h3>
       <p className="text-sm text-muted">XP {config.xpMultiplier.map(v => Math.round(v * 100) + '%').filter((v,i,a) => i === 0 || v !== a[i-1]).join('–')} · {fa ? 'خستگی' : 'Fatigue'} {config.fatigueMultiplier}× · {fa ? 'ریسک مصدومیت' : 'Injury risk'} {config.injuryRiskMultiplier}×</p>
       <Button className="w-full" disabled={locked || club.trainingMode === mode} variant={club.trainingMode === mode ? 'primary' : 'secondary'} onClick={() => update(c => { c.trainingMode = mode; })}>{club.trainingMode === mode ? (fa ? 'فعال' : 'Active') : (fa ? 'انتخاب' : 'Select')}</Button>
     </Card>; })}
-    <Card className="space-y-3">
+    <Card className="space-y-3 min-[700px]:col-span-3">
       <h3 className="font-medium">{fa ? 'تمرکز فردی' : 'Individual focus'} (+{Math.round(INDIVIDUAL_FOCUS_XP_BONUS * 100)}% XP)</h3>
       {trainees.map(p => <label key={p.id} className="block space-y-1">
         <span className="text-sm">{p.name} · {p.primaryPosition}</span>
@@ -153,7 +153,7 @@ export function TacticsScreen({ store = gameStore, onBack }: { store?: GameStore
     </Card>
   </div>;
   return <section className="space-y-3">
-    <header className="flex items-center justify-between gap-2"><h1 className="text-xl font-semibold">{fa ? 'تاکتیک' : 'Tactics'}</h1>{onBack && <Button variant="ghost" onClick={onBack}>{fa ? 'بازگشت' : 'Back'}</Button>}</header>
+    <header className="flex items-center justify-between gap-2"><h1 className="text-xl font-semibold text-gold">{initialTab==='training'?(fa?'تمرین تیمی':'Team training'):(fa?'تاکتیک':'Tactics')}</h1>{onBack && <Button variant="ghost" onClick={onBack}>{fa ? 'بازگشت' : 'Back'}</Button>}</header>
     <Tabs<Tab> label={fa ? 'تنظیمات تاکتیک' : 'Tactics settings'} value={tab} onChange={setTab} items={[
       { id:'styles', label:fa?'سبک‌ها':'Styles', panel:stylesPanel }, { id:'roles', label:fa?'نقش‌ها':'Roles', panel:rolesPanel },
       { id:'team', label:fa?'وظایف':'Team roles', panel:teamPanel }, { id:'training', label:fa?'تمرین':'Training', panel:trainingPanel },

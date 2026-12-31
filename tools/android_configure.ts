@@ -11,8 +11,8 @@ xml = xml.replace(/<activity\b[^>]*>/g, tag => {
   if (!/android:name="(?:\.MainActivity|[^"]+\.MainActivity)"/.test(tag)) return tag;
   matched = true;
   return /android:screenOrientation=/.test(tag)
-    ? tag.replace(/android:screenOrientation="[^"]*"/, 'android:screenOrientation="portrait"')
-    : tag.replace(/>$/, ' android:screenOrientation="portrait">');
+    ? tag.replace(/android:screenOrientation="[^"]*"/, 'android:screenOrientation="landscape"')
+    : tag.replace(/>$/, ' android:screenOrientation="landscape">');
 });
 if (!matched) throw Error('MainActivity not found; configure orientation in AndroidManifest.xml.');
 let theme = readFileSync(styles, 'utf8');
@@ -31,8 +31,8 @@ function setStyle(name: string, values: Record<string,string>) {
   });
   if(!found)throw Error('Missing native style: '+name);
 }
-setStyle('AppTheme.NoActionBar', {'android:windowBackground':'#0D0D10','android:statusBarColor':'#0D0D10','android:windowLightStatusBar':'false'});
-setStyle('AppTheme.NoActionBarLaunch', {'windowSplashScreenBackground':'#0D0D10','windowSplashScreenAnimatedIcon':'@android:color/transparent','android:windowBackground':'#0D0D10','android:background':'#0D0D10','postSplashScreenTheme':'@style/AppTheme.NoActionBar'});
+setStyle('AppTheme.NoActionBar', {'android:windowBackground':'#0B1725','android:statusBarColor':'#0B1725','android:windowLightStatusBar':'false'});
+setStyle('AppTheme.NoActionBarLaunch', {'windowSplashScreenBackground':'#0B1725','windowSplashScreenAnimatedIcon':'@android:color/transparent','android:windowBackground':'#0B1725','android:background':'#0B1725','postSplashScreenTheme':'@style/AppTheme.NoActionBar'});
 writeFileSync(manifest,xml);
 writeFileSync(styles,theme);
-console.log('Android portrait orientation and dark launch theme configured.');
+console.log('Android landscape orientation and dark launch theme configured.');

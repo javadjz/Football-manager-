@@ -12,7 +12,7 @@ import {
   type WorldState,
 } from '@/engine/types';
 import { getLocale } from '@/i18n';
-import { Badge, Button, Card, EmptyState } from '../components';
+import { Badge, Button, Card, EmptyState, PlayerPortrait, resolvePlayerPortraits } from '../components';
 import { gameStore, useGameStore, type GameStore } from '../hooks/useGameStore';
 import { nextClubFixture } from './DashboardScreen';
 export function lineupFixture(world: WorldState): MatchFixture {
@@ -115,6 +115,7 @@ export function LineupScreen({ store = gameStore, onBack }: { store?: GameStore;
   const reserves = club.squadIds.filter(
     (id) => !tactics.startingXI.some((s) => s.playerId === id) && !tactics.benchIds.includes(id),
   );
+  const portraits=resolvePlayerPortraits(world,club.squadIds.flatMap(id=>world.players[id]?[world.players[id]!]:[]));
   return (
     <section className="space-y-3">
       <header className="flex items-center justify-between">
@@ -140,13 +141,14 @@ export function LineupScreen({ store = gameStore, onBack }: { store?: GameStore;
           </option>
         ))}
       </select>
+      <div className="grid items-start gap-3 min-[700px]:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
       <div
-        className="relative mx-auto aspect-[3/4] max-w-md rounded-lg border border-border bg-surface"
+        className="football-pitch relative mx-auto min-h-[350px] w-full aspect-[4/3] max-w-3xl rounded-lg border border-border"
         dir="ltr"
       >
         <svg
           aria-hidden="true"
-          className="absolute inset-0 h-full w-full text-muted opacity-40"
+          className="absolute inset-0 h-full w-full text-white opacity-60"
           viewBox="0 0 300 400"
           preserveAspectRatio="none"
           fill="none"
@@ -168,15 +170,16 @@ export function LineupScreen({ store = gameStore, onBack }: { store?: GameStore;
               aria-pressed={selected === p?.id}
               aria-label={slot.position + ' ' + (p?.name ?? 'Empty')}
               onClick={() => p && swap(p.id)}
-              style={{ left: slot.x * 100 + '%', top: (1 - slot.y) * 100 + '%' }}
+              style={{ left: (6 + slot.x * 88) + '%', top: (5 + (1 - slot.y) * 90) + '%' }}
               className={
-                'absolute flex min-h-11 min-w-11 -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded border px-1 text-[10px] leading-tight ' +
+                'pitch-player absolute flex min-h-11 min-w-11 -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center px-1 pb-1 text-[10px] leading-tight ' +
                 (selected === p?.id
-                  ? 'border-foreground bg-foreground text-background'
-                  : 'border-muted bg-background')
+                  ? 'outline-2 outline-offset-2 outline-white'
+                  : '')
               }
             >
-              <span>
+              {p&&<PlayerPortrait player={p} world={world} resolved={portraits.get(p.id)} className="w-7"/>}
+              <span className="font-bold">
                 {slot.position} {eff?.ovr ?? '—'}
               </span>
               <span className="max-w-14 truncate">{p?.name.split(' ').at(-1)}</span>
@@ -185,6 +188,7 @@ export function LineupScreen({ store = gameStore, onBack }: { store?: GameStore;
           );
         })}
       </div>
+      <div className="space-y-3">
       <Card role="status" className={selection.valid ? '' : 'border-critical'}>
         <div className="flex items-center justify-between gap-2">
           <span className={selection.valid ? 'text-info' : 'text-critical'}>
@@ -232,6 +236,7 @@ export function LineupScreen({ store = gameStore, onBack }: { store?: GameStore;
               onClick={() => swap(p.id)}
               className="justify-start px-2 text-xs"
             >
+              <PlayerPortrait player={p} world={world} resolved={portraits.get(p.id)} className="w-7"/>
               <span>{p.primaryPosition}</span>
               <span className="truncate">{p.name}</span>
             </Button>
@@ -258,6 +263,7 @@ export function LineupScreen({ store = gameStore, onBack }: { store?: GameStore;
       <Button className="w-full" busy={busy} disabled={!selection.valid} onClick={save}>
         {fa ? 'ذخیره ترکیب' : 'Save lineup'}
       </Button>
+      </div></div>
     </section>
   );
 }

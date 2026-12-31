@@ -8,12 +8,12 @@ export function WelcomeScreen({ store = gameStore }: { store?: GameStore }) {
   const [dialog, setDialog] = useState<'new' | 'saves' | null>(null);
   const fa = getLocale() === 'fa';
   return (
-    <div className="mx-auto flex min-h-[65dvh] max-w-md flex-col justify-center gap-6">
+    <div className="mx-auto grid min-h-[75dvh] max-w-5xl content-center gap-6 min-[640px]:grid-cols-2 min-[640px]:items-center">
       <header>
         <p className="text-sm text-muted">{fa ? 'مدیریت فوتبال آفلاین' : 'Offline football management'}</p>
-        <h1 className="mt-2 text-3xl font-semibold">Football Manager</h1>
+        <h1 className="mt-2 text-4xl font-semibold text-gold-strong">Football Manager</h1>
       </header>
-      <Card className="space-y-3">
+      <Card className="fixture-banner space-y-3 p-6">
         <Button className="w-full" onClick={() => setDialog('new')}>
           {fa ? 'شروع بازی جدید' : 'New career'}
         </Button>

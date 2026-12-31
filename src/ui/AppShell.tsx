@@ -9,12 +9,14 @@ import type { AudioAdapter } from '@/engine/interfaces';
 import { getPreferences, subscribePreferences } from './preferences';
 import { Button, Modal, Toast, dismissTopOverlay } from './components';
 import { gameStore, useGameStore, type GameStore } from './hooks/useGameStore';
-export const NAV_ITEMS = ['home', 'squad', 'match', 'market', 'club'] as const;
-export type AppRoute = (typeof NAV_ITEMS)[number];
+export const NAV_ITEMS = ['market', 'squad', 'home', 'training', 'club'] as const;
+export type AppRoute = (typeof NAV_ITEMS)[number] | 'match';
 const labels = {
-  en: ['Home', 'Squad', 'Match / Comp', 'Market', 'Club'],
-  fa: ['خانه', 'بازیکنان', 'مسابقات', 'بازار', 'باشگاه'],
+  en: ['Transfers', 'Squad', 'Calendar', 'Training', 'Club'],
+  fa: ['نقل و انتقالات', 'تیم', 'تقویم', 'تمرین', 'باشگاه'],
 };
+const icons = ['⇄','♟','▦','◎','◆'];
+const routeTitle: Record<AppRoute,number> = {market:0,squad:1,home:2,training:3,club:4,match:2};
 export interface AppShellProps {
   renderScreen: (route: AppRoute, navigate: (route: AppRoute) => void) => ReactNode;
   store?: GameStore;
@@ -47,7 +49,7 @@ export function AppShell({ renderScreen, store = gameStore, audio = audioAdapter
     let remove: (() => Promise<void>) | undefined;
     if (Capacitor.getPlatform() === 'android') {
       const warn=(error:unknown)=>store.logger.push({utcMs:Date.now(),level:'warn',message:String(error)});
-      void ScreenOrientation.lock({orientation:'portrait'}).catch(warn);
+      void ScreenOrientation.lock({orientation:'landscape'}).catch(warn);
       void StatusBar.setStyle({style:Style.Dark}).catch(warn);
     }
     if (Capacitor.isNativePlatform())
@@ -85,10 +87,18 @@ export function AppShell({ renderScreen, store = gameStore, audio = audioAdapter
   return (
     <div
       dir={dir(locale)}
-      className="min-h-dvh bg-background text-foreground pt-[var(--safe-area-inset-top)] ps-[var(--safe-area-inset-inline-start)] pe-[var(--safe-area-inset-inline-end)]"
+      className="club-shell min-h-dvh bg-background text-foreground pt-[var(--safe-area-inset-top)] ps-[var(--safe-area-inset-inline-start)] pe-[var(--safe-area-inset-inline-end)]"
     >
+      {world && (() => {
+        const club=world.clubs[world.playerClubId]!;
+        return <header className="club-topbar sticky top-[var(--safe-area-inset-top)] z-20 flex min-h-14 items-center justify-between gap-3 px-3 py-1.5">
+          <div className="flex min-w-0 flex-1 items-center gap-2"><span className="club-mark">{club.shortName}</span><div className="min-w-0"><strong className="block truncate text-sm">{club.name}</strong><span dir="ltr" className={'text-xs tabular-nums '+(club.cash<0?'text-critical':'text-info')}>€{club.cash.toFixed(2)}M</span></div></div>
+          <div className="shrink-0 text-center"><h1 className="text-sm font-bold text-gold-strong">{route==='match'?(locale==='fa'?'مسابقات':'Match / Competition'):labels[locale][routeTitle[route]]}</h1>{locale==='fa'&&<p className="text-[10px] uppercase text-muted">{route==='match'?'MATCH':labels.en[routeTitle[route]]}</p>}</div>
+          <div className="flex flex-1 justify-end text-xs text-muted" dir="ltr">S{world.calendar.season} · CW{world.calendar.currentCW}</div>
+        </header>;
+      })()}
       <main
-        className="mx-auto max-w-3xl px-3 py-4 pb-[calc(5rem+var(--safe-area-inset-bottom))]"
+        className="mx-auto max-w-[96rem] px-3 py-3 pb-[calc(4.5rem+var(--safe-area-inset-bottom))]"
         aria-busy={busy}
       >
         {renderScreen(route, navigate)}
@@ -96,22 +106,22 @@ export function AppShell({ renderScreen, store = gameStore, audio = audioAdapter
       {world && (
         <nav
           aria-label={locale === 'fa' ? 'ناوبری اصلی' : 'Main navigation'}
-          className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-background pb-[var(--safe-area-inset-bottom)] ps-[var(--safe-area-inset-inline-start)] pe-[var(--safe-area-inset-inline-end)]"
+          className="club-nav fixed inset-x-0 bottom-0 z-30 border-t border-border pb-[var(--safe-area-inset-bottom)] ps-[var(--safe-area-inset-inline-start)] pe-[var(--safe-area-inset-inline-end)]"
         >
-          <div className="mx-auto grid max-w-3xl grid-cols-5">
+          <div className="mx-auto grid max-w-[96rem] grid-cols-5">
             {NAV_ITEMS.map((item, index) => (
               <Button
                 key={item}
                 variant="ghost"
                 disabled={blocked}
-                aria-current={route === item ? 'page' : undefined}
+                aria-current={route === item || (item==='home'&&route==='match') ? 'page' : undefined}
                 onClick={() => navigate(item)}
                 className={
-                  'rounded-none border-t-2 border-x-0 border-b-0 px-1 text-[11px] leading-tight ' +
-                  (route === item ? 'border-t-foreground text-foreground' : 'border-t-transparent text-muted')
+                  'rounded-none border-t-2 border-x-0 border-b-0 px-1 text-xs leading-tight flex-col gap-0.5 ' +
+                  (route === item || (item==='home'&&route==='match') ? 'border-t-gold text-gold' : 'border-t-transparent text-muted')
                 }
               >
-                {labels[locale][index]}
+                <span aria-hidden="true" className="text-base leading-none">{icons[index]}</span><span>{labels[locale][index]}</span>{locale==='fa'&&<span className="hidden text-[9px] uppercase text-muted min-[600px]:block">{labels.en[index]}</span>}
               </Button>
             ))}
           </div>

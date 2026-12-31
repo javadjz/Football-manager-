@@ -6,16 +6,16 @@ const config: CapacitorConfig = {
   appId: 'com.javadjz.footballmanager',
   appName: 'Football Manager',
   webDir: 'dist',
-  backgroundColor: '#0D0D10',
-  android: { backgroundColor: '#0D0D10' },
+  backgroundColor: '#0B1725',
+  android: { backgroundColor: '#0B1725' },
   plugins: {
     SplashScreen: {
-      backgroundColor: '#0D0D10',
+      backgroundColor: '#0B1725',
       launchAutoHide: true,
       launchShowDuration: 500,
       showSpinner: false,
     },
-    StatusBar: { style: 'DARK', backgroundColor: '#0D0D10', overlaysWebView: false },
+    StatusBar: { style: 'DARK', backgroundColor: '#0B1725', overlaysWebView: false },
   },
 };
 export default config;

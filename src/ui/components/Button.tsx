@@ -7,7 +7,7 @@ export interface ButtonProps extends ComponentPropsWithRef<'button'> {
   busyLabel?: string;
 }
 const variants = {
-  primary: 'bg-foreground text-background border-foreground active:bg-muted',
+  primary: 'bg-gold text-background border-gold-strong active:bg-gold-strong',
   secondary: 'bg-surface text-foreground border-border active:bg-background',
   ghost: 'bg-transparent text-foreground border-transparent active:bg-surface',
   danger: 'bg-surface text-critical border-critical active:bg-background',

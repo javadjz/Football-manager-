@@ -71,7 +71,7 @@ export function NewCareerModal({
   }, [files, weakest, league, seed]);
   const inherited =
     files?.players.filter(
-      (p) => (p.contract.loan?.fromClubId ?? p.clubId) === weakest?.id && p.portrait.portraitType === 'real',
+      (p) => (p.contract.loan?.fromClubId ?? p.clubId) === weakest?.id,
     ).length ?? 0;
   const owner = preview?.clubs[preview.playerClubId];
   const occupied = slots.some((m) => m.slotId === slot);
@@ -145,7 +145,7 @@ export function NewCareerModal({
             {fa ? 'جایگزین' : 'Replaces'}: {weakest?.name ?? '—'}
           </p>
           <p>
-            {fa ? 'بازیکنان واقعی' : 'Inherited real players'}: {inherited}
+            {fa ? 'بازیکنان به‌ارث‌رسیده' : 'Inherited roster'}: {inherited}
           </p>
           <p>
             {fa ? 'نقدینگی' : 'Starting cash'}: €{owner?.cash.toFixed(2) ?? '—'}M

@@ -65,7 +65,7 @@ export function Tabs<T extends string>({ items, value, onChange, label, classNam
             className={cx(
               touchTarget,
               'flex-1 whitespace-nowrap border-b-2 px-3 text-sm disabled:opacity-45',
-              value === t.id ? 'border-foreground text-foreground' : 'border-transparent text-muted',
+              value === t.id ? 'border-gold text-gold-strong' : 'border-transparent text-muted',
             )}
           >
             {t.label}

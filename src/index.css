@@ -2,14 +2,17 @@
 
 @theme static {
   --color-*: initial;
-  --color-background: #0D0D10;
-  --color-surface: #15151A;
-  --color-border: #26262E;
-  --color-foreground: #F5F5F7;
-  --color-muted: #8E8E96;
-  --color-critical: #C58B8B;
-  --color-tactical: #BEAC83;
-  --color-info: #9BAABB;
+  --color-background: #0B1725;
+  --color-surface: #14283A;
+  --color-border: #345064;
+  --color-foreground: #F3F4F4;
+  --color-muted: #A5B5C4;
+  --color-critical: #E3A0A0;
+  --color-tactical: #DAB977;
+  --color-info: #8FCCA3;
+  --color-gold: #DAB977;
+  --color-gold-strong: #E8CD91;
+  --color-panel-deep: #102132;
 
   --shadow-*: initial;
   --inset-shadow-*: initial;
@@ -73,4 +76,25 @@
   padding-block-end: var(--safe-area-inset-bottom);
   padding-inline-start: var(--safe-area-inset-inline-start);
   padding-inline-end: var(--safe-area-inset-inline-end);
+}
+
+/* Landscape club-management UI. All scenery below is CSS, not player artwork. */
+@layer components {
+  .club-shell { background: radial-gradient(ellipse at 50% 0%, #1d354a 0%, #0b1725 55%); }
+  .club-topbar { background: linear-gradient(90deg, #102031, #193347 50%, #102031); border-bottom: 1px solid #82704c; }
+  .club-nav { background: linear-gradient(180deg,#172e42,#0e1e2d); border-top: 1px solid #345064; }
+  .club-nav button[aria-current="page"] { color: #e8cd91; border-top-color: #dab977; background: linear-gradient(180deg,#69593762,transparent); }
+  .club-hub { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,240px),1fr)); gap: .75rem; }
+  .club-hub-card { position: relative; display:flex; flex-direction:column; justify-content:space-between; overflow:hidden; min-height: 12rem; text-align:start; border-radius:.8rem; border:1px solid #45627a; padding: 1rem; background:linear-gradient(150deg,#234052,#102132 75%); isolation:isolate; }
+  .club-hub-card:active { border-color:#dab977; background:#1b3444; }
+  .club-hub-card .hub-motif { position:absolute; inset-inline-end: .75rem; top: 40%; font-size:clamp(3rem,12vw,7.5rem); color:#dab977; opacity:.12; line-height:1; pointer-events:none; z-index:-1; }
+  .club-hub-card .hub-action { border-top:1px solid #45627a; padding-top:.7rem; margin-top:.8rem; color:#e8cd91; font-weight:600; }
+  .football-pitch { background: repeating-linear-gradient(0deg,#234b35 0%,#234b35 12.5%,#2d593e 12.5%,#2d593e 25%); }
+  .pitch-player { background:linear-gradient(155deg,#e7cf91,#a68041); color:#14283a; border:1px solid #e8cd91; clip-path: polygon(0 0,100% 0,100% 85%,50% 100%,0 85%); }
+  .fixture-banner { background:linear-gradient(105deg,#192f45,#102132 48%,#263d46); border-color:#82704c; }
+  .club-mark { display:grid;place-items:center; width:2.6rem;height:2.6rem; border:1px solid #dab977;border-radius:.6rem; background:#122333; color:#e8cd91;font-weight:700; font-size:.72rem; flex-shrink:0; }
+}
+@media (orientation: landscape) and (max-height: 600px) {
+  .club-hub-card { min-height: 10rem; }
+  .club-shell main { padding-block-start:.5rem; }
 }

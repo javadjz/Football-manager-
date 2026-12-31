@@ -79,7 +79,7 @@ export function DialogFrame({
         'fixed z-50 max-h-[calc(100dvh-var(--safe-area-inset-top)-var(--safe-area-inset-bottom)-1rem)] overflow-y-auto border border-border bg-surface text-foreground backdrop:bg-background/80',
         sheet
           ? 'inset-x-0 bottom-0 top-auto m-0 w-full max-w-none rounded-t-xl pb-[max(1rem,var(--safe-area-inset-bottom))]'
-          : 'inset-0 m-auto w-[calc(100%-2rem)] max-w-md rounded-xl',
+          : 'inset-0 m-auto w-[calc(100%-2rem)] max-w-3xl rounded-xl',
         className,
       )}
     >

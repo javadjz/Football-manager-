@@ -8,6 +8,7 @@ import { matchSeed } from '@/engine/rng';
 import type { AppliedMatchCommand, MatchFixture, MatchResult, WorldState, StaffAdviceEvent } from '@/engine/types';
 import { getLocale } from '@/i18n';
 import { Badge, Button, Card, EmptyState, StatBar, PlayerPortrait, resolvePlayerPortraits } from '../components';
+import { LivePitch } from '../components/match/LivePitch';
 import { HalftimePanel } from '../components/match/HalftimePanel';
 import { PenaltyShootoutView } from '../components/match/PenaltyShootoutView';
 import { PostMatchModal } from '../components/match/PostMatchModal';
@@ -127,7 +128,7 @@ function MatchPanel({ world, fixture, store, onFinished }: { world: WorldState; 
   const avgStamina = team.xi.reduce((sum, p) => sum + p.stamina, 0) / Math.max(1, team.xi.length);
   const pct = (n: number) => Math.round(n * 100) + '%';
   return <section className="space-y-3">
-    <Card className="space-y-3 text-center">
+    <Card className="fixture-banner space-y-3 text-center">
       <div className="flex justify-between gap-2"><Badge>{fixture.competitionId}</Badge><Badge>{match.result ? 'FT' : e.minute === 0 ? (fa ? 'پیش از مسابقه' : 'Pre-match') : e.minute + '′'} {result.isExtraTime ? 'ET' : ''}</Badge></div>
       <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
         <h2 className="text-sm font-medium">{e.ctx.home.club.name}</h2>
@@ -139,6 +140,9 @@ function MatchPanel({ world, fixture, store, onFinished }: { world: WorldState; 
       <div className="flex h-2 overflow-hidden rounded bg-border" aria-label="Possession"><div className="bg-foreground" style={{ width: (e.minute ? result.stats.home.possession : 50) + '%' }}/><div className="flex-1 bg-muted"/></div>
       <div className="flex justify-between text-xs text-muted"><span>{e.minute ? result.stats.home.possession.toFixed(0) : '50'}%</span><span>{fa ? 'مالکیت' : 'Possession'}</span><span>{e.minute ? result.stats.away.possession.toFixed(0) : '50'}%</span></div>
     </Card>
+    <div className="grid items-start gap-3 min-[800px]:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)]">
+    <div className="space-y-3">
+    <LivePitch home={e.ctx.home} away={e.ctx.away} world={world} ownerSide={match.side} interactive={started&&!match.result} onPlayer={id=>{setSpeed(0);setSelectedPlayer(id);setDrawer(true);}}/>
     {!started && !match.result && <Card className="space-y-2 text-sm"><h2 className="font-medium">{fa ? 'گزارش پیش از بازی کارکنان' : 'Pre-match staff report'}</h2>
       <p>{fa ? 'آنالیزور' : 'Analyst'} L{staff.analyst}: {fa ? 'کانتر' : 'Counter'} {report.counter > 0 ? '+' : ''}{report.counter} · {pct(report.accuracy)}</p>
       <p>{fa ? 'بدنساز' : 'Fitness'} L{staff.fitness}: {Math.round(avgStamina)}% · {fa ? 'کاهش خستگی' : 'Drain cut'} {pct(-FITNESS_LEVELS[staff.fitness].drainCut)}</p>
@@ -161,6 +165,7 @@ function MatchPanel({ world, fixture, store, onFinished }: { world: WorldState; 
       onSub={() => { if (triage) dismiss(triage); setSelectedPlayer(knockId); setDrawer(true); setTriage(null); }}/>
     {commandError && <p role="alert" className="text-critical text-sm">{commandError}</p>}
     {settlementError && <p role="alert" className="text-sm text-critical">{settlementError}</p>}
+    </div><aside className="space-y-3">
     <Card className="space-y-2"><h2 className="font-medium">{fa ? 'رویدادها' : 'Match events'}</h2>
       <div ref={feed} className="max-h-64 overflow-y-auto space-y-1 text-sm" role="log" aria-live="off">
         {result.events.map(event => <div key={event.id} className="flex gap-2 border-b border-border py-1"><span className="w-10 shrink-0 text-muted">{event.minute}′</span><span className="min-w-0 flex-1">{label(event.type)} {lookup(event.playerId)}</span>{event.clubId && <span className="text-muted">{world.clubs[event.clubId]?.shortName}</span>}</div>)}
@@ -170,6 +175,7 @@ function MatchPanel({ world, fixture, store, onFinished }: { world: WorldState; 
     <Card className="space-y-2"><h2 className="font-medium">{fa ? 'استقامت ترکیب' : 'XI stamina'}</h2>
       {team.xi.map(a => <div key={a.player.id} className="flex items-center gap-2"><PlayerPortrait player={a.player} world={world} resolved={portraits.get(a.player.id)} className="w-9"/><div className="flex-1"><StatBar label={a.position + ' · ' + a.player.name} value={Math.round(a.stamina)} tone={a.stamina <= 40 ? 'critical' : a.stamina <= 55 ? 'tactical' : 'neutral'}/></div></div>)}
     </Card>
+    </aside></div>
   </section>;
 }
 export function MatchLiveScreen({ store = gameStore, onFinished }: { store?: GameStore; onFinished?: (result: MatchResult) => void }) {

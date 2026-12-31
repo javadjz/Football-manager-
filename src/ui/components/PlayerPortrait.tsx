@@ -40,6 +40,6 @@ export function PlayerPortrait({player,world,resolved,className='',resolvePortra
     </div>
     {url&&failed!==url&&<img key={url} alt="" aria-hidden="true" loading="lazy" decoding="async" src={url} onLoad={()=>setLoaded(url)} onError={()=>setFailed(url)}
       className={'absolute inset-0 h-full w-full object-contain transition-opacity duration-300 motion-reduce:transition-none '+(ready?'opacity-100':'opacity-0')}/>}
-    <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-[12%] bg-gradient-to-t from-[#0D0D10] to-transparent"/>
+    <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-[12%] bg-gradient-to-t from-background to-transparent"/>
   </div>;
 }

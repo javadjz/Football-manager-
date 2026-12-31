@@ -134,6 +134,7 @@ export function SquadScreen({
         </Button>
       </div>
       {!list.length && <EmptyState title={fa ? 'بازیکنی یافت نشد' : 'No players match this filter'} />}
+      <div className="grid gap-3 min-[700px]:grid-cols-2 min-[1050px]:grid-cols-3">
       {list.map((p) => {
         const statuses = [
           ...(p.injury && p.injury.recoveryDayIndex > world.calendar.dayIndex
@@ -184,6 +185,7 @@ export function SquadScreen({
           </Card>
         );
       })}
+      </div>
       <PlayerProfileModal store={store} playerId={profileId} onClose={() => setProfileId(null)} />
     </section>
   );
