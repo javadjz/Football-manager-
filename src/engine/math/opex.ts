@@ -14,6 +14,19 @@ function nonnegative(value: number): number {
   return value;
 }
 
+/** Nearest supported capacity; equidistant capacities choose the larger stadium. */
+export function getStadiumLevelForCapacity(realCapacity: number): StadiumLevel {
+  if (!Number.isSafeInteger(realCapacity) || realCapacity <= 0) {
+    throw new RangeError('Stadium capacity must be a positive integer');
+  }
+  let best: StadiumLevel = 1;
+  for (const level of [2, 3, 4, 5, 6, 7, 8, 9, 10, 11] as const) {
+    if (Math.abs(CLUB_OPEX_CONFIG[level].capacity - realCapacity) <=
+        Math.abs(CLUB_OPEX_CONFIG[best].capacity - realCapacity)) best = level;
+  }
+  return best;
+}
+
 export function getClubStars(rep: number): ClubStars {
   if (!Number.isFinite(rep)) throw new RangeError('Reputation must be finite');
   const value = Math.min(100, Math.max(1, rep));

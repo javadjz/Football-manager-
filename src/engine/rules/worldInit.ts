@@ -7,7 +7,7 @@ import { estimateAnnualWage } from '../math/valuation';
 import { createRng, hashString } from '../rng';
 import type { RngProvider } from '../interfaces';
 import { POSITIONS } from '../types/enums';
-import type { Club, ClubColors, StadiumLevel } from '../types/club';
+import type { Club, ClubColors } from '../types/club';
 import type { LeagueId, Position, RegionBucket } from '../types/enums';
 import type { Player, PlayerSkills } from '../types/player';
 import type { ScoutCountryState, WorldState } from '../types/world';
@@ -80,7 +80,7 @@ export function initializeWorld(files: LoadedOptionFiles, opts: NewCareerOptions
       activeScoutMissions: [], restrictedScoutingBudget: isPlayerClub ? SEASON_ONE_SCOUTING_BUDGET : 0 };
     if (isPlayerClub) {
       c.name=custom.name; c.shortName=custom.shortName; c.colors=clone(custom.colors);
-      c.stadiumLevel=Math.min(custom.leagueId==='IRN_1'?2:4, Math.max(custom.leagueId==='IRN_1'?1:3, src.stadiumLevel)) as StadiumLevel;
+      // The new club inherits the replacement club's researched stadium level.
       delete c.stadiumUpgradePending;
       c.staffLevels={ ...c.staffLevels, scouting:1 }; c.debtSeasons=0;
     }

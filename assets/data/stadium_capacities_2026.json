@@ -1,0 +1,932 @@
+{
+  "dataSeason": 2026,
+  "researchedOn": "2026-12-31",
+  "method": "Published domestic football capacity for 2026/27 where available; use the documented operational capacity during renovations, not future expansion. Listed home stadiums may differ from temporary match-by-match venues. Nearest game capacity, ties upward; outside range clamp to nearest endpoint. Numbers may differ across sources and event configurations.",
+  "sources": {
+    "ENG": "https://www.premierleague.com/en/news/4725666",
+    "GER": "https://www.bundesliga.com/en/bundesliga/news/stadiums-germany-2026-27-munich-dortmund-37962",
+    "ITA": "https://en.wikipedia.org/wiki/Serie_A",
+    "ITA-FIO": "https://www.legaseriea.it/team/fiorentina/stadium",
+    "ESP": "https://en.wikipedia.org/wiki/2026%E2%80%9327_La_Liga",
+    "FRA": "https://www.deux-zero.com/ligue-1/stades",
+    "POR": "https://www.goal.com/de/tickets-reisen/wettbewerb/so-kauft-man-tickets-fuer-die-primeira-liga-2026-27-kommende-spiele-stadioninformationen-und-mehr/A~bltafffe711258a7b0c",
+    "NED": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Eredivisie",
+    "NED-CAM": "https://www.kidsclubcambuur.nl/friksbeheer/wp-content/uploads/2026/04/Spreekbeurt-SC-Cambuur-2026.pdf#page=10",
+    "IRN": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Persian_Gulf_Pro_League"
+  },
+  "clubs": [
+    {
+      "clubId": "ENG-ARS",
+      "stadiumName": "Emirates Stadium",
+      "realCapacity": 60704,
+      "sourceKey": "ENG"
+    },
+    {
+      "clubId": "ENG-AVL",
+      "stadiumName": "Villa Park",
+      "realCapacity": 36887,
+      "sourceKey": "ENG",
+      "note": "League reports reduced 2026/27 capacity during North Stand redevelopment."
+    },
+    {
+      "clubId": "ENG-BOU",
+      "stadiumName": "Vitality Stadium",
+      "realCapacity": 12357,
+      "sourceKey": "ENG",
+      "note": "Pre-expansion capacity reported by the league."
+    },
+    {
+      "clubId": "ENG-BRE",
+      "stadiumName": "Gtech Community Stadium",
+      "realCapacity": 17250,
+      "sourceKey": "ENG"
+    },
+    {
+      "clubId": "ENG-BHA",
+      "stadiumName": "American Express Stadium",
+      "realCapacity": 32176,
+      "sourceKey": "ENG"
+    },
+    {
+      "clubId": "ENG-CHE",
+      "stadiumName": "Stamford Bridge",
+      "realCapacity": 40044,
+      "sourceKey": "ENG"
+    },
+    {
+      "clubId": "ENG-COV",
+      "stadiumName": "CBS Arena",
+      "realCapacity": 32609,
+      "sourceKey": "ENG"
+    },
+    {
+      "clubId": "ENG-CRY",
+      "stadiumName": "Selhurst Park",
+      "realCapacity": 25194,
+      "sourceKey": "ENG"
+    },
+    {
+      "clubId": "ENG-EVE",
+      "stadiumName": "Hill Dickinson Stadium",
+      "realCapacity": 52769,
+      "sourceKey": "ENG"
+    },
+    {
+      "clubId": "ENG-FUL",
+      "stadiumName": "Craven Cottage",
+      "realCapacity": 28107,
+      "sourceKey": "ENG"
+    },
+    {
+      "clubId": "ENG-HUL",
+      "stadiumName": "MKM Stadium",
+      "realCapacity": 24983,
+      "sourceKey": "ENG"
+    },
+    {
+      "clubId": "ENG-IPS",
+      "stadiumName": "Portman Road",
+      "realCapacity": 30294,
+      "sourceKey": "ENG"
+    },
+    {
+      "clubId": "ENG-LEE",
+      "stadiumName": "Elland Road",
+      "realCapacity": 37633,
+      "sourceKey": "ENG",
+      "note": "League-reported capacity during redevelopment."
+    },
+    {
+      "clubId": "ENG-LIV",
+      "stadiumName": "Anfield",
+      "realCapacity": 61276,
+      "sourceKey": "ENG"
+    },
+    {
+      "clubId": "ENG-MCI",
+      "stadiumName": "Etihad Stadium",
+      "realCapacity": 61038,
+      "sourceKey": "ENG",
+      "note": "League-reported capacity after recent expansion."
+    },
+    {
+      "clubId": "ENG-MUN",
+      "stadiumName": "Old Trafford",
+      "realCapacity": 74158,
+      "sourceKey": "ENG"
+    },
+    {
+      "clubId": "ENG-NEW",
+      "stadiumName": "St James' Park",
+      "realCapacity": 52729,
+      "sourceKey": "ENG"
+    },
+    {
+      "clubId": "ENG-NFO",
+      "stadiumName": "City Ground",
+      "realCapacity": 31212,
+      "sourceKey": "ENG"
+    },
+    {
+      "clubId": "ENG-SUN",
+      "stadiumName": "Stadium of Light",
+      "realCapacity": 48095,
+      "sourceKey": "ENG"
+    },
+    {
+      "clubId": "ENG-TOT",
+      "stadiumName": "Tottenham Hotspur Stadium",
+      "realCapacity": 62850,
+      "sourceKey": "ENG"
+    },
+    {
+      "clubId": "ESP-ALA",
+      "stadiumName": "Mendizorrotza",
+      "realCapacity": 19840,
+      "sourceKey": "ESP"
+    },
+    {
+      "clubId": "ESP-ATH",
+      "stadiumName": "San Mamés",
+      "realCapacity": 53289,
+      "sourceKey": "ESP"
+    },
+    {
+      "clubId": "ESP-ATM",
+      "stadiumName": "Riyadh Air Metropolitano",
+      "realCapacity": 70813,
+      "sourceKey": "ESP"
+    },
+    {
+      "clubId": "ESP-BAR",
+      "stadiumName": "Spotify Camp Nou",
+      "realCapacity": 62652,
+      "sourceKey": "ESP",
+      "note": "Partial reopening capacity, not future full capacity."
+    },
+    {
+      "clubId": "ESP-BET",
+      "stadiumName": "Estadio La Cartuja",
+      "realCapacity": 70000,
+      "sourceKey": "ESP",
+      "note": "Temporary home during Benito Villamarín redevelopment."
+    },
+    {
+      "clubId": "ESP-CEL",
+      "stadiumName": "ABANCA Balaídos",
+      "realCapacity": 24870,
+      "sourceKey": "ESP"
+    },
+    {
+      "clubId": "ESP-DEP",
+      "stadiumName": "ABANCA-Riazor",
+      "realCapacity": 32660,
+      "sourceKey": "ESP"
+    },
+    {
+      "clubId": "ESP-ELC",
+      "stadiumName": "Martínez Valero",
+      "realCapacity": 31388,
+      "sourceKey": "ESP"
+    },
+    {
+      "clubId": "ESP-ESP",
+      "stadiumName": "RCDE Stadium",
+      "realCapacity": 37776,
+      "sourceKey": "ESP"
+    },
+    {
+      "clubId": "ESP-GET",
+      "stadiumName": "Coliseum",
+      "realCapacity": 16500,
+      "sourceKey": "ESP"
+    },
+    {
+      "clubId": "ESP-LEV",
+      "stadiumName": "Ciutat de València",
+      "realCapacity": 26354,
+      "sourceKey": "ESP"
+    },
+    {
+      "clubId": "ESP-MAL",
+      "stadiumName": "La Rosaleda",
+      "realCapacity": 30044,
+      "sourceKey": "ESP"
+    },
+    {
+      "clubId": "ESP-OSA",
+      "stadiumName": "El Sadar",
+      "realCapacity": 23576,
+      "sourceKey": "ESP"
+    },
+    {
+      "clubId": "ESP-RAC",
+      "stadiumName": "El Sardinero",
+      "realCapacity": 22308,
+      "sourceKey": "ESP"
+    },
+    {
+      "clubId": "ESP-RAY",
+      "stadiumName": "Campo de Fútbol de Vallecas",
+      "realCapacity": 14708,
+      "sourceKey": "ESP"
+    },
+    {
+      "clubId": "ESP-RMA",
+      "stadiumName": "Santiago Bernabéu",
+      "realCapacity": 83186,
+      "sourceKey": "ESP"
+    },
+    {
+      "clubId": "ESP-RSO",
+      "stadiumName": "Reale Arena",
+      "realCapacity": 39313,
+      "sourceKey": "ESP"
+    },
+    {
+      "clubId": "ESP-SEV",
+      "stadiumName": "Ramón Sánchez-Pizjuán",
+      "realCapacity": 43883,
+      "sourceKey": "ESP"
+    },
+    {
+      "clubId": "ESP-VAL",
+      "stadiumName": "Mestalla",
+      "realCapacity": 49430,
+      "sourceKey": "ESP"
+    },
+    {
+      "clubId": "ESP-VIL",
+      "stadiumName": "Estadio de la Cerámica",
+      "realCapacity": 23008,
+      "sourceKey": "ESP"
+    },
+    {
+      "clubId": "GER-AUG",
+      "stadiumName": "WWK Arena",
+      "realCapacity": 30660,
+      "sourceKey": "GER"
+    },
+    {
+      "clubId": "GER-B04",
+      "stadiumName": "BayArena",
+      "realCapacity": 30210,
+      "sourceKey": "GER"
+    },
+    {
+      "clubId": "GER-BAY",
+      "stadiumName": "Allianz Arena",
+      "realCapacity": 75000,
+      "sourceKey": "GER"
+    },
+    {
+      "clubId": "GER-BVB",
+      "stadiumName": "Signal Iduna Park",
+      "realCapacity": 81365,
+      "sourceKey": "GER"
+    },
+    {
+      "clubId": "GER-BMG",
+      "stadiumName": "ista-Borussia-Park",
+      "realCapacity": 54042,
+      "sourceKey": "GER"
+    },
+    {
+      "clubId": "GER-SGE",
+      "stadiumName": "Deutsche Bank Park",
+      "realCapacity": 58000,
+      "sourceKey": "GER"
+    },
+    {
+      "clubId": "GER-ELV",
+      "stadiumName": "Ursapharm-Arena an der Kaiserlinde",
+      "realCapacity": 10000,
+      "sourceKey": "GER",
+      "note": "League-reported capacity before ongoing expansion."
+    },
+    {
+      "clubId": "GER-SCF",
+      "stadiumName": "Europa-Park Stadion",
+      "realCapacity": 34700,
+      "sourceKey": "GER"
+    },
+    {
+      "clubId": "GER-HSV",
+      "stadiumName": "Volksparkstadion",
+      "realCapacity": 57000,
+      "sourceKey": "GER"
+    },
+    {
+      "clubId": "GER-TSG",
+      "stadiumName": "SNP Arena",
+      "realCapacity": 30150,
+      "sourceKey": "GER"
+    },
+    {
+      "clubId": "GER-KOL",
+      "stadiumName": "RheinEnergieStadion",
+      "realCapacity": 50000,
+      "sourceKey": "GER"
+    },
+    {
+      "clubId": "GER-RBL",
+      "stadiumName": "Red Bull Arena",
+      "realCapacity": 47800,
+      "sourceKey": "GER"
+    },
+    {
+      "clubId": "GER-M05",
+      "stadiumName": "MEWA Arena",
+      "realCapacity": 33305,
+      "sourceKey": "GER"
+    },
+    {
+      "clubId": "GER-PAD",
+      "stadiumName": "Home-Deluxe-Arena",
+      "realCapacity": 15000,
+      "sourceKey": "GER"
+    },
+    {
+      "clubId": "GER-S04",
+      "stadiumName": "Veltins-Arena",
+      "realCapacity": 62271,
+      "sourceKey": "GER"
+    },
+    {
+      "clubId": "GER-VFB",
+      "stadiumName": "MHPArena",
+      "realCapacity": 60058,
+      "sourceKey": "GER"
+    },
+    {
+      "clubId": "GER-UNI",
+      "stadiumName": "Stadion An der Alten Försterei",
+      "realCapacity": 22012,
+      "sourceKey": "GER"
+    },
+    {
+      "clubId": "GER-SVW",
+      "stadiumName": "Weserstadion",
+      "realCapacity": 42100,
+      "sourceKey": "GER"
+    },
+    {
+      "clubId": "ITA-ATA",
+      "stadiumName": "Stadio di Bergamo",
+      "realCapacity": 24950,
+      "sourceKey": "ITA"
+    },
+    {
+      "clubId": "ITA-BOL",
+      "stadiumName": "Renato Dall'Ara",
+      "realCapacity": 38279,
+      "sourceKey": "ITA"
+    },
+    {
+      "clubId": "ITA-CAG",
+      "stadiumName": "Unipol Domus",
+      "realCapacity": 16416,
+      "sourceKey": "ITA"
+    },
+    {
+      "clubId": "ITA-COM",
+      "stadiumName": "Giuseppe Sinigaglia",
+      "realCapacity": 13602,
+      "sourceKey": "ITA"
+    },
+    {
+      "clubId": "ITA-FIO",
+      "stadiumName": "Artemio Franchi",
+      "realCapacity": 24786,
+      "sourceKey": "ITA-FIO",
+      "note": "Official league-listed reduced capacity during redevelopment."
+    },
+    {
+      "clubId": "ITA-FRO",
+      "stadiumName": "Benito Stirpe",
+      "realCapacity": 16227,
+      "sourceKey": "ITA"
+    },
+    {
+      "clubId": "ITA-GEN",
+      "stadiumName": "Luigi Ferraris",
+      "realCapacity": 36599,
+      "sourceKey": "ITA"
+    },
+    {
+      "clubId": "ITA-INT",
+      "stadiumName": "Giuseppe Meazza",
+      "realCapacity": 80018,
+      "sourceKey": "ITA"
+    },
+    {
+      "clubId": "ITA-JUV",
+      "stadiumName": "Allianz Stadium",
+      "realCapacity": 41507,
+      "sourceKey": "ITA"
+    },
+    {
+      "clubId": "ITA-LAZ",
+      "stadiumName": "Stadio Olimpico",
+      "realCapacity": 70634,
+      "sourceKey": "ITA"
+    },
+    {
+      "clubId": "ITA-LEC",
+      "stadiumName": "Via del Mare",
+      "realCapacity": 31533,
+      "sourceKey": "ITA"
+    },
+    {
+      "clubId": "ITA-MIL",
+      "stadiumName": "San Siro",
+      "realCapacity": 80018,
+      "sourceKey": "ITA"
+    },
+    {
+      "clubId": "ITA-MON",
+      "stadiumName": "U-Power Stadium",
+      "realCapacity": 17102,
+      "sourceKey": "ITA"
+    },
+    {
+      "clubId": "ITA-NAP",
+      "stadiumName": "Diego Armando Maradona",
+      "realCapacity": 54726,
+      "sourceKey": "ITA"
+    },
+    {
+      "clubId": "ITA-PAR",
+      "stadiumName": "Ennio Tardini",
+      "realCapacity": 27906,
+      "sourceKey": "ITA"
+    },
+    {
+      "clubId": "ITA-ROM",
+      "stadiumName": "Stadio Olimpico",
+      "realCapacity": 70634,
+      "sourceKey": "ITA"
+    },
+    {
+      "clubId": "ITA-SAS",
+      "stadiumName": "Mapei Stadium – Città del Tricolore",
+      "realCapacity": 21525,
+      "sourceKey": "ITA"
+    },
+    {
+      "clubId": "ITA-TOR",
+      "stadiumName": "Olimpico Grande Torino",
+      "realCapacity": 27958,
+      "sourceKey": "ITA"
+    },
+    {
+      "clubId": "ITA-UDI",
+      "stadiumName": "Bluenergy Stadium",
+      "realCapacity": 25144,
+      "sourceKey": "ITA"
+    },
+    {
+      "clubId": "ITA-VEN",
+      "stadiumName": "Pier Luigi Penzo",
+      "realCapacity": 12048,
+      "sourceKey": "ITA"
+    },
+    {
+      "clubId": "FRA-ANG",
+      "stadiumName": "Raymond Kopa",
+      "realCapacity": 19800,
+      "sourceKey": "FRA"
+    },
+    {
+      "clubId": "FRA-AUX",
+      "stadiumName": "Abbé Deschamps",
+      "realCapacity": 18541,
+      "sourceKey": "FRA"
+    },
+    {
+      "clubId": "FRA-BRE",
+      "stadiumName": "Francis-Le Blé",
+      "realCapacity": 15150,
+      "sourceKey": "FRA"
+    },
+    {
+      "clubId": "FRA-HAC",
+      "stadiumName": "Stade Océane",
+      "realCapacity": 25181,
+      "sourceKey": "FRA"
+    },
+    {
+      "clubId": "FRA-LEM",
+      "stadiumName": "Marie-Marvingt",
+      "realCapacity": 25064,
+      "sourceKey": "FRA"
+    },
+    {
+      "clubId": "FRA-RCL",
+      "stadiumName": "Bollaert-Delelis",
+      "realCapacity": 37705,
+      "sourceKey": "FRA"
+    },
+    {
+      "clubId": "FRA-LIL",
+      "stadiumName": "Pierre-Mauroy",
+      "realCapacity": 49082,
+      "sourceKey": "FRA"
+    },
+    {
+      "clubId": "FRA-LOR",
+      "stadiumName": "Yves Allainmat – Le Moustoir",
+      "realCapacity": 16895,
+      "sourceKey": "FRA"
+    },
+    {
+      "clubId": "FRA-LYO",
+      "stadiumName": "Groupama Stadium",
+      "realCapacity": 57206,
+      "sourceKey": "FRA"
+    },
+    {
+      "clubId": "FRA-OM",
+      "stadiumName": "Orange Vélodrome",
+      "realCapacity": 67394,
+      "sourceKey": "FRA"
+    },
+    {
+      "clubId": "FRA-ASM",
+      "stadiumName": "Stade Louis II",
+      "realCapacity": 16500,
+      "sourceKey": "FRA"
+    },
+    {
+      "clubId": "FRA-NIC",
+      "stadiumName": "Allianz Riviera",
+      "realCapacity": 35596,
+      "sourceKey": "FRA"
+    },
+    {
+      "clubId": "FRA-PFC",
+      "stadiumName": "Jean-Bouin",
+      "realCapacity": 19904,
+      "sourceKey": "FRA"
+    },
+    {
+      "clubId": "FRA-PSG",
+      "stadiumName": "Parc des Princes",
+      "realCapacity": 47929,
+      "sourceKey": "FRA"
+    },
+    {
+      "clubId": "FRA-REN",
+      "stadiumName": "Roazhon Park",
+      "realCapacity": 29194,
+      "sourceKey": "FRA"
+    },
+    {
+      "clubId": "FRA-STR",
+      "stadiumName": "Stade de la Meinau",
+      "realCapacity": 32000,
+      "sourceKey": "FRA"
+    },
+    {
+      "clubId": "FRA-TOU",
+      "stadiumName": "Stadium de Toulouse",
+      "realCapacity": 33150,
+      "sourceKey": "FRA"
+    },
+    {
+      "clubId": "FRA-TRO",
+      "stadiumName": "Stade de l'Aube",
+      "realCapacity": 20198,
+      "sourceKey": "FRA"
+    },
+    {
+      "clubId": "POR-ACV",
+      "stadiumName": "Estádio do Fontelo",
+      "realCapacity": 6912,
+      "sourceKey": "POR"
+    },
+    {
+      "clubId": "POR-ALV",
+      "stadiumName": "Complexo Desportivo do FC Alverca",
+      "realCapacity": 6932,
+      "sourceKey": "POR"
+    },
+    {
+      "clubId": "POR-ARO",
+      "stadiumName": "Estádio Municipal de Arouca",
+      "realCapacity": 5000,
+      "sourceKey": "POR"
+    },
+    {
+      "clubId": "POR-BEN",
+      "stadiumName": "Estádio da Luz",
+      "realCapacity": 68100,
+      "sourceKey": "POR"
+    },
+    {
+      "clubId": "POR-CAS",
+      "stadiumName": "Estádio Municipal de Rio Maior",
+      "realCapacity": 7000,
+      "sourceKey": "POR",
+      "note": "Temporary home as listed for 2026/27."
+    },
+    {
+      "clubId": "POR-EST",
+      "stadiumName": "Estádio António Coimbra da Mota",
+      "realCapacity": 5094,
+      "sourceKey": "POR"
+    },
+    {
+      "clubId": "POR-EAM",
+      "stadiumName": "Estádio José Gomes",
+      "realCapacity": 9288,
+      "sourceKey": "POR"
+    },
+    {
+      "clubId": "POR-FAM",
+      "stadiumName": "Estádio Municipal de Famalicão",
+      "realCapacity": 5186,
+      "sourceKey": "POR"
+    },
+    {
+      "clubId": "POR-GIL",
+      "stadiumName": "Estádio Cidade de Barcelos",
+      "realCapacity": 12046,
+      "sourceKey": "POR"
+    },
+    {
+      "clubId": "POR-MAR",
+      "stadiumName": "Estádio do Marítimo",
+      "realCapacity": 10600,
+      "sourceKey": "POR"
+    },
+    {
+      "clubId": "POR-MOR",
+      "stadiumName": "Parque Joaquim de Almeida Freitas",
+      "realCapacity": 6150,
+      "sourceKey": "POR"
+    },
+    {
+      "clubId": "POR-NAC",
+      "stadiumName": "Estádio da Madeira",
+      "realCapacity": 5200,
+      "sourceKey": "POR"
+    },
+    {
+      "clubId": "POR-POR",
+      "stadiumName": "Estádio do Dragão",
+      "realCapacity": 50033,
+      "sourceKey": "POR"
+    },
+    {
+      "clubId": "POR-RIO",
+      "stadiumName": "Estádio dos Arcos",
+      "realCapacity": 5300,
+      "sourceKey": "POR"
+    },
+    {
+      "clubId": "POR-SAN",
+      "stadiumName": "Estádio de São Miguel",
+      "realCapacity": 12500,
+      "sourceKey": "POR"
+    },
+    {
+      "clubId": "POR-BRA",
+      "stadiumName": "Estádio Municipal de Braga",
+      "realCapacity": 30286,
+      "sourceKey": "POR"
+    },
+    {
+      "clubId": "POR-SCP",
+      "stadiumName": "Estádio José Alvalade",
+      "realCapacity": 52095,
+      "sourceKey": "POR"
+    },
+    {
+      "clubId": "POR-VIT",
+      "stadiumName": "Estádio D. Afonso Henriques",
+      "realCapacity": 30029,
+      "sourceKey": "POR"
+    },
+    {
+      "clubId": "NED-ADO",
+      "stadiumName": "Bingoal Stadion",
+      "realCapacity": 15000,
+      "sourceKey": "NED"
+    },
+    {
+      "clubId": "NED-AJA",
+      "stadiumName": "Johan Cruyff Arena",
+      "realCapacity": 55865,
+      "sourceKey": "NED"
+    },
+    {
+      "clubId": "NED-AZ",
+      "stadiumName": "AFAS Stadion",
+      "realCapacity": 19478,
+      "sourceKey": "NED"
+    },
+    {
+      "clubId": "NED-CAM",
+      "stadiumName": "Kooi Stadion",
+      "realCapacity": 15000,
+      "sourceKey": "NED-CAM"
+    },
+    {
+      "clubId": "NED-EXC",
+      "stadiumName": "Van Donge & De Roo Stadion",
+      "realCapacity": 4500,
+      "sourceKey": "NED"
+    },
+    {
+      "clubId": "NED-FEY",
+      "stadiumName": "De Kuip",
+      "realCapacity": 47500,
+      "sourceKey": "NED"
+    },
+    {
+      "clubId": "NED-FOR",
+      "stadiumName": "Fortuna Sittard Stadion",
+      "realCapacity": 12000,
+      "sourceKey": "NED"
+    },
+    {
+      "clubId": "NED-GAE",
+      "stadiumName": "De Adelaarshorst",
+      "realCapacity": 10000,
+      "sourceKey": "NED"
+    },
+    {
+      "clubId": "NED-GRO",
+      "stadiumName": "Euroborg",
+      "realCapacity": 22550,
+      "sourceKey": "NED"
+    },
+    {
+      "clubId": "NED-HEE",
+      "stadiumName": "Abe Lenstra Stadion",
+      "realCapacity": 26100,
+      "sourceKey": "NED"
+    },
+    {
+      "clubId": "NED-NEC",
+      "stadiumName": "Goffertstadion",
+      "realCapacity": 12650,
+      "sourceKey": "NED"
+    },
+    {
+      "clubId": "NED-PEC",
+      "stadiumName": "MAC³PARK Stadion",
+      "realCapacity": 14000,
+      "sourceKey": "NED"
+    },
+    {
+      "clubId": "NED-PSV",
+      "stadiumName": "Philips Stadion",
+      "realCapacity": 35000,
+      "sourceKey": "NED"
+    },
+    {
+      "clubId": "NED-SPA",
+      "stadiumName": "Het Kasteel",
+      "realCapacity": 11026,
+      "sourceKey": "NED"
+    },
+    {
+      "clubId": "NED-TEL",
+      "stadiumName": "BUKO Stadion",
+      "realCapacity": 5338,
+      "sourceKey": "NED"
+    },
+    {
+      "clubId": "NED-TWE",
+      "stadiumName": "De Grolsch Veste",
+      "realCapacity": 30205,
+      "sourceKey": "NED"
+    },
+    {
+      "clubId": "NED-UTR",
+      "stadiumName": "Stadion Galgenwaard",
+      "realCapacity": 23750,
+      "sourceKey": "NED"
+    },
+    {
+      "clubId": "NED-WIL",
+      "stadiumName": "Koning Willem II Stadion",
+      "realCapacity": 15220,
+      "sourceKey": "NED"
+    },
+    {
+      "clubId": "IRN-EST",
+      "stadiumName": "Azadi",
+      "realCapacity": 78116,
+      "sourceKey": "IRN",
+      "note": "Listed home ground; shared with Persepolis."
+    },
+    {
+      "clubId": "IRN-PER",
+      "stadiumName": "Azadi",
+      "realCapacity": 78116,
+      "sourceKey": "IRN",
+      "note": "Listed home ground; shared with Esteghlal."
+    },
+    {
+      "clubId": "IRN-SEP",
+      "stadiumName": "Naghsh-e Jahan",
+      "realCapacity": 75000,
+      "sourceKey": "IRN"
+    },
+    {
+      "clubId": "IRN-TRA",
+      "stadiumName": "Yadegar-e Emam",
+      "realCapacity": 66833,
+      "sourceKey": "IRN"
+    },
+    {
+      "clubId": "IRN-FOO",
+      "stadiumName": "Foolad Arena",
+      "realCapacity": 30655,
+      "sourceKey": "IRN"
+    },
+    {
+      "clubId": "IRN-KHO",
+      "stadiumName": "Takhti Khorramabad",
+      "realCapacity": 8000,
+      "sourceKey": "IRN"
+    },
+    {
+      "clubId": "IRN-ALU",
+      "stadiumName": "Imam Khomeini",
+      "realCapacity": 15000,
+      "sourceKey": "IRN"
+    },
+    {
+      "clubId": "IRN-FAJ",
+      "stadiumName": "Pars",
+      "realCapacity": 50000,
+      "sourceKey": "IRN"
+    },
+    {
+      "clubId": "IRN-GOL",
+      "stadiumName": "Shahid Qasem Soleimani",
+      "realCapacity": 9000,
+      "sourceKey": "IRN"
+    },
+    {
+      "clubId": "IRN-CHA",
+      "stadiumName": "Shahid Nassiri",
+      "realCapacity": 15000,
+      "sourceKey": "IRN"
+    },
+    {
+      "clubId": "IRN-PAY",
+      "stadiumName": "Shohadaye Shahr-e Qods",
+      "realCapacity": 8000,
+      "sourceKey": "IRN"
+    },
+    {
+      "clubId": "IRN-ZOB",
+      "stadiumName": "Fooladshahr",
+      "realCapacity": 20000,
+      "sourceKey": "IRN"
+    },
+    {
+      "clubId": "IRN-EKH",
+      "stadiumName": "Ghadir",
+      "realCapacity": 38900,
+      "sourceKey": "IRN"
+    },
+    {
+      "clubId": "IRN-NAS",
+      "stadiumName": "Vatani",
+      "realCapacity": 15000,
+      "sourceKey": "IRN",
+      "note": "Iranian guest club in FRA_1; retains Iranian home ground."
+    },
+    {
+      "clubId": "IRN-SAN",
+      "stadiumName": "Takhti Abadan",
+      "realCapacity": 20000,
+      "sourceKey": "IRN"
+    },
+    {
+      "clubId": "IRN-SHA",
+      "stadiumName": "Sardar Azadegan",
+      "realCapacity": 15000,
+      "sourceKey": "IRN"
+    },
+    {
+      "clubId": "IRN-MAL",
+      "stadiumName": "Sirous Ghayeghran",
+      "realCapacity": 9000,
+      "sourceKey": "IRN"
+    },
+    {
+      "clubId": "IRN-MSB",
+      "stadiumName": "Shohadaye Mes Shahr-e Babak",
+      "realCapacity": 10000,
+      "sourceKey": "IRN",
+      "note": "Iranian guest club in FRA_1; retains Iranian home ground."
+    }
+  ]
+}

@@ -30,7 +30,7 @@
           "shortName": "AVL",
           "leagueId": "ENG_1",
           "rep": 83,
-          "stadiumLevel": 6,
+          "stadiumLevel": 5,
           "colors": {
             "primary": "#6F2759",
             "secondary": "#FFFFFF"
@@ -44,7 +44,7 @@
           "shortName": "BOU",
           "leagueId": "ENG_1",
           "rep": 75,
-          "stadiumLevel": 6,
+          "stadiumLevel": 1,
           "colors": {
             "primary": "#CE142E",
             "secondary": "#FFFFFF"
@@ -58,7 +58,7 @@
           "shortName": "BRE",
           "leagueId": "ENG_1",
           "rep": 73,
-          "stadiumLevel": 5,
+          "stadiumLevel": 2,
           "colors": {
             "primary": "#CE142E",
             "secondary": "#FFFFFF"
@@ -72,7 +72,7 @@
           "shortName": "BHA",
           "leagueId": "ENG_1",
           "rep": 77,
-          "stadiumLevel": 6,
+          "stadiumLevel": 4,
           "colors": {
             "primary": "#143BAC",
             "secondary": "#FFFFFF"
@@ -86,7 +86,7 @@
           "shortName": "CHE",
           "leagueId": "ENG_1",
           "rep": 88,
-          "stadiumLevel": 7,
+          "stadiumLevel": 5,
           "colors": {
             "primary": "#143BAC",
             "secondary": "#FFFFFF"
@@ -114,7 +114,7 @@
           "shortName": "CRY",
           "leagueId": "ENG_1",
           "rep": 79,
-          "stadiumLevel": 6,
+          "stadiumLevel": 4,
           "colors": {
             "primary": "#143BAC",
             "secondary": "#FFFFFF"
@@ -142,7 +142,7 @@
           "shortName": "FUL",
           "leagueId": "ENG_1",
           "rep": 74,
-          "stadiumLevel": 5,
+          "stadiumLevel": 4,
           "colors": {
             "primary": "#F5F5F5",
             "secondary": "#171722"
@@ -156,7 +156,7 @@
           "shortName": "HUL",
           "leagueId": "ENG_1",
           "rep": 55,
-          "stadiumLevel": 4,
+          "stadiumLevel": 3,
           "colors": {
             "primary": "#F67918",
             "secondary": "#FFFFFF"
@@ -212,7 +212,7 @@
           "shortName": "MCI",
           "leagueId": "ENG_1",
           "rep": 95,
-          "stadiumLevel": 8,
+          "stadiumLevel": 7,
           "colors": {
             "primary": "#67B9EE",
             "secondary": "#FFFFFF"
@@ -226,7 +226,7 @@
           "shortName": "MUN",
           "leagueId": "ENG_1",
           "rep": 89,
-          "stadiumLevel": 7,
+          "stadiumLevel": 8,
           "colors": {
             "primary": "#CE142E",
             "secondary": "#FFFFFF"
@@ -254,7 +254,7 @@
           "shortName": "NFO",
           "leagueId": "ENG_1",
           "rep": 76,
-          "stadiumLevel": 6,
+          "stadiumLevel": 4,
           "colors": {
             "primary": "#CE142E",
             "secondary": "#FFFFFF"
@@ -268,7 +268,7 @@
           "shortName": "SUN",
           "leagueId": "ENG_1",
           "rep": 69,
-          "stadiumLevel": 5,
+          "stadiumLevel": 6,
           "colors": {
             "primary": "#CE142E",
             "secondary": "#FFFFFF"
@@ -282,7 +282,7 @@
           "shortName": "TOT",
           "leagueId": "ENG_1",
           "rep": 84,
-          "stadiumLevel": 6,
+          "stadiumLevel": 7,
           "colors": {
             "primary": "#F5F5F5",
             "secondary": "#171722"
@@ -305,7 +305,7 @@
           "shortName": "ALA",
           "leagueId": "PENDING_ESP_1",
           "rep": 61,
-          "stadiumLevel": 4,
+          "stadiumLevel": 3,
           "colors": {
             "primary": "#143BAC",
             "secondary": "#FFFFFF"
@@ -333,7 +333,7 @@
           "shortName": "ATM",
           "leagueId": "PENDING_ESP_1",
           "rep": 89,
-          "stadiumLevel": 7,
+          "stadiumLevel": 8,
           "colors": {
             "primary": "#CE142E",
             "secondary": "#FFFFFF"
@@ -347,7 +347,7 @@
           "shortName": "BAR",
           "leagueId": "PENDING_ESP_1",
           "rep": 96,
-          "stadiumLevel": 8,
+          "stadiumLevel": 7,
           "colors": {
             "primary": "#143BAC",
             "secondary": "#FFFFFF"
@@ -361,7 +361,7 @@
           "shortName": "BET",
           "leagueId": "PENDING_ESP_1",
           "rep": 81,
-          "stadiumLevel": 6,
+          "stadiumLevel": 8,
           "colors": {
             "primary": "#08784E",
             "secondary": "#FFFFFF"
@@ -375,7 +375,7 @@
           "shortName": "CEL",
           "leagueId": "PENDING_ESP_1",
           "rep": 74,
-          "stadiumLevel": 5,
+          "stadiumLevel": 3,
           "colors": {
             "primary": "#67B9EE",
             "secondary": "#FFFFFF"
@@ -431,7 +431,7 @@
           "shortName": "GET",
           "leagueId": "PENDING_ESP_1",
           "rep": 67,
-          "stadiumLevel": 5,
+          "stadiumLevel": 2,
           "colors": {
             "primary": "#143BAC",
             "secondary": "#FFFFFF"
@@ -473,7 +473,7 @@
           "shortName": "OSA",
           "leagueId": "PENDING_ESP_1",
           "rep": 69,
-          "stadiumLevel": 5,
+          "stadiumLevel": 3,
           "colors": {
             "primary": "#CE142E",
             "secondary": "#FFFFFF"
@@ -487,7 +487,7 @@
           "shortName": "RAC",
           "leagueId": "PENDING_ESP_1",
           "rep": 58,
-          "stadiumLevel": 4,
+          "stadiumLevel": 3,
           "colors": {
             "primary": "#08784E",
             "secondary": "#FFFFFF"
@@ -501,7 +501,7 @@
           "shortName": "RAY",
           "leagueId": "PENDING_ESP_1",
           "rep": 65,
-          "stadiumLevel": 5,
+          "stadiumLevel": 2,
           "colors": {
             "primary": "#F5F5F5",
             "secondary": "#171722"
@@ -515,7 +515,7 @@
           "shortName": "RMA",
           "leagueId": "PENDING_ESP_1",
           "rep": 98,
-          "stadiumLevel": 8,
+          "stadiumLevel": 9,
           "colors": {
             "primary": "#F5F5F5",
             "secondary": "#171722"
@@ -529,7 +529,7 @@
           "shortName": "RSO",
           "leagueId": "PENDING_ESP_1",
           "rep": 79,
-          "stadiumLevel": 6,
+          "stadiumLevel": 5,
           "colors": {
             "primary": "#143BAC",
             "secondary": "#FFFFFF"
@@ -543,7 +543,7 @@
           "shortName": "SEV",
           "leagueId": "PENDING_ESP_1",
           "rep": 78,
-          "stadiumLevel": 6,
+          "stadiumLevel": 5,
           "colors": {
             "primary": "#F5F5F5",
             "secondary": "#171722"
@@ -557,7 +557,7 @@
           "shortName": "VAL",
           "leagueId": "PENDING_ESP_1",
           "rep": 73,
-          "stadiumLevel": 5,
+          "stadiumLevel": 6,
           "colors": {
             "primary": "#F5F5F5",
             "secondary": "#171722"
@@ -571,7 +571,7 @@
           "shortName": "VIL",
           "leagueId": "PENDING_ESP_1",
           "rep": 81,
-          "stadiumLevel": 6,
+          "stadiumLevel": 3,
           "colors": {
             "primary": "#F5C711",
             "secondary": "#171722"
@@ -594,7 +594,7 @@
           "shortName": "ATA",
           "leagueId": "PENDING_ITA_1",
           "rep": 82,
-          "stadiumLevel": 6,
+          "stadiumLevel": 3,
           "colors": {
             "primary": "#143BAC",
             "secondary": "#FFFFFF"
@@ -608,7 +608,7 @@
           "shortName": "BOL",
           "leagueId": "PENDING_ITA_1",
           "rep": 77,
-          "stadiumLevel": 6,
+          "stadiumLevel": 5,
           "colors": {
             "primary": "#CE142E",
             "secondary": "#FFFFFF"
@@ -622,7 +622,7 @@
           "shortName": "CAG",
           "leagueId": "PENDING_ITA_1",
           "rep": 64,
-          "stadiumLevel": 4,
+          "stadiumLevel": 2,
           "colors": {
             "primary": "#CE142E",
             "secondary": "#FFFFFF"
@@ -636,7 +636,7 @@
           "shortName": "COM",
           "leagueId": "PENDING_ITA_1",
           "rep": 79,
-          "stadiumLevel": 6,
+          "stadiumLevel": 1,
           "colors": {
             "primary": "#143BAC",
             "secondary": "#FFFFFF"
@@ -650,7 +650,7 @@
           "shortName": "FIO",
           "leagueId": "PENDING_ITA_1",
           "rep": 79,
-          "stadiumLevel": 6,
+          "stadiumLevel": 3,
           "colors": {
             "primary": "#6F2759",
             "secondary": "#FFFFFF"
@@ -664,7 +664,7 @@
           "shortName": "FRO",
           "leagueId": "PENDING_ITA_1",
           "rep": 57,
-          "stadiumLevel": 4,
+          "stadiumLevel": 2,
           "colors": {
             "primary": "#F5C711",
             "secondary": "#171722"
@@ -692,7 +692,7 @@
           "shortName": "INT",
           "leagueId": "PENDING_ITA_1",
           "rep": 92,
-          "stadiumLevel": 7,
+          "stadiumLevel": 9,
           "colors": {
             "primary": "#143BAC",
             "secondary": "#FFFFFF"
@@ -706,7 +706,7 @@
           "shortName": "JUV",
           "leagueId": "PENDING_ITA_1",
           "rep": 90,
-          "stadiumLevel": 7,
+          "stadiumLevel": 5,
           "colors": {
             "primary": "#151515",
             "secondary": "#FFFFFF"
@@ -720,7 +720,7 @@
           "shortName": "LAZ",
           "leagueId": "PENDING_ITA_1",
           "rep": 81,
-          "stadiumLevel": 6,
+          "stadiumLevel": 8,
           "colors": {
             "primary": "#67B9EE",
             "secondary": "#FFFFFF"
@@ -748,7 +748,7 @@
           "shortName": "MIL",
           "leagueId": "PENDING_ITA_1",
           "rep": 88,
-          "stadiumLevel": 7,
+          "stadiumLevel": 9,
           "colors": {
             "primary": "#CE142E",
             "secondary": "#FFFFFF"
@@ -762,7 +762,7 @@
           "shortName": "MON",
           "leagueId": "PENDING_ITA_1",
           "rep": 60,
-          "stadiumLevel": 4,
+          "stadiumLevel": 2,
           "colors": {
             "primary": "#CE142E",
             "secondary": "#FFFFFF"
@@ -776,7 +776,7 @@
           "shortName": "NAP",
           "leagueId": "PENDING_ITA_1",
           "rep": 88,
-          "stadiumLevel": 7,
+          "stadiumLevel": 6,
           "colors": {
             "primary": "#67B9EE",
             "secondary": "#FFFFFF"
@@ -790,7 +790,7 @@
           "shortName": "PAR",
           "leagueId": "PENDING_ITA_1",
           "rep": 68,
-          "stadiumLevel": 5,
+          "stadiumLevel": 4,
           "colors": {
             "primary": "#F5C711",
             "secondary": "#171722"
@@ -804,7 +804,7 @@
           "shortName": "ROM",
           "leagueId": "PENDING_ITA_1",
           "rep": 86,
-          "stadiumLevel": 7,
+          "stadiumLevel": 8,
           "colors": {
             "primary": "#88213A",
             "secondary": "#FFFFFF"
@@ -818,7 +818,7 @@
           "shortName": "SAS",
           "leagueId": "PENDING_ITA_1",
           "rep": 73,
-          "stadiumLevel": 5,
+          "stadiumLevel": 3,
           "colors": {
             "primary": "#08784E",
             "secondary": "#FFFFFF"
@@ -832,7 +832,7 @@
           "shortName": "TOR",
           "leagueId": "PENDING_ITA_1",
           "rep": 72,
-          "stadiumLevel": 5,
+          "stadiumLevel": 4,
           "colors": {
             "primary": "#88213A",
             "secondary": "#FFFFFF"
@@ -846,7 +846,7 @@
           "shortName": "UDI",
           "leagueId": "PENDING_ITA_1",
           "rep": 71,
-          "stadiumLevel": 5,
+          "stadiumLevel": 4,
           "colors": {
             "primary": "#151515",
             "secondary": "#FFFFFF"
@@ -860,7 +860,7 @@
           "shortName": "VEN",
           "leagueId": "PENDING_ITA_1",
           "rep": 60,
-          "stadiumLevel": 4,
+          "stadiumLevel": 1,
           "colors": {
             "primary": "#08784E",
             "secondary": "#FFFFFF"
@@ -883,7 +883,7 @@
           "shortName": "ANG",
           "leagueId": "PENDING_FRA_1",
           "rep": 57,
-          "stadiumLevel": 4,
+          "stadiumLevel": 3,
           "colors": {
             "primary": "#151515",
             "secondary": "#FFFFFF"
@@ -897,7 +897,7 @@
           "shortName": "AUX",
           "leagueId": "PENDING_FRA_1",
           "rep": 58,
-          "stadiumLevel": 4,
+          "stadiumLevel": 3,
           "colors": {
             "primary": "#F5F5F5",
             "secondary": "#171722"
@@ -911,7 +911,7 @@
           "shortName": "BRE",
           "leagueId": "PENDING_FRA_1",
           "rep": 69,
-          "stadiumLevel": 5,
+          "stadiumLevel": 2,
           "colors": {
             "primary": "#CE142E",
             "secondary": "#FFFFFF"
@@ -939,7 +939,7 @@
           "shortName": "LEM",
           "leagueId": "PENDING_FRA_1",
           "rep": 52,
-          "stadiumLevel": 3,
+          "stadiumLevel": 4,
           "colors": {
             "primary": "#F5C711",
             "secondary": "#171722"
@@ -953,7 +953,7 @@
           "shortName": "RCL",
           "leagueId": "PENDING_FRA_1",
           "rep": 78,
-          "stadiumLevel": 6,
+          "stadiumLevel": 5,
           "colors": {
             "primary": "#F5C711",
             "secondary": "#171722"
@@ -981,7 +981,7 @@
           "shortName": "LOR",
           "leagueId": "PENDING_FRA_1",
           "rep": 63,
-          "stadiumLevel": 4,
+          "stadiumLevel": 2,
           "colors": {
             "primary": "#F67918",
             "secondary": "#FFFFFF"
@@ -995,7 +995,7 @@
           "shortName": "LYO",
           "leagueId": "PENDING_FRA_1",
           "rep": 81,
-          "stadiumLevel": 6,
+          "stadiumLevel": 7,
           "colors": {
             "primary": "#F5F5F5",
             "secondary": "#171722"
@@ -1009,7 +1009,7 @@
           "shortName": "OM",
           "leagueId": "PENDING_FRA_1",
           "rep": 86,
-          "stadiumLevel": 7,
+          "stadiumLevel": 8,
           "colors": {
             "primary": "#67B9EE",
             "secondary": "#FFFFFF"
@@ -1023,7 +1023,7 @@
           "shortName": "ASM",
           "leagueId": "PENDING_FRA_1",
           "rep": 83,
-          "stadiumLevel": 6,
+          "stadiumLevel": 2,
           "colors": {
             "primary": "#CE142E",
             "secondary": "#FFFFFF"
@@ -1037,7 +1037,7 @@
           "shortName": "NIC",
           "leagueId": "PENDING_FRA_1",
           "rep": 76,
-          "stadiumLevel": 6,
+          "stadiumLevel": 5,
           "colors": {
             "primary": "#CE142E",
             "secondary": "#FFFFFF"
@@ -1051,7 +1051,7 @@
           "shortName": "PFC",
           "leagueId": "PENDING_FRA_1",
           "rep": 70,
-          "stadiumLevel": 5,
+          "stadiumLevel": 3,
           "colors": {
             "primary": "#143BAC",
             "secondary": "#FFFFFF"
@@ -1065,7 +1065,7 @@
           "shortName": "PSG",
           "leagueId": "PENDING_FRA_1",
           "rep": 97,
-          "stadiumLevel": 8,
+          "stadiumLevel": 6,
           "colors": {
             "primary": "#143BAC",
             "secondary": "#FFFFFF"
@@ -1079,7 +1079,7 @@
           "shortName": "REN",
           "leagueId": "PENDING_FRA_1",
           "rep": 78,
-          "stadiumLevel": 6,
+          "stadiumLevel": 4,
           "colors": {
             "primary": "#CE142E",
             "secondary": "#FFFFFF"
@@ -1093,7 +1093,7 @@
           "shortName": "STR",
           "leagueId": "PENDING_FRA_1",
           "rep": 75,
-          "stadiumLevel": 6,
+          "stadiumLevel": 4,
           "colors": {
             "primary": "#143BAC",
             "secondary": "#FFFFFF"
@@ -1107,7 +1107,7 @@
           "shortName": "TOU",
           "leagueId": "PENDING_FRA_1",
           "rep": 69,
-          "stadiumLevel": 5,
+          "stadiumLevel": 4,
           "colors": {
             "primary": "#6F2759",
             "secondary": "#FFFFFF"
@@ -1121,7 +1121,7 @@
           "shortName": "TRO",
           "leagueId": "PENDING_FRA_1",
           "rep": 55,
-          "stadiumLevel": 4,
+          "stadiumLevel": 3,
           "colors": {
             "primary": "#143BAC",
             "secondary": "#FFFFFF"
@@ -1172,7 +1172,7 @@
           "shortName": "AUG",
           "leagueId": "PENDING_GER_1",
           "rep": 66,
-          "stadiumLevel": 5,
+          "stadiumLevel": 4,
           "colors": {
             "primary": "#F5F5F5",
             "secondary": "#171722"
@@ -1186,7 +1186,7 @@
           "shortName": "B04",
           "leagueId": "PENDING_GER_1",
           "rep": 86,
-          "stadiumLevel": 7,
+          "stadiumLevel": 4,
           "colors": {
             "primary": "#CE142E",
             "secondary": "#FFFFFF"
@@ -1200,7 +1200,7 @@
           "shortName": "BAY",
           "leagueId": "PENDING_GER_1",
           "rep": 96,
-          "stadiumLevel": 8,
+          "stadiumLevel": 9,
           "colors": {
             "primary": "#CE142E",
             "secondary": "#FFFFFF"
@@ -1214,7 +1214,7 @@
           "shortName": "BVB",
           "leagueId": "PENDING_GER_1",
           "rep": 89,
-          "stadiumLevel": 7,
+          "stadiumLevel": 9,
           "colors": {
             "primary": "#F5C711",
             "secondary": "#171722"
@@ -1228,7 +1228,7 @@
           "shortName": "BMG",
           "leagueId": "PENDING_GER_1",
           "rep": 74,
-          "stadiumLevel": 5,
+          "stadiumLevel": 6,
           "colors": {
             "primary": "#F5F5F5",
             "secondary": "#171722"
@@ -1242,7 +1242,7 @@
           "shortName": "SGE",
           "leagueId": "PENDING_GER_1",
           "rep": 80,
-          "stadiumLevel": 6,
+          "stadiumLevel": 7,
           "colors": {
             "primary": "#151515",
             "secondary": "#FFFFFF"
@@ -1256,7 +1256,7 @@
           "shortName": "ELV",
           "leagueId": "PENDING_GER_1",
           "rep": 50,
-          "stadiumLevel": 3,
+          "stadiumLevel": 1,
           "colors": {
             "primary": "#F5F5F5",
             "secondary": "#171722"
@@ -1270,7 +1270,7 @@
           "shortName": "SCF",
           "leagueId": "PENDING_GER_1",
           "rep": 75,
-          "stadiumLevel": 6,
+          "stadiumLevel": 4,
           "colors": {
             "primary": "#CE142E",
             "secondary": "#FFFFFF"
@@ -1284,7 +1284,7 @@
           "shortName": "HSV",
           "leagueId": "PENDING_GER_1",
           "rep": 70,
-          "stadiumLevel": 5,
+          "stadiumLevel": 7,
           "colors": {
             "primary": "#F5F5F5",
             "secondary": "#171722"
@@ -1298,7 +1298,7 @@
           "shortName": "TSG",
           "leagueId": "PENDING_GER_1",
           "rep": 73,
-          "stadiumLevel": 5,
+          "stadiumLevel": 4,
           "colors": {
             "primary": "#143BAC",
             "secondary": "#FFFFFF"
@@ -1312,7 +1312,7 @@
           "shortName": "KOL",
           "leagueId": "PENDING_GER_1",
           "rep": 68,
-          "stadiumLevel": 5,
+          "stadiumLevel": 6,
           "colors": {
             "primary": "#F5F5F5",
             "secondary": "#171722"
@@ -1340,7 +1340,7 @@
           "shortName": "M05",
           "leagueId": "PENDING_GER_1",
           "rep": 71,
-          "stadiumLevel": 5,
+          "stadiumLevel": 4,
           "colors": {
             "primary": "#CE142E",
             "secondary": "#FFFFFF"
@@ -1354,7 +1354,7 @@
           "shortName": "PAD",
           "leagueId": "PENDING_GER_1",
           "rep": 55,
-          "stadiumLevel": 4,
+          "stadiumLevel": 2,
           "colors": {
             "primary": "#143BAC",
             "secondary": "#FFFFFF"
@@ -1368,7 +1368,7 @@
           "shortName": "S04",
           "leagueId": "PENDING_GER_1",
           "rep": 70,
-          "stadiumLevel": 5,
+          "stadiumLevel": 7,
           "colors": {
             "primary": "#143BAC",
             "secondary": "#FFFFFF"
@@ -1382,7 +1382,7 @@
           "shortName": "VFB",
           "leagueId": "PENDING_GER_1",
           "rep": 80,
-          "stadiumLevel": 6,
+          "stadiumLevel": 7,
           "colors": {
             "primary": "#F5F5F5",
             "secondary": "#171722"
@@ -1396,7 +1396,7 @@
           "shortName": "UNI",
           "leagueId": "PENDING_GER_1",
           "rep": 69,
-          "stadiumLevel": 5,
+          "stadiumLevel": 3,
           "colors": {
             "primary": "#CE142E",
             "secondary": "#FFFFFF"
@@ -1433,7 +1433,7 @@
           "shortName": "ACV",
           "leagueId": "PENDING_POR_1",
           "rep": 44,
-          "stadiumLevel": 2,
+          "stadiumLevel": 1,
           "colors": {
             "primary": "#08784E",
             "secondary": "#FFFFFF"
@@ -1447,7 +1447,7 @@
           "shortName": "ALV",
           "leagueId": "PENDING_POR_1",
           "rep": 48,
-          "stadiumLevel": 3,
+          "stadiumLevel": 1,
           "colors": {
             "primary": "#143BAC",
             "secondary": "#FFFFFF"
@@ -1461,7 +1461,7 @@
           "shortName": "ARO",
           "leagueId": "PENDING_POR_1",
           "rep": 53,
-          "stadiumLevel": 3,
+          "stadiumLevel": 1,
           "colors": {
             "primary": "#F5C711",
             "secondary": "#171722"
@@ -1475,7 +1475,7 @@
           "shortName": "BEN",
           "leagueId": "PENDING_POR_1",
           "rep": 86,
-          "stadiumLevel": 7,
+          "stadiumLevel": 8,
           "colors": {
             "primary": "#CE142E",
             "secondary": "#FFFFFF"
@@ -1489,7 +1489,7 @@
           "shortName": "CAS",
           "leagueId": "PENDING_POR_1",
           "rep": 54,
-          "stadiumLevel": 3,
+          "stadiumLevel": 1,
           "colors": {
             "primary": "#151515",
             "secondary": "#FFFFFF"
@@ -1503,7 +1503,7 @@
           "shortName": "EST",
           "leagueId": "PENDING_POR_1",
           "rep": 55,
-          "stadiumLevel": 4,
+          "stadiumLevel": 1,
           "colors": {
             "primary": "#F5C711",
             "secondary": "#171722"
@@ -1517,7 +1517,7 @@
           "shortName": "EAM",
           "leagueId": "PENDING_POR_1",
           "rep": 49,
-          "stadiumLevel": 3,
+          "stadiumLevel": 1,
           "colors": {
             "primary": "#CE142E",
             "secondary": "#FFFFFF"
@@ -1531,7 +1531,7 @@
           "shortName": "FAM",
           "leagueId": "PENDING_POR_1",
           "rep": 61,
-          "stadiumLevel": 4,
+          "stadiumLevel": 1,
           "colors": {
             "primary": "#143BAC",
             "secondary": "#FFFFFF"
@@ -1545,7 +1545,7 @@
           "shortName": "GIL",
           "leagueId": "PENDING_POR_1",
           "rep": 58,
-          "stadiumLevel": 4,
+          "stadiumLevel": 1,
           "colors": {
             "primary": "#CE142E",
             "secondary": "#FFFFFF"
@@ -1559,7 +1559,7 @@
           "shortName": "MAR",
           "leagueId": "PENDING_POR_1",
           "rep": 54,
-          "stadiumLevel": 3,
+          "stadiumLevel": 1,
           "colors": {
             "primary": "#08784E",
             "secondary": "#FFFFFF"
@@ -1573,7 +1573,7 @@
           "shortName": "MOR",
           "leagueId": "PENDING_POR_1",
           "rep": 60,
-          "stadiumLevel": 4,
+          "stadiumLevel": 1,
           "colors": {
             "primary": "#08784E",
             "secondary": "#FFFFFF"
@@ -1587,7 +1587,7 @@
           "shortName": "NAC",
           "leagueId": "PENDING_POR_1",
           "rep": 51,
-          "stadiumLevel": 3,
+          "stadiumLevel": 1,
           "colors": {
             "primary": "#151515",
             "secondary": "#FFFFFF"
@@ -1615,7 +1615,7 @@
           "shortName": "RIO",
           "leagueId": "PENDING_POR_1",
           "rep": 55,
-          "stadiumLevel": 4,
+          "stadiumLevel": 1,
           "colors": {
             "primary": "#08784E",
             "secondary": "#FFFFFF"
@@ -1629,7 +1629,7 @@
           "shortName": "SAN",
           "leagueId": "PENDING_POR_1",
           "rep": 57,
-          "stadiumLevel": 4,
+          "stadiumLevel": 1,
           "colors": {
             "primary": "#CE142E",
             "secondary": "#FFFFFF"
@@ -1643,7 +1643,7 @@
           "shortName": "BRA",
           "leagueId": "PENDING_POR_1",
           "rep": 76,
-          "stadiumLevel": 6,
+          "stadiumLevel": 4,
           "colors": {
             "primary": "#CE142E",
             "secondary": "#FFFFFF"
@@ -1657,7 +1657,7 @@
           "shortName": "SCP",
           "leagueId": "PENDING_POR_1",
           "rep": 86,
-          "stadiumLevel": 7,
+          "stadiumLevel": 6,
           "colors": {
             "primary": "#08784E",
             "secondary": "#FFFFFF"
@@ -1671,7 +1671,7 @@
           "shortName": "VIT",
           "leagueId": "PENDING_POR_1",
           "rep": 68,
-          "stadiumLevel": 5,
+          "stadiumLevel": 4,
           "colors": {
             "primary": "#F5F5F5",
             "secondary": "#171722"
@@ -1694,7 +1694,7 @@
           "shortName": "ADO",
           "leagueId": "PENDING_NED_1",
           "rep": 50,
-          "stadiumLevel": 3,
+          "stadiumLevel": 2,
           "colors": {
             "primary": "#F5C711",
             "secondary": "#171722"
@@ -1708,7 +1708,7 @@
           "shortName": "AJA",
           "leagueId": "PENDING_NED_1",
           "rep": 81,
-          "stadiumLevel": 6,
+          "stadiumLevel": 7,
           "colors": {
             "primary": "#CE142E",
             "secondary": "#FFFFFF"
@@ -1722,7 +1722,7 @@
           "shortName": "AZ",
           "leagueId": "PENDING_NED_1",
           "rep": 74,
-          "stadiumLevel": 5,
+          "stadiumLevel": 3,
           "colors": {
             "primary": "#CE142E",
             "secondary": "#FFFFFF"
@@ -1736,7 +1736,7 @@
           "shortName": "CAM",
           "leagueId": "PENDING_NED_1",
           "rep": 47,
-          "stadiumLevel": 3,
+          "stadiumLevel": 2,
           "colors": {
             "primary": "#F5C711",
             "secondary": "#171722"
@@ -1750,7 +1750,7 @@
           "shortName": "EXC",
           "leagueId": "PENDING_NED_1",
           "rep": 45,
-          "stadiumLevel": 3,
+          "stadiumLevel": 1,
           "colors": {
             "primary": "#CE142E",
             "secondary": "#FFFFFF"
@@ -1778,7 +1778,7 @@
           "shortName": "FOR",
           "leagueId": "PENDING_NED_1",
           "rep": 53,
-          "stadiumLevel": 3,
+          "stadiumLevel": 1,
           "colors": {
             "primary": "#F5C711",
             "secondary": "#171722"
@@ -1792,7 +1792,7 @@
           "shortName": "GAE",
           "leagueId": "PENDING_NED_1",
           "rep": 63,
-          "stadiumLevel": 4,
+          "stadiumLevel": 1,
           "colors": {
             "primary": "#CE142E",
             "secondary": "#FFFFFF"
@@ -1806,7 +1806,7 @@
           "shortName": "GRO",
           "leagueId": "PENDING_NED_1",
           "rep": 58,
-          "stadiumLevel": 4,
+          "stadiumLevel": 3,
           "colors": {
             "primary": "#08784E",
             "secondary": "#FFFFFF"
@@ -1834,7 +1834,7 @@
           "shortName": "NEC",
           "leagueId": "PENDING_NED_1",
           "rep": 69,
-          "stadiumLevel": 5,
+          "stadiumLevel": 1,
           "colors": {
             "primary": "#CE142E",
             "secondary": "#FFFFFF"
@@ -1848,7 +1848,7 @@
           "shortName": "PEC",
           "leagueId": "PENDING_NED_1",
           "rep": 54,
-          "stadiumLevel": 3,
+          "stadiumLevel": 2,
           "colors": {
             "primary": "#143BAC",
             "secondary": "#FFFFFF"
@@ -1862,7 +1862,7 @@
           "shortName": "PSV",
           "leagueId": "PENDING_NED_1",
           "rep": 86,
-          "stadiumLevel": 7,
+          "stadiumLevel": 5,
           "colors": {
             "primary": "#CE142E",
             "secondary": "#FFFFFF"
@@ -1876,7 +1876,7 @@
           "shortName": "SPA",
           "leagueId": "PENDING_NED_1",
           "rep": 60,
-          "stadiumLevel": 4,
+          "stadiumLevel": 1,
           "colors": {
             "primary": "#CE142E",
             "secondary": "#FFFFFF"
@@ -1890,7 +1890,7 @@
           "shortName": "TEL",
           "leagueId": "PENDING_NED_1",
           "rep": 42,
-          "stadiumLevel": 2,
+          "stadiumLevel": 1,
           "colors": {
             "primary": "#F5F5F5",
             "secondary": "#171722"
@@ -1904,7 +1904,7 @@
           "shortName": "TWE",
           "leagueId": "PENDING_NED_1",
           "rep": 69,
-          "stadiumLevel": 5,
+          "stadiumLevel": 4,
           "colors": {
             "primary": "#CE142E",
             "secondary": "#FFFFFF"
@@ -1918,7 +1918,7 @@
           "shortName": "UTR",
           "leagueId": "PENDING_NED_1",
           "rep": 68,
-          "stadiumLevel": 5,
+          "stadiumLevel": 3,
           "colors": {
             "primary": "#CE142E",
             "secondary": "#FFFFFF"
@@ -1932,7 +1932,7 @@
           "shortName": "WIL",
           "leagueId": "PENDING_NED_1",
           "rep": 50,
-          "stadiumLevel": 3,
+          "stadiumLevel": 2,
           "colors": {
             "primary": "#CE142E",
             "secondary": "#FFFFFF"
@@ -1955,7 +1955,7 @@
           "shortName": "EST",
           "leagueId": "IRN_1",
           "rep": 66,
-          "stadiumLevel": 5,
+          "stadiumLevel": 9,
           "colors": {
             "primary": "#143BAC",
             "secondary": "#FFFFFF"
@@ -1969,7 +1969,7 @@
           "shortName": "PER",
           "leagueId": "IRN_1",
           "rep": 68,
-          "stadiumLevel": 5,
+          "stadiumLevel": 9,
           "colors": {
             "primary": "#CE142E",
             "secondary": "#FFFFFF"
@@ -1983,7 +1983,7 @@
           "shortName": "SEP",
           "leagueId": "IRN_1",
           "rep": 64,
-          "stadiumLevel": 4,
+          "stadiumLevel": 9,
           "colors": {
             "primary": "#F5C711",
             "secondary": "#171722"
@@ -1997,7 +1997,7 @@
           "shortName": "TRA",
           "leagueId": "IRN_1",
           "rep": 65,
-          "stadiumLevel": 5,
+          "stadiumLevel": 8,
           "colors": {
             "primary": "#CE142E",
             "secondary": "#FFFFFF"
@@ -2011,7 +2011,7 @@
           "shortName": "FOO",
           "leagueId": "IRN_1",
           "rep": 52,
-          "stadiumLevel": 3,
+          "stadiumLevel": 4,
           "colors": {
             "primary": "#CE142E",
             "secondary": "#FFFFFF"
@@ -2025,7 +2025,7 @@
           "shortName": "KHO",
           "leagueId": "IRN_1",
           "rep": 44,
-          "stadiumLevel": 2,
+          "stadiumLevel": 1,
           "colors": {
             "primary": "#08784E",
             "secondary": "#FFFFFF"
@@ -2053,7 +2053,7 @@
           "shortName": "FAJ",
           "leagueId": "IRN_1",
           "rep": 40,
-          "stadiumLevel": 2,
+          "stadiumLevel": 6,
           "colors": {
             "primary": "#F5C711",
             "secondary": "#171722"
@@ -2067,7 +2067,7 @@
           "shortName": "GOL",
           "leagueId": "IRN_1",
           "rep": 52,
-          "stadiumLevel": 3,
+          "stadiumLevel": 1,
           "colors": {
             "primary": "#143BAC",
             "secondary": "#FFFFFF"
@@ -2095,7 +2095,7 @@
           "shortName": "PAY",
           "leagueId": "IRN_1",
           "rep": 41,
-          "stadiumLevel": 2,
+          "stadiumLevel": 1,
           "colors": {
             "primary": "#143BAC",
             "secondary": "#FFFFFF"
@@ -2123,7 +2123,7 @@
           "shortName": "EKH",
           "leagueId": "IRN_1",
           "rep": 39,
-          "stadiumLevel": 2,
+          "stadiumLevel": 5,
           "colors": {
             "primary": "#143BAC",
             "secondary": "#FFFFFF"
@@ -2137,7 +2137,7 @@
           "shortName": "SAN",
           "leagueId": "IRN_1",
           "rep": 42,
-          "stadiumLevel": 2,
+          "stadiumLevel": 3,
           "colors": {
             "primary": "#F5C711",
             "secondary": "#171722"
@@ -2165,7 +2165,7 @@
           "shortName": "MAL",
           "leagueId": "IRN_1",
           "rep": 46,
-          "stadiumLevel": 3,
+          "stadiumLevel": 1,
           "colors": {
             "primary": "#F5F5F5",
             "secondary": "#171722"
