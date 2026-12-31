@@ -1,9 +1,9 @@
 import { advisorySeed } from '../rng';
-import { createEngine, playMinute } from './tier1Engine';
+import { createEngine, emit, playMinute, sides } from './tier1Engine';
 import { finishResult, resolveAvailability } from './tier2Engine';
-import { playExtraTime } from './extraTimePens';
+import { shootout } from './extraTimePens';
 import { resolveEvents } from './eventsMath';
-import { applyCommands, drain, recover } from './staminaCommands';
+import { applyCommands, drain, recover, enforceKeeper } from './staminaCommands';
 import { createAdvisor } from './staffAdvisor';
 import type { MatchContext, Side } from './context';
 import type { AppliedMatchCommand, MatchResult } from '../types';
@@ -31,24 +31,37 @@ export function createLiveMatchSession(
     resolveAvailability(e, auto);
     if (options.advisor !== false) e.result.staffNotes.push(...advisor.tick(e));
   }
+  function needsExtraTime() {
+    return !!ctx.knockout && e.result.homeScore - e.result.awayScore + (ctx.aggregateDiff ?? 0) === 0;
+  }
   function step(auto = false) {
-    if (result || e.minute >= 90) return;
-    playMinute(e, resolveEvents);
+    if (result || e.minute === 120 || (e.minute === 90 && !needsExtraTime())) return;
+    if (e.minute === 90) {
+      recover(e, true);
+      e.result.isExtraTime = true;
+      emit(e, 'home', 'extra_time');
+    }
+    const extra = e.minute >= 90;
+    playMinute(e, resolveEvents, extra ? (0.34 * 90) / 30 : undefined);
     drain(e);
     if (e.minute === 45) recover(e, false);
     applyCommands(e, queue);
     after(auto);
+    if (extra) for (const s of sides) enforceKeeper(e, s);
   }
   function advanceTo(m: number) {
-    if (!Number.isInteger(m) || m < e.minute || m > 90) throw RangeError('Invalid live minute');
-    while (e.minute < m) step();
+    if (!Number.isInteger(m) || m < e.minute || m > 120) throw RangeError('Invalid live minute');
+    while (e.minute < m) {
+      const before = e.minute;
+      step();
+      if (e.minute === before) break;
+    }
     return e.result;
   }
   function finish(skip = true) {
     if (result) return result;
-    while (e.minute < 90) step(skip);
-    if (ctx.knockout && e.result.homeScore - e.result.awayScore + (ctx.aggregateDiff ?? 0) === 0)
-      playExtraTime(e, queue, () => after(skip));
+    while (e.minute < 90 || (e.minute < 120 && (e.result.isExtraTime || needsExtraTime()))) step(skip);
+    if (e.result.isExtraTime && needsExtraTime()) shootout(e);
     result = finishResult(e);
     return result;
   }
@@ -57,7 +70,8 @@ export function createLiveMatchSession(
     advisor,
     enqueue,
     advanceTo,
-    tick: (speed: 1 | 2 | 4 = 1) => advanceTo(Math.min(90, e.minute + speed)),
+    tick: (speed: 1 | 2 | 4 = 1) => advanceTo(Math.min(120, e.minute + speed)),
+    canAdvance: () => !result && (e.minute < 90 || (e.minute < 120 && (e.result.isExtraTime || needsExtraTime()))),
     skip: () => finish(true),
     finish: () => finish(false),
   };
