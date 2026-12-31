@@ -1,3 +1,4 @@
+import { audioAdapter } from '@/audio/audioAdapter';
 import type { ComponentPropsWithRef } from 'react';
 import { cx, touchTarget } from './styles';
 export interface ButtonProps extends ComponentPropsWithRef<'button'> {
@@ -19,12 +20,14 @@ export function Button({
   className,
   children,
   type = 'button',
+  onClick,
   ...props
 }: ButtonProps) {
   return (
     <button
       {...props}
       type={type}
+      onClick={event => { audioAdapter.playSfx('ui_tap'); onClick?.(event); }}
       disabled={disabled || busy}
       aria-busy={busy || undefined}
       className={cx(

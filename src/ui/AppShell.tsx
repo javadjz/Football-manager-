@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } fro
 import { Capacitor } from '@capacitor/core';
 import { App } from '@capacitor/app';
 import { dir, setLocale } from '@/i18n';
+import { audioAdapter } from '@/audio/audioAdapter';
 import type { AudioAdapter } from '@/engine/interfaces';
 import { getPreferences, subscribePreferences } from './preferences';
 import { Button, Modal, Toast, dismissTopOverlay } from './components';
@@ -19,7 +20,7 @@ export interface AppShellProps {
   onPause?: () => void;
   onExit?: () => void | Promise<void>;
 }
-export function AppShell({ renderScreen, store = gameStore, audio, onPause, onExit }: AppShellProps) {
+export function AppShell({ renderScreen, store = gameStore, audio = audioAdapter, onPause, onExit }: AppShellProps) {
   const { world, busy, navigationBlocked, error, actions } = useGameStore(store);
   const [route, setRoute] = useState<AppRoute>('home');
   const [exit, setExit] = useState(false);

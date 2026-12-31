@@ -1,3 +1,4 @@
+import { audioAdapter } from '@/audio/audioAdapter';
 import { useEffect, useRef, useState } from 'react';
 import { ACADEMY_LEVELS, FITNESS_LEVELS, MEDICAL_LEVELS } from '@/engine/config/staff';
 import { createMatchContext, type Side } from '@/engine/match/context';
@@ -81,7 +82,14 @@ function MatchPanel({ world, fixture, store, onFinished }: { world: WorldState; 
     if (!match || match.result || !speed || paused || !started || document.hidden) return;
     const timer = window.setInterval(() => {
       if (document.hidden) { setSpeed(0); return; }
+      const before = match.session.engine.result.events.length;
       match.session.tick(1);
+      for (const event of match.session.engine.result.events.slice(before)) {
+        if (event.type === 'goal' || event.type === 'own_goal') audioAdapter.playSfx('goal_cheer');
+        else if (event.type === 'yellow_card' || event.type === 'red_card' || event.type === 'second_yellow') audioAdapter.playSfx('card');
+        else if (event.type === 'injury') audioAdapter.playSfx('injury_alert');
+        else if (event.type === 'kickoff' || event.type === 'half_time' || event.type === 'full_time') audioAdapter.playSfx('whistle');
+      }
       if (match.session.engine.minute === 45 || match.session.engine.minute === 90) setSpeed(0);
       if (!match.session.canAdvance()) finish(false);
       refresh();

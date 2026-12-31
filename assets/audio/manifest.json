@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "sounds": {
+    "ui_tap": "ui_tap.ogg",
+    "whistle": "whistle.ogg",
+    "goal_cheer": "goal_cheer.ogg",
+    "card": "card.ogg",
+    "injury_alert": "injury_alert.ogg",
+    "scouting_reveal": "scouting_reveal.ogg",
+    "coin": "coin.ogg",
+    "upgrade": "upgrade.ogg"
+  }
+}

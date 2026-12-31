@@ -1,3 +1,4 @@
+import { audioAdapter } from '@/audio/audioAdapter';
 import { useState } from 'react';
 import { CLUB_OPEX_CONFIG, STAFF_ANNUAL_WAGES, STAFF_UPGRADE_COST } from '@/engine/config/opex';
 import { SCOUTING_LEVELS } from '@/engine/config/staff';
@@ -16,7 +17,7 @@ export function FinanceStaffScreen({store=gameStore}:{store?:GameStore}){
   if(!world)return <EmptyState title={fa?'بازی فعال نیست':'No active career'}/>;
   const c=world.clubs[world.playerClubId]!,guards=applyDebtModeGuards(c),debt=guards.debtMode,locked=busy||navigationBlocked,m=calculateMonthlyClubOpEx(c,world.players);
   const rows:[string,number][]=[['Player wages',m.playerWages],...departments.map(d=>[d,m.staffWages[d]] as [string,number]),['Stadium',m.stadiumMaintenance],['Academy',m.academyBase+m.academyPlayers],['Admin / utilities',m.adminUtilities],['Insurance',m.insurance],['Payroll tax',m.payrollTax]];
-  const update=(fn:(club:Club,w:WorldState)=>Club)=>void actions.update('club-finance',w=>{const club=w.clubs[w.playerClubId]!;w.clubs[club.id]=fn(club,w);return w;}).catch(()=>{});
+  const update=(fn:(club:Club,w:WorldState)=>Club,sound?:'coin'|'upgrade')=>void actions.update('club-finance',w=>{const club=w.clubs[w.playerClubId]!;w.clubs[club.id]=fn(club,w);return w;}).then(()=>{if(sound)audioAdapter.playSfx(sound);}).catch(()=>{});
   const target=c.stadiumLevel<11?(c.stadiumLevel+1) as StadiumLevel:null;
   const run=()=>{if(!confirm)return;const op=confirm;update((club,w)=>{
     if(op.kind==='order'||op.kind==='cancel'){
@@ -30,7 +31,7 @@ export function FinanceStaffScreen({store=gameStore}:{store?:GameStore}){
     const cost=STAFF_UPGRADE_COST[level],next={...club,cash:club.cash-cost,staffLevels:{...club.staffLevels,[dept]:level},currentMonthAccrued:{...club.currentMonthAccrued,staffExpenses:club.currentMonthAccrued.staffExpenses+cost}};
     if(dept==='scouting')next.activeScoutMissions=next.activeScoutMissions.map(m=>({...m,lockedSlot:m.slotIndex>=SCOUTING_LEVELS[level].concurrentSlots}));
     return next;
-  });setConfirm(null);};
+  },op.kind==='cancel'?'coin':'upgrade');setConfirm(null);};
   return <section className="space-y-3"><h1 className="text-xl font-semibold">{fa?'مالی و کارکنان':'Finance & staff'}</h1>
     <Card className="flex justify-between"><span>{fa?'موجودی':'Cash'}</span><strong className={debt?'text-critical':''}>{money(c.cash)}</strong></Card>
     {debt&&<Card className="border-critical text-critical text-sm">{fa?'قفل بدهی؛ سفر و اردو اقتصادی، ارتقا ممنوع.':'Debt lock: economy travel and camp, no upgrades.'}</Card>}

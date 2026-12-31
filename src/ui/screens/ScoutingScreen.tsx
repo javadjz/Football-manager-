@@ -1,3 +1,4 @@
+import { audioAdapter } from '@/audio/audioAdapter';
 import { useEffect, useRef, useState } from 'react';
 import { SCOUTING_LEVELS } from '@/engine/config/staff';
 import { SCOUT_MISSION_COST, cancelLockedMission, scoutedPotentialBand, startScoutMission } from '@/engine/rules/scoutingAcademy';
@@ -17,7 +18,7 @@ export function ScoutingScreen({store=gameStore,onReveal}:{store?:GameStore;onRe
     if(!world)return;
     const ids=Object.values(world.scoutCountries).flatMap(c=>c.scoutedPlayerIds), fresh=seen.current?ids.filter(id=>!seen.current?.has(id)):[];
     seen.current=new Set(ids); if(!fresh.length)return;
-    setRevealed(fresh); for(const id of fresh)onReveal?.(id);
+    setRevealed(fresh); audioAdapter.playSfx('scouting_reveal'); for(const id of fresh)onReveal?.(id);
     const timer=setTimeout(()=>setRevealed([]),1500);return()=>clearTimeout(timer);
   },[world,onReveal]);
   if(!world)return <EmptyState title={fa?'بازی فعال نیست':'No active career'}/>;

@@ -36,6 +36,7 @@ it('loads the offline 2026/27 squads and keeps the two Iranian guest clubs in Fr
   const draw = (player: (typeof files.players)[number]) =>
     renderToStaticMarkup(createElement(FictionalPortrait, { player, colors: files.clubs[0]!.colors }));
   expect(draw(files.players[0]!)).toBe(draw(files.players[0]!));
-  expect(draw(files.players[0]!)).not.toBe(draw(files.players[1]!));
+  // Until approved catalog artwork is present, all missing faces are anonymous.
+  expect(draw(files.players[0]!)).toBe(draw(files.players[1]!));
   expect(draw(files.scoutPool[0]!)).toBe(draw(files.scoutPool[1]!));
 }, 20000);
