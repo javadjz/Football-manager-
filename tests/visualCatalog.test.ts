@@ -31,13 +31,13 @@ it('composes a complete deterministic portrait from installed approved sprites f
   }
 });
 
-it('registers the three newly rendered owner sheets as all ten exact cell IDs',()=>{
-  for(const sheetId of ['HAIR_02','EXPR_02','JERSEY_SS_02']){
+it('registers the six newly rendered owner sheets as all ten exact cell IDs',()=>{
+  for(const sheetId of ['HAIR_02','EXPR_02','JERSEY_SS_02','FACE_SHAPE_02','NOSE_02','JERSEY_LS_02']){
     const sheet=config.groups.flatMap(group=>group.sheets).find(s=>s.id===sheetId)!;
     expect(sheet.cells).toHaveLength(10);
     for(const id of sheet.cells)expect(installedCatalogIds.has(id),id).toBe(true);
   }
-  expect(installedCatalogIds.size).toBeGreaterThanOrEqual(170);
+  expect(installedCatalogIds.size).toBeGreaterThanOrEqual(200);
 });
 
 it('uses the new catalog hair and expressions in generated prospects without changing identity on aging',()=>{
@@ -57,4 +57,20 @@ it('uses the new catalog hair and expressions in generated prospects without cha
   }
   expect([...seen].some(id=>id.startsWith('HAIR_02_'))).toBe(true);
   expect([...seen].some(id=>id.startsWith('EXPR_02_'))).toBe(true);
+});
+
+it('uses the second face and nose sheets and new goalkeeper-specific kit variants',()=>{
+  const seen=new Set<string>();
+  for(let i=0;i<100;i++){
+    const player:Pick<Player,'id'|'nationality'|'portrait'|'generation'|'age'|'primaryPosition'>={
+      id:'talent:GK:'+i,nationality:'IRN',generation:1,age:19,primaryPosition:'GK',
+      portrait:{portraitType:'fictional',regionBucket:'IRN_WEST_ASIA',isPortraitRevealed:true},
+    };
+    const recipe=installedPortraitRecipe(player,{primary:'#142b50',secondary:'#f5f5f7'})!;
+    expect(recipe[0]?.id.startsWith('JERSEY_LS_')).toBe(true);
+    for(const sprite of recipe)seen.add(sprite.id);
+  }
+  for(const prefix of ['FACE_SHAPE_02_','NOSE_02_','JERSEY_LS_02_']){
+    expect([...seen].some(id=>id.startsWith(prefix)),prefix).toBe(true);
+  }
 });
