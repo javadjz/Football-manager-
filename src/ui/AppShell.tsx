@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { Capacitor } from '@capacitor/core';
+import { ScreenOrientation } from '@capacitor/screen-orientation';
+import { StatusBar, Style } from '@capacitor/status-bar';
 import { App } from '@capacitor/app';
 import { dir, setLocale } from '@/i18n';
 import { audioAdapter } from '@/audio/audioAdapter';
@@ -43,6 +45,11 @@ export function AppShell({ renderScreen, store = gameStore, audio = audioAdapter
   useEffect(() => {
     let cancelled = false;
     let remove: (() => Promise<void>) | undefined;
+    if (Capacitor.getPlatform() === 'android') {
+      const warn=(error:unknown)=>store.logger.push({utcMs:Date.now(),level:'warn',message:String(error)});
+      void ScreenOrientation.lock({orientation:'portrait'}).catch(warn);
+      void StatusBar.setStyle({style:Style.Dark}).catch(warn);
+    }
     if (Capacitor.isNativePlatform())
       void App.addListener('backButton', () => back.current())
         .then((handle) => {
