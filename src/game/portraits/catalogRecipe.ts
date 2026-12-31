@@ -12,7 +12,7 @@ export function catalogRecipe(player: CatalogPlayer, colors: ClubColors={primary
   const face=createVisualIdentity(player);
   if (!face) return;
   const kit=equipmentRecipe(player,colors);
-  return [kit.shirt,...face.layers];
+  return kit.shirt?[kit.shirt,...face.layers]:undefined;
 }
 
 /** No incomplete/blank face is ever shown; all mandatory layers must exist. */

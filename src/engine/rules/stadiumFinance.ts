@@ -1,11 +1,13 @@
 import { CLUB_OPEX_CONFIG } from '../config/opex';
-import type { Club, StaffDepartment, StadiumLevel } from '../types/club';
+import type { Club, StaffDepartment, StadiumLevel, StadiumVisualSelection } from '../types/club';
+
+import { isStadiumVisualSelection } from './visualCatalog';
 
 export const STADIUM_CANCEL_CUTOFF_DAY = 184;
 export const STADIUM_CANCEL_REFUND_RATE = 0.85;
 
 export type StadiumFinanceFailure = 'debt' | 'pending_upgrade' | 'max_level' |
-  'insufficient_cash' | 'no_pending_upgrade' | 'cancellation_closed' | 'invalid_day';
+  'insufficient_cash' | 'no_pending_upgrade' | 'cancellation_closed' | 'invalid_day' | 'invalid_visual';
 
 export type StadiumFinanceResult =
   | { ok: true; club: Club; amount: number }
@@ -19,17 +21,18 @@ function validDay(dayIndex: number): boolean {
   return Number.isSafeInteger(dayIndex) && dayIndex >= 0;
 }
 
-export function orderStadiumUpgrade(club: Club, dayIndex: number): StadiumFinanceResult {
+export function orderStadiumUpgrade(club: Club, dayIndex: number, visual?: StadiumVisualSelection): StadiumFinanceResult {
   if (!validDay(dayIndex)) return { ok: false, club, reason: 'invalid_day' };
   if (inDebt(club)) return { ok: false, club, reason: 'debt' };
   if (club.stadiumUpgradePending) return { ok: false, club, reason: 'pending_upgrade' };
   if (club.stadiumLevel === 11) return { ok: false, club, reason: 'max_level' };
   const targetLevel = (club.stadiumLevel + 1) as StadiumLevel;
+  if (visual && !isStadiumVisualSelection(targetLevel,visual)) return {ok:false,club,reason:'invalid_visual'};
   const depositPaid = CLUB_OPEX_CONFIG[targetLevel].upgradeCost;
   if (club.cash < depositPaid) return { ok: false, club, reason: 'insufficient_cash' };
   return { ok: true, amount: depositPaid, club: {
     ...club, cash: club.cash - depositPaid,
-    stadiumUpgradePending: { targetLevel, depositPaid, orderedDayIndex: dayIndex },
+    stadiumUpgradePending: { targetLevel, depositPaid, orderedDayIndex: dayIndex, ...(visual?{visual:{...visual}}:{}) },
   } };
 }
 
@@ -50,8 +53,8 @@ export function completeStadiumUpgradesOnJuly1(club: Club): Club {
   const pending = club.stadiumUpgradePending;
   if (!pending) return club;
   if (pending.targetLevel !== club.stadiumLevel + 1) throw new Error('Invalid pending stadium target');
-  const { stadiumUpgradePending: _pending, ...rest } = club;
-  return { ...rest, stadiumLevel: pending.targetLevel };
+  const { stadiumUpgradePending: _pending, stadiumVisual: _old, ...rest } = club;
+  return { ...rest, stadiumLevel: pending.targetLevel, ...(pending.visual&&isStadiumVisualSelection(pending.targetLevel,pending.visual)?{stadiumVisual:{...pending.visual}}:{}) };
 }
 
 export interface DebtModeGuards {

@@ -6,14 +6,16 @@ import { calculateMonthlyClubOpEx, calculateCampCost, calculateTravelCost, getCl
 import { annualCommercialRevenue } from '@/engine/math/commercial';
 import { applyDebtModeGuards, cancelStadiumUpgrade, orderStadiumUpgrade } from '@/engine/rules/stadiumFinance';
 import { downgradeStaffLevel } from '@/engine/rules/scoutingAcademy';
-import { CAMP_TIERS, TRAVEL_TIERS, type Club, type StaffDepartment, type StaffLevel, type StadiumLevel, type WorldState, type CampTier, type TravelTier } from '@/engine/types';
+import { CAMP_TIERS, TRAVEL_TIERS, type Club, type StaffDepartment, type StaffLevel, type StadiumLevel, type StadiumVisualSelection, type WorldState, type CampTier, type TravelTier } from '@/engine/types';
+import { stadiumVisualRecipe } from '@/engine/rules/visualCatalog';
+import { StadiumDesignPicker } from '../components/StadiumDesignPicker';
 import { StadiumHero, StadiumPitchPreview } from '../components/SceneArtwork';
 import { getLocale } from '@/i18n';
 import { Badge, Button, Card, EmptyState, Modal } from '../components';
 import { gameStore, useGameStore, type GameStore } from '../hooks/useGameStore';
 const departments=['analyst','fitness','medical','academy','scouting'] as const;
 const money=(n:number)=>'€'+n.toFixed(3)+'M';
-type Action={kind:'order'|'cancel'}|{kind:'staff';dept:StaffDepartment;level:StaffLevel};
+type Action={kind:'order';visual:StadiumVisualSelection}|{kind:'cancel'}|{kind:'staff';dept:StaffDepartment;level:StaffLevel};
 export function FinanceStaffScreen({store=gameStore}:{store?:GameStore}){
   const{world,busy,navigationBlocked,actions}=useGameStore(store),fa=getLocale()==='fa',[confirm,setConfirm]=useState<Action|null>(null);
   if(!world)return <EmptyState title={fa?'بازی فعال نیست':'No active career'}/>;
@@ -24,7 +26,7 @@ export function FinanceStaffScreen({store=gameStore}:{store?:GameStore}){
   const target=c.stadiumLevel<11?(c.stadiumLevel+1) as StadiumLevel:null;
   const run=()=>{if(!confirm)return;const op=confirm;update((club,w)=>{
     if(op.kind==='order'||op.kind==='cancel'){
-      const r=op.kind==='order'?orderStadiumUpgrade(club,w.calendar.dayIndex):cancelStadiumUpgrade(club,w.calendar.dayIndex);
+      const r=op.kind==='order'?orderStadiumUpgrade(club,w.calendar.dayIndex,op.visual):cancelStadiumUpgrade(club,w.calendar.dayIndex);
       if(!r.ok)throw Error(r.reason);
       return {...r.club,currentMonthAccrued:{...r.club.currentMonthAccrued,...(op.kind==='order'?{stadiumExpenses:r.club.currentMonthAccrued.stadiumExpenses+r.amount}:{income:r.club.currentMonthAccrued.income+r.amount})}};
     }
@@ -44,9 +46,9 @@ export function FinanceStaffScreen({store=gameStore}:{store?:GameStore}){
     </div><div className="space-y-3"><Card className="space-y-3"><h2>{fa?'سیاست هزینه‌ها':'Expense policies'}</h2><label className="block space-y-1"><span>Camp · {money(calculateCampCost(getClubStars(c.reputation),guards.club.opexPolicies.preSeasonCampTier))}</span><select className="min-h-11 w-full rounded border border-border bg-background" disabled={locked||debt} value={guards.club.opexPolicies.preSeasonCampTier} onChange={e=>{const tier=e.target.value as CampTier;update(club=>{if(applyDebtModeGuards(club).debtMode)throw Error('Debt lock');return {...club,opexPolicies:{...club.opexPolicies,preSeasonCampTier:tier}};});}}>{CAMP_TIERS.map(t=><option key={t}>{t}</option>)}</select></label>
     <label className="block space-y-1"><span>Travel · {money(calculateTravelCost(getClubStars(c.reputation),guards.club.opexPolicies.travelTier))}</span><select className="min-h-11 w-full rounded border border-border bg-background" disabled={locked||debt} value={guards.club.opexPolicies.travelTier} onChange={e=>{const tier=e.target.value as TravelTier;update(club=>{if(applyDebtModeGuards(club).debtMode)throw Error('Debt lock');return {...club,opexPolicies:{...club.opexPolicies,travelTier:tier}};});}}>{TRAVEL_TIERS.map(t=><option key={t}>{t}</option>)}</select></label></Card>
     <Card className="space-y-2"><StadiumHero club={c}/><StadiumPitchPreview club={c}/><h2>{fa?'ورزشگاه':'Stadium'} L{c.stadiumLevel}/11</h2><p className="text-sm text-muted">{CLUB_OPEX_CONFIG[c.stadiumLevel].capacity.toLocaleString('en-US')} · {money(CLUB_OPEX_CONFIG[c.stadiumLevel].annualMaintenance)}/yr</p>
-      {c.stadiumUpgradePending?<><Badge>Pending L{c.stadiumUpgradePending.targetLevel}</Badge><Button className="w-full" variant="danger" disabled={locked||world.calendar.dayIndex>=184} onClick={()=>setConfirm({kind:'cancel'})}>{fa?'لغو پیش از ژانویه (۸۵٪)':'Cancel before Jan 1 (85%)'}</Button></>:target&&<Button className="w-full" disabled={locked||debt||c.cash<CLUB_OPEX_CONFIG[target].upgradeCost} onClick={()=>setConfirm({kind:'order'})}>L{target} · {money(CLUB_OPEX_CONFIG[target].upgradeCost)}</Button>}
+      {c.stadiumUpgradePending?<><Badge>Pending L{c.stadiumUpgradePending.targetLevel}</Badge><Button className="w-full" variant="danger" disabled={locked||world.calendar.dayIndex>=184} onClick={()=>setConfirm({kind:'cancel'})}>{fa?'لغو پیش از ژانویه (۸۵٪)':'Cancel before Jan 1 (85%)'}</Button></>:target&&<Button className="w-full" disabled={locked||debt||c.cash<CLUB_OPEX_CONFIG[target].upgradeCost} onClick={()=>setConfirm({kind:'order',visual:stadiumVisualRecipe(target,c.id)})}>L{target} · {money(CLUB_OPEX_CONFIG[target].upgradeCost)}</Button>}
     </Card>
     <Card className="space-y-3"><h2>{fa?'کارکنان':'Staff'}</h2>{departments.map(dept=>{const level=c.staffLevels[dept],up=(level+1) as StaffLevel;return <div key={dept} className="space-y-1 border-t border-border pt-2"><div className="flex justify-between"><span>{dept} L{level}</span><span className="text-muted text-sm">{money(STAFF_ANNUAL_WAGES[level][dept])}/yr</span></div><div className="flex gap-2"><Button variant="secondary" disabled={locked||level===1} onClick={()=>setConfirm({kind:'staff',dept,level:(level-1) as StaffLevel})}>{fa?'تنزل':'Downgrade'}</Button><Button disabled={locked||debt||level===5||c.cash<(STAFF_UPGRADE_COST[up]??Infinity)} onClick={()=>setConfirm({kind:'staff',dept,level:up})}>{fa?'ارتقا':'Upgrade'} {level<5?money(STAFF_UPGRADE_COST[up]):''}</Button></div></div>;})}</Card>
-    </div></div><Modal open={!!confirm} onClose={()=>setConfirm(null)} title={fa?'تأیید تغییر مالی':'Confirm finance action'} footer={<Button className="w-full" busy={locked} onClick={run}>{fa?'تأیید':'Confirm'}</Button>}>{confirm?.kind==='staff'?(confirm.level>c.staffLevels[confirm.dept]?money(STAFF_UPGRADE_COST[confirm.level]):fa?'بدون بازپرداخت':'No refund'):confirm?.kind==='order'&&target?money(CLUB_OPEX_CONFIG[target].upgradeCost):c.stadiumUpgradePending?money(c.stadiumUpgradePending.depositPaid*0.85):''}</Modal>
+    </div></div><Modal open={!!confirm} onClose={()=>setConfirm(null)} title={fa?'تأیید تغییر مالی':'Confirm finance action'} footer={<Button className="w-full" busy={locked} onClick={run}>{fa?'تأیید':'Confirm'}</Button>}>{confirm?.kind==='staff'?(confirm.level>c.staffLevels[confirm.dept]?money(STAFF_UPGRADE_COST[confirm.level]):fa?'بدون بازپرداخت':'No refund'):confirm?.kind==='order'&&target?<div className="space-y-3"><p>Deposit: {money(CLUB_OPEX_CONFIG[target].upgradeCost)}</p><StadiumDesignPicker level={target} value={confirm.visual} onChange={visual=>setConfirm({kind:'order',visual})}/></div>:c.stadiumUpgradePending?money(c.stadiumUpgradePending.depositPaid*0.85):''}</Modal>
   </section>;
 }

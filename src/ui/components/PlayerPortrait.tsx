@@ -1,6 +1,9 @@
 import { useMemo, useState } from 'react';
 import { portraitResolver, type ResolvedPortrait } from '@/game/portraits/portraitResolver';
-import { resolveCatalogLayers, resolveCatalogFrame } from '@/game/portraits/catalogRecipe';
+import { resolveCatalogFrame } from '@/game/portraits/catalogRecipe';
+import { installedPortraitRecipe } from '@/game/portraits/catalogAtlas';
+import { CatalogCardBackground } from '@/game/portraits/CatalogCardBackground';
+import { CatalogCanvas } from '@/game/portraits/CatalogCanvas';
 import { FictionalPortrait } from '@/game/portraits/FictionalPortrait';
 import type { Player, PortraitRef, WorldState } from '@/engine/types';
 
@@ -26,23 +29,13 @@ export function resolvePlayerPortraits(world: WorldState, players: readonly Play
   return result;
 }
 
-function CatalogLayers({urls}:{urls:readonly string[]}) {
-  const [ready,setReady]=useState<readonly string[]>([]);
-  const [failed,setFailed]=useState(false);
-  return <div aria-hidden="true" className={'absolute inset-0 bg-background transition-opacity duration-300 '+(!failed&&ready.length===urls.length?'opacity-100':'opacity-0')}>
-    {urls.map(url=><img key={url} src={url} alt="" decoding="async" loading="lazy"
-      onLoad={()=>setReady(old=>old.includes(url)?old:[...old,url])} onError={()=>setFailed(true)}
-      className="absolute inset-0 h-full w-full object-contain"/>)}
-  </div>;
-}
-
 export function PlayerPortrait({player,world,resolved,className='',resolvePortraitUrl,cardFrame=false}: {
   player:Player;world:WorldState;resolved?:ResolvedPortrait;className?:string;
   resolvePortraitUrl?:(ref:PortraitRef)=>string|undefined;cardFrame?:boolean;
 }) {
   const identity=useMemo(()=>resolved??resolvePlayerPortraits(world,[player]).get(player.id),[resolved,world,player]);
   const url=(player.portrait.isPortraitRevealed?resolvePortraitUrl?.(player.portrait):undefined)??identity?.url;
-  const layers=useMemo(()=>url?undefined:resolveCatalogLayers(player,identity?.colors),[url,player,identity?.colors]);
+  const layers=useMemo(()=>url?undefined:installedPortraitRecipe(player,identity?.colors??neutral),[url,player,identity?.colors]);
   const frame=cardFrame && player.portrait.isPortraitRevealed?resolveCatalogFrame(player):undefined;
   const [loaded,setLoaded]=useState<string>();
   const [failed,setFailed]=useState<string>();
@@ -53,7 +46,8 @@ export function PlayerPortrait({player,world,resolved,className='',resolvePortra
     </div>
     {url&&failed!==url&&<img key={url} alt="" aria-hidden="true" loading="lazy" decoding="async" src={url} onLoad={()=>setLoaded(url)} onError={()=>setFailed(url)}
       className={'absolute inset-0 h-full w-full object-contain transition-opacity duration-300 motion-reduce:transition-none '+(ready?'opacity-100':'opacity-0')}/>}
-    {layers&&<CatalogLayers key={layers.join('|')} urls={layers}/>}
+    {layers&&cardFrame&&<CatalogCardBackground player={player}/>}
+    {layers&&<CatalogCanvas key={layers.map(s=>s.id).join('|')} sprites={layers} transparent={cardFrame}/>}
     <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-[12%] bg-gradient-to-t from-background to-transparent"/>
     {frame&&<img aria-hidden="true" alt="" src={frame} loading="lazy" decoding="async" className="pointer-events-none absolute inset-0 h-full w-full object-fill"/>}
   </div>;

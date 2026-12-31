@@ -38,3 +38,17 @@ it('retains the home picture on deposit, cancellation and repeated dates; change
   expect(revenue.attendance).toBe(Math.round(12_500*revenue.attendanceRate));
   expect(CLUB_OPEX_CONFIG[1].annualMaintenance).toBe(.15);
 });
+
+it('persists chosen illustrated architecture and pitch only at completion', () => {
+  const world = syntheticWorld();
+  const club = {...world.clubs[world.playerClubId]!,stadiumLevel:2 as const,cash:100,debtSeasons:0};
+  const visual = {modelId:'L3-07',pitchId:'P4'};
+  const order = orderStadiumUpgrade(club, 60, visual);
+  if (!order.ok) throw Error(order.reason);
+  expect(stadiumArtwork(order.club)).toEqual(stadiumArtwork(club));
+  const complete = completeStadiumUpgradesOnJuly1(order.club);
+  expect(stadiumArtwork(complete)).toMatchObject(visual);
+  expect(complete.stadiumVisual).toEqual(visual);
+  expect(orderStadiumUpgrade(club, 60, {modelId:'L1-01',pitchId:'P4'})).toMatchObject({ok:false,reason:'invalid_visual'});
+  expect(orderStadiumUpgrade(club, 60, {modelId:'L3-02',pitchId:'P4'})).toMatchObject({ok:false,reason:'invalid_visual'});
+});

@@ -16,7 +16,13 @@ export interface ClubColors {
   secondary: string;
 }
 
+export interface StadiumVisualSelection {
+  modelId: string;
+  pitchId: string;
+}
+
 export interface StadiumUpgradePending {
+  visual?: StadiumVisualSelection;
   targetLevel: StadiumLevel;
   /** Deposit already paid, in millions of euros. */
   depositPaid: number;
@@ -106,6 +112,7 @@ export interface Club {
   reputation: ClubReputation;
   colors: ClubColors;
   stadiumLevel: StadiumLevel;
+  stadiumVisual?: StadiumVisualSelection;
   stadiumUpgradePending?: StadiumUpgradePending;
   /** All financial fields are in millions of euros. */
   cash: number;

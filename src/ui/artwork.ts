@@ -23,11 +23,11 @@ const menuScenes: Record<MenuArtworkId, string> = {
 export function menuArtwork(id: MenuArtworkId): string {
   return asset('menus/' + menuScenes[id]);
 }
-type StadiumClub = Pick<Club, 'stadiumLevel'> & Partial<Pick<Club,'id'>>;
+type StadiumClub = Pick<Club, 'stadiumLevel'> & Partial<Pick<Club,'id'|'stadiumVisual'>>;
 
 /** Stable artwork per club and completed stadium level. A deposit never changes the picture. */
 export function stadiumArtwork(club: StadiumClub) {
-  const {level,modelId,pitchId}=stadiumVisualRecipe(club.stadiumLevel,club.id);
+  const {level,modelId,pitchId}=stadiumVisualRecipe(club.stadiumLevel,club.id,club.stadiumVisual);
   const model=catalog.modelArtwork[modelId as keyof typeof catalog.modelArtwork];
   const pitch=catalog.pitches.find(entry=>entry.id===pitchId)!;
   return {

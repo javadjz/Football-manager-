@@ -1,7 +1,7 @@
 import configuration from '../../../tools/portraits/buckets_config.json';
 import stadiumCatalog from '../../../assets/backgrounds/stadium_catalog.json';
 import { createRng, hashString } from '../rng';
-import type { ClubColors, Player, StadiumLevel } from '../types';
+import type { ClubColors, Player, StadiumLevel, StadiumVisualSelection } from '../types';
 import { calculateOVR } from '../math/ovr';
 
 type CatalogPlayer = Pick<Player,'id'|'nationality'|'portrait'|'generation'|'age'|'primaryPosition'>;
@@ -22,7 +22,7 @@ const isGenerated = (p: CatalogPlayer) => p.portrait.portraitCatalogId?.startsWi
   p.generation > 0 || /^(academy|squad|regen|talent|emergency|scout)[:_-]/.test(p.id);
 
 /** No browser, image data, mutable RNG or changes to match simulation. */
-export function createVisualIdentity(player: CatalogPlayer): VisualIdentity | undefined {
+export function createVisualIdentity(player: CatalogPlayer, available?: ReadonlySet<string>): VisualIdentity | undefined {
   if (!player.portrait.isPortraitRevealed || player.portrait.portraitType !== 'fictional' || !isGenerated(player)) return;
   const bucket=configuration.buckets.find(b=>b.id===player.portrait.regionBucket);
   if (!bucket) return;
@@ -33,18 +33,23 @@ export function createVisualIdentity(player: CatalogPlayer): VisualIdentity | un
   const eligible=countryGroups.length?countryGroups:groups;
   let roll=rng.int(1,eligible.reduce((total,g)=>total+g.weight,0));
   const group=eligible.find(g=>(roll-=g.weight)<=0)!;
-  // Age and transfers cannot change identity; later age variants need an explicit asset.
-  const detail=rng.chance(0.12)?rng.pick(group.minorDetails.filter(n=>[0,1,23].includes(n)).concat(0)):0;
-  const layers=[
-    catalogCellId('SKIN_BASE',rng.pick(group.skin)),
-    catalogCellId('FACE_SHAPE',rng.int(1,40)),
-    catalogCellId('EAR',rng.int(1,40)),
-    catalogCellId('NOSE',rng.int(1,40)),
-    catalogCellId('EXPR',rng.pick(group.eyes)),
-    catalogCellId('MOUTH',rng.int(1,40)),
-    ...(detail?[catalogCellId('BEARD',detail)]:[]),
-    catalogCellId('HAIR',rng.pick(group.hair)),
+  // An installed-catalog recipe chooses only approved, present designs. No
+  // substitute is ever assigned the missing cell ID. The full catalog recipe
+  // remains available for auditing without a browser or asset inventory.
+  const all=Array.from({length:40},(_,i)=>i+1);
+  const pick=(prefix:string, indices:readonly number[])=>{
+    const ids=indices.map(index=>catalogCellId(prefix,index))
+      .filter(id=>!available||available.has(id));
+    return ids.length?rng.pick(ids):undefined;
+  };
+  const mandatory=[
+    pick('SKIN_BASE',group.skin),pick('FACE_SHAPE',all),pick('EAR',all),
+    pick('NOSE',all),pick('EXPR',group.eyes),pick('MOUTH',all),
+    pick('HAIR',group.hair),
   ];
+  if(!mandatory.every((id):id is string=>!!id))return undefined;
+  const detail=rng.chance(0.12)?pick('BEARD',group.minorDetails.filter(n=>[1,23].includes(n))):undefined;
+  const layers=[...mandatory.slice(0,-1),...(detail?[detail]:[]),mandatory.at(-1)!];
   return {identity,layers};
 }
 
@@ -58,11 +63,14 @@ function colorDifference(a:string,b:string) {
   const x=rgb(a),y=rgb(b);
   return x.reduce((sum,v,i)=>sum+(v-y[i]!)**2,0);
 }
-export function equipmentRecipe(player: Pick<Player,'id'|'primaryPosition'>, colors: ClubColors) {
+export function equipmentRecipe(player: Pick<Player,'id'|'primaryPosition'>, colors: ClubColors, available?: ReadonlySet<string>) {
   const rng=createRng(hashString('owner-equipment-v1',player.id));
   const keeper=player.primaryPosition==='GK';
   const ranked=shortSleeveColors.map((c,i)=>({i:i+1,d:colorDifference(c,colors.primary)})).sort((a,b)=>a.d-b.d||a.i-b.i);
-  const shirt=keeper?catalogCellId('JERSEY_LS',rng.pick([7,8,9,10,11,12,13,16,21,29,34,35])):catalogCellId('JERSEY_SS',ranked[0]!.i);
+  const shirts=keeper?[7,8,9,10,11,12,13,16,21,29,34,35].map(i=>catalogCellId('JERSEY_LS',i)):
+    ranked.map(row=>catalogCellId('JERSEY_SS',row.i));
+  const installed=shirts.filter(id=>!available||available.has(id));
+  const shirt=keeper&&installed.length?rng.pick(installed):installed[0];
   return {shirt, shorts:catalogCellId('SHORTS',rng.int(1,40)), socks:catalogCellId('SOCKS',rng.int(1,40)),
     boots:catalogCellId('BOOTS',rng.int(1,40)), collar:catalogCellId('COLLAR',rng.int(1,40)),
     gloves:keeper?catalogCellId('GLOVES',rng.int(1,40)):undefined,
@@ -78,11 +86,24 @@ export function playerCardRecipe(player: Pick<Player,'id'|'skills'|'primaryPosit
 }
 
 /** Architecture and pitch choices are deterministic and independent of simulation RNG. */
-export function stadiumVisualRecipe(level: StadiumLevel, clubId='') {
+export function stadiumVisualOptions(level: StadiumLevel) {
   const data=stadiumCatalog.levels.find(row=>row.level===level);
   if (!data) throw Error('Unknown stadium level');
-  const models=data.illustratedIds.filter(id=>id!=='L8-10');
+  return {
+    models:data.illustratedIds.filter(id=>!('sharedWith' in stadiumCatalog.modelArtwork[id as keyof typeof stadiumCatalog.modelArtwork])),
+    pitches:stadiumCatalog.pitches.map(p=>p.id),
+  };
+}
+export function isStadiumVisualSelection(level: StadiumLevel, selection: StadiumVisualSelection): boolean {
+  const options=stadiumVisualOptions(level);
+  return options.models.includes(selection.modelId) && options.pitches.includes(selection.pitchId);
+}
+export function stadiumVisualRecipe(level: StadiumLevel, clubId='', selection?: StadiumVisualSelection) {
+  const data=stadiumCatalog.levels.find(row=>row.level===level);
+  if (!data) throw Error('Unknown stadium level');
+  const models=stadiumVisualOptions(level).models;
   if (!models.length) throw Error('No illustrated stadium for level '+level);
+  if (selection && isStadiumVisualSelection(level,selection)) return {level,...selection};
   return {
     level,
     modelId:models[clubId?hashString('stadium-model',clubId,level)%models.length:0]!,
