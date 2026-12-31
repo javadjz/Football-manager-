@@ -63,6 +63,7 @@ export function createEngine(ctx: MatchContext) {
     lines: new Map<string, PlayerMatchLine>(),
     knocks: new Map<string, number>(),
     stamina: new Map<string, number>(),
+    triageOverrides: new Map<string, import('../types').AutoTriageMode>(),
     triage: {
       home: ctx.home.club.staffSettings.autoTriageMode,
       away: ctx.away.club.staffSettings.autoTriageMode,

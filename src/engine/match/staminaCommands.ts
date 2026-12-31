@@ -84,7 +84,8 @@ export function applyCommand(e: Engine, cmd: AppliedMatchCommand) {
       break;
     }
     case 'triage':
-      e.triage[s] = cmd.payload.mode;
+      if (cmd.payload.playerId) e.triageOverrides.set(cmd.payload.playerId, cmd.payload.mode);
+      else e.triage[s] = cmd.payload.mode;
       break;
     case 'training':
       t.club = { ...t.club, trainingMode: cmd.payload.mode };

@@ -11,7 +11,7 @@ export function resolveAvailability(e: Engine, auto: boolean) {
     const team = e.ctx[s];
     for (const a of [...team.xi]) {
       const risk = e.knocks.get(a.player.id);
-      if (!risk || !(risk > 1 || (auto && autoTriage(e.triage[s], risk)))) continue;
+      if (!risk || !(risk > 1 || (auto && autoTriage(e.triageOverrides.get(a.player.id) ?? e.triage[s], risk)))) continue;
       const replacement =
         team.bench.find((p) => p.primaryPosition === a.position) ??
         team.bench.find((p) => p.primaryPosition !== 'GK');

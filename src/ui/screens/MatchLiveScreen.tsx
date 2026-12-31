@@ -4,9 +4,12 @@ import { createMatchContext, type Side } from '@/engine/match/context';
 import { createLiveMatchSession } from '@/engine/match/runner';
 import { selectClubLineup } from '@/engine/rules/clubSelection';
 import { matchSeed } from '@/engine/rng';
-import type { MatchFixture, MatchResult, WorldState } from '@/engine/types';
+import type { AppliedMatchCommand, MatchFixture, MatchResult, WorldState, StaffAdviceEvent } from '@/engine/types';
 import { getLocale } from '@/i18n';
 import { Badge, Button, Card, EmptyState, StatBar } from '../components';
+import { StaffAdviceChip, visibleAdvice } from '../components/match/StaffAdviceChip';
+import { InjuryTriageModal } from '../components/match/InjuryTriageModal';
+import { MatchSubsTacticsDrawer, commandMinute } from '../components/match/MatchSubsTacticsDrawer';
 import { gameStore, useGameStore, type GameStore } from '../hooks/useGameStore';
 
 export type LiveSession = ReturnType<typeof createLiveMatchSession>;
@@ -48,6 +51,15 @@ function MatchPanel({ world, fixture, store, onFinished }: { world: WorldState; 
   const [saving, setSaving] = useState(false);
   const [settlementError, setSettlementError] = useState('');
   const feed = useRef<HTMLDivElement>(null);
+  const [drawer, setDrawer] = useState(false);
+  const [selectedPlayer, setSelectedPlayer] = useState<string>();
+  const [dismissed, setDismissed] = useState<Record<string, number>>({});
+  const [triage, setTriage] = useState<StaffAdviceEvent | null>(null);
+  const [commandError, setCommandError] = useState('');
+  const command = (cmd: AppliedMatchCommand) => {
+    try { match?.session.enqueue(cmd); setCommandError(''); refresh(); }
+    catch (error) { setCommandError(error instanceof Error ? error.message : String(error)); }
+  };
   const refresh = () => render(x => x + 1);
   const finish = (skip: boolean) => {
     if (!match || match.result) return;
@@ -65,6 +77,7 @@ function MatchPanel({ world, fixture, store, onFinished }: { world: WorldState; 
     const timer = window.setInterval(() => {
       if (document.hidden) { setSpeed(0); return; }
       match.session.tick(1);
+      if (match.session.engine.minute === 45 || match.session.engine.minute === 90) setSpeed(0);
       if (!match.session.canAdvance()) finish(false);
       refresh();
     }, 850 / speed);
@@ -74,6 +87,16 @@ function MatchPanel({ world, fixture, store, onFinished }: { world: WorldState; 
   if (!match) return <Card role="alert" className="text-critical">{fa ? 'ترکیب پیش از بازی را اصلاح کنید.' : 'Fix the pre-kickoff lineup.'} {entry.error}</Card>;
   const e = match.session.engine, result = match.result ?? e.result, team = e.ctx[match.side], report = match.session.advisor.report;
   const staff = team.club.staffLevels;
+  const activeAdvice = visibleAdvice(result.staffNotes, e.minute, dismissed).filter(n => n.payload.kind !== 'YELLOW_KNOCK' || e.knocks.has(String(n.payload.playerId)));
+  const dismiss = (a: StaffAdviceEvent) => { match.session.advisor.dismiss(a.id, e.minute); setDismissed(old => ({ ...old, [a.id]: e.minute + a.dismissLockMinutes })); };
+  const showAdvice = (a: StaffAdviceEvent) => {
+    setSpeed(0);
+    if (a.payload.kind === 'YELLOW_KNOCK') setTriage(a);
+    else { setSelectedPlayer(typeof a.payload.playerId === 'string' ? a.payload.playerId : undefined); setDrawer(true); dismiss(a); }
+  };
+  const knockId = triage ? String(triage.payload.playerId) : '';
+  const knocked = team.xi.find(a => a.player.id === knockId);
+  const reserveKeeper = team.bench.some(p => p.primaryPosition === 'GK');
   const settle = async () => {
     if (!match.result || match.settled || saving || busy) return;
     setSaving(true); setSettlementError('');
@@ -113,6 +136,13 @@ function MatchPanel({ world, fixture, store, onFinished }: { world: WorldState; 
       {([0,1,2,4] as const).map(s => <Button key={s} className="px-1" variant={speed === s ? 'primary' : 'secondary'} disabled={paused && s !== 0} onClick={() => { if (s) setStarted(true); setSpeed(s); }}>{s ? s + 'x' : fa ? 'توقف' : 'Pause'}</Button>)}
       <Button className="px-1" variant="secondary" disabled={paused} onClick={() => { setStarted(true); finish(true); }}>{fa ? 'رد' : 'Skip'}</Button>
     </div> : <Button className="w-full" busy={saving || busy} disabled={!!match.settled} onClick={() => void settle()}>{match.settled ? (fa ? 'ثبت شد' : 'Saved') : (fa ? 'ثبت نتیجه و ادامه' : 'Save result & advance')}</Button>}
+    {!match.result && started && <Button className="w-full" variant="secondary" onClick={() => { setSpeed(0); setDrawer(true); setSelectedPlayer(undefined); }}>{fa ? 'تعویض و تاکتیک' : 'Subs & tactics'}</Button>}
+    {!match.result && activeAdvice.map(a => <StaffAdviceChip key={a.id} advice={a} {...(typeof a.payload.playerId === 'string' ? { playerName: lookup(a.payload.playerId) } : {})} onApply={() => showAdvice(a)} onDismiss={() => dismiss(a)}/>)}
+    {drawer && <MatchSubsTacticsDrawer open session={match.session} side={match.side} {...(selectedPlayer ? {initialPlayerId:selectedPlayer} : {})} onClose={() => setDrawer(false)} onCommand={command}/>}
+    <InjuryTriageModal advice={triage} playerName={lookup(knockId)} medicalLevel={staff.medical} goalkeeperCrisis={knocked?.position === 'GK' && !reserveKeeper} canSub={!!knocked && team.bench.some(p => knocked.position === 'GK' ? p.primaryPosition === 'GK' : p.primaryPosition !== 'GK')} onClose={() => setTriage(null)}
+      onContinue={() => { if (triage) { command({minute:commandMinute(match.session),type:'triage',payload:{clubId:team.club.id,mode:'MANUAL',playerId:knockId}}); dismiss(triage); } setTriage(null); }}
+      onSub={() => { if (triage) dismiss(triage); setSelectedPlayer(knockId); setDrawer(true); setTriage(null); }}/>
+    {commandError && <p role="alert" className="text-critical text-sm">{commandError}</p>}
     {settlementError && <p role="alert" className="text-sm text-critical">{settlementError}</p>}
     <Card className="space-y-2"><h2 className="font-medium">{fa ? 'رویدادها' : 'Match events'}</h2>
       <div ref={feed} className="max-h-64 overflow-y-auto space-y-1 text-sm" role="log" aria-live="off">
