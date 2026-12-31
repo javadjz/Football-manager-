@@ -1,5 +1,6 @@
 import { createVisualIdentity, equipmentRecipe, playerCardRecipe } from '../../engine/rules/visualCatalog';
 import type { Player, ClubColors } from '../../engine/types';
+import {getCatalogSprite} from './catalogAtlas';
 
 type CatalogPlayer = Parameters<typeof createVisualIdentity>[0];
 const cells=import.meta.glob<string>('/assets/portraits/catalog/cells/*.{png,webp}',{eager:true,query:'?url&no-inline',import:'default'});
@@ -25,5 +26,5 @@ export function resolveCatalogLayers(player: CatalogPlayer, colors?: ClubColors)
 
 export function resolveCatalogFrame(player: Player) {
   const card=playerCardRecipe(player);
-  return urlFor(card.frame)??urlFor(card.fallbackFrame);
+  return getCatalogSprite(card.frame)??getCatalogSprite(card.fallbackFrame);
 }

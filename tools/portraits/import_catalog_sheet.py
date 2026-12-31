@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[2]
 CAT = ROOT / "assets/portraits/catalog"
 SIZE = 256
 
-def crop_sprite(image):
+def crop_sprite(image, min_fraction=.02):
     alpha = image.getchannel("A")
     # Ignore tiny isolated low-alpha edge pixels from the transparent generation.
     mask = alpha.point(lambda a: 255 if a >= 160 else 0)
@@ -16,7 +16,7 @@ def crop_sprite(image):
     if box is None:
         raise ValueError("Empty sprite")
     x0,y0,x1,y1=box
-    if (x1-x0)*(y1-y0)<image.width*image.height*.02:
+    if (x1-x0)*(y1-y0)<image.width*image.height*min_fraction:
         raise ValueError("Sprite too small")
     return image.crop(box)
 
@@ -63,7 +63,7 @@ def pack(sheet_id, source):
     for i,cell in enumerate(sheet["cells"]):
         col,row=i%5,i//5
         raw=image.crop((column_cuts[row][col],row_cuts[row],column_cuts[row][col+1],row_cuts[row+1]))
-        sprite=crop_sprite(raw)
+        sprite=crop_sprite(raw, .001 if sheet_id.startswith("BEARD_") else .02)
         sprite.thumbnail((SIZE-4,SIZE-4),Image.Resampling.LANCZOS)
         x=col*SIZE+(SIZE-sprite.width)//2
         y=row*SIZE+(SIZE-sprite.height)//2

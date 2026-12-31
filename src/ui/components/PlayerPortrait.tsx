@@ -4,6 +4,7 @@ import { resolveCatalogFrame } from '@/game/portraits/catalogRecipe';
 import { installedPortraitRecipe } from '@/game/portraits/catalogAtlas';
 import { CatalogCardBackground } from '@/game/portraits/CatalogCardBackground';
 import { CatalogCanvas } from '@/game/portraits/CatalogCanvas';
+import { CatalogSpriteView } from '@/game/portraits/CatalogSpriteView';
 import { FictionalPortrait } from '@/game/portraits/FictionalPortrait';
 import type { Player, PortraitRef, WorldState } from '@/engine/types';
 
@@ -49,6 +50,6 @@ export function PlayerPortrait({player,world,resolved,className='',resolvePortra
     {layers&&cardFrame&&<CatalogCardBackground player={player}/>}
     {layers&&<CatalogCanvas key={layers.map(s=>s.id).join('|')} sprites={layers} transparent={cardFrame}/>}
     <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-[12%] bg-gradient-to-t from-background to-transparent"/>
-    {frame&&<img aria-hidden="true" alt="" src={frame} loading="lazy" decoding="async" className="pointer-events-none absolute inset-0 h-full w-full object-fill"/>}
+    {frame&&<CatalogSpriteView sprite={frame}/>}
   </div>;
 }

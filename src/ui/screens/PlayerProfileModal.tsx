@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { CatalogEquipment } from '@/game/portraits/CatalogEquipment';
 import { calculateOVR } from '@/engine/math/ovr';
 import { computeSectionAverages, SKILL_CATEGORIES, SKILLS_BY_CATEGORY } from '@/engine/math/skills';
 import { applyProfileAction, profileBids, profileDepartureBlock, profileReleaseFee, profileRenewalQuote, profileTraits, type ProfileAction } from '@/engine/rules/playerProfileActions';
@@ -75,6 +76,7 @@ function ProfileContent({ player, world, store, onClose, resolvePortraitUrl }: {
         </dl>
       </div>
     </Card>
+    {player.portrait.isPortraitRevealed&&player.portrait.portraitType==='fictional'&&<Card><CatalogEquipment player={player} colors={world.clubs[player.clubId??'']?.colors??{primary:'#15151a',secondary:'#8e8e96'}}/></Card>}
     <Card className="space-y-2 text-sm">
       <h3 className="font-medium">{fa ? 'قرارداد و ویژگی‌ها' : 'Contract & traits'}</h3>
       <p>{money(player.contract.wage)} / {fa ? 'سال' : 'yr'} · {fa ? 'تا ژوئن' : 'Until June'} {player.contract.expiresJuneYear}</p>

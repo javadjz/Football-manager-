@@ -3,8 +3,8 @@ import config from '../assets/portraits/catalog/specification.json';
 import stadiums from '../assets/backgrounds/stadium_catalog.json';
 import countries from '../assets/data/countries_50.json';
 import type {Player,RegionBucket} from '@/engine/types';
-import {installedCatalogIds,installedPortraitRecipe} from '@/game/portraits/catalogAtlas';
-import {createVisualIdentity} from '@/engine/rules/visualCatalog';
+import {getCatalogSprite,installedCatalogIds,installedPortraitRecipe} from '@/game/portraits/catalogAtlas';
+import {createVisualIdentity,equipmentRecipe} from '@/engine/rules/visualCatalog';
 
 it('retains the exact six-PDF design inventory and only registers real installed assets',()=>{
   const cells=config.groups.flatMap(g=>g.sheets.flatMap(s=>s.cells));
@@ -73,4 +73,33 @@ it('uses the second face and nose sheets and new goalkeeper-specific kit variant
   for(const prefix of ['FACE_SHAPE_02_','NOSE_02_','JERSEY_LS_02_']){
     expect([...seen].some(id=>id.startsWith(prefix)),prefix).toBe(true);
   }
+});
+
+
+it('resolves all owner equipment recipes for both outfield and goalkeeper players',()=>{
+  for(const primaryPosition of ['ST','GK'] as const){
+    for(let i=0;i<80;i++){
+      const recipe=equipmentRecipe({id:'gear:'+i,primaryPosition},{primary:'#168545',secondary:'#ffffff'},installedCatalogIds);
+      for(const id of Object.values(recipe)){if(id)expect(getCatalogSprite(id),id).toBeDefined();}
+      expect(!!recipe.gloves).toBe(primaryPosition==='GK');
+    }
+  }
+});
+
+it('has a real bundled sprite for every exact PDF catalog cell',()=>{
+  const expected=config.groups.flatMap(g=>g.sheets.flatMap(s=>s.cells));
+  expect(installedCatalogIds.size).toBe(880);
+  for(const id of expected)expect(getCatalogSprite(id),id).toBeDefined();
+});
+
+it('renders a goalkeeper equipment preview with isolated atlas cells and hides unrevealed kits',async()=>{
+  const {createElement}=await import('react');
+  const {renderToStaticMarkup}=await import('react-dom/server');
+  const {CatalogEquipment}=await import('@/game/portraits/CatalogEquipment');
+  const player={id:'preview:gk',primaryPosition:'GK',portrait:{portraitType:'fictional',regionBucket:'IRN_WEST_ASIA',isPortraitRevealed:true}} as Player;
+  const colors={primary:'#142b50',secondary:'#ffffff'};
+  const html=renderToStaticMarkup(createElement(CatalogEquipment,{player,colors}));
+  for(const name of ['Shirt','Shorts','Socks','Boots','Collar','Gloves','Gear'])expect(html).toContain(name);
+  expect(html).toContain('background-position');
+  expect(renderToStaticMarkup(createElement(CatalogEquipment,{player:{...player,portrait:{...player.portrait,isPortraitRevealed:false}},colors}))).toBe('');
 });
