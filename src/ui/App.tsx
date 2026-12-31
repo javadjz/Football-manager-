@@ -1,7 +1,7 @@
-import { lazy, Suspense, useEffect, useSyncExternalStore, type ReactNode } from 'react';
+import { lazy, Suspense, useEffect, type ReactNode } from 'react';
 import { AppShell, type AppRoute } from './AppShell';
 import { useGameStore, gameStore, type GameStore } from './hooks/useGameStore';
-import { getPreferences, subscribePreferences } from './preferences';
+import { getLocale } from '@/i18n';
 import { Button, Card } from './components';
 import { ClubHub } from './components/ClubHub';
 import { audioAdapter } from '@/audio/audioAdapter';
@@ -24,9 +24,9 @@ function Loading({fa}:{fa:boolean}) {
 }
 export function App({store=gameStore}:{store?:GameStore}) {
   const {world,deferred}=useGameStore(store);
-  const {locale}=useSyncExternalStore(subscribePreferences,getPreferences,getPreferences);
+  const locale=getLocale();
   const fa=locale==='fa';
-  useEffect(()=>{document.documentElement.lang=locale;document.documentElement.dir=fa?'rtl':'ltr';},[locale,fa]);
+  useEffect(()=>{document.documentElement.lang='en';document.documentElement.dir='ltr';},[]);
   function screen(route:AppRoute,navigate:(route:AppRoute)=>void):ReactNode {
     if(!world)return <Welcome store={store}/>;
     const c=world.clubs[world.playerClubId]!;
@@ -46,7 +46,7 @@ export function App({store=gameStore}:{store?:GameStore}) {
       case 'club':return <ClubHub key="club" fa={fa} entries={[
         {id:'finance',title:fa?'مالی و امکانات':'Finances & facilities',english:'Finances & facilities',description:fa?'ورزشگاه، هزینه‌ها و کارکنان':'Stadium, expenses and staff',detail:'€'+c.cash.toFixed(2)+'M',motif:'◆',screen:<Finance store={store}/>},
         {id:'academy',title:fa?'آکادمی':'Academy',english:'Academy',description:fa?'رشد و ارتقای بازیکنان جوان':'Develop and promote youth',detail:String(c.academyIds.length),motif:'♟',screen:<Academy store={store}/>},
-        {id:'settings',title:fa?'تنظیمات':'Settings',english:'Settings',description:fa?'زبان، صدا و گزارش اشکال‌زدایی':'Language, audio and debug export',detail:fa?'تنظیمات بازی':'Game settings',motif:'⚙',screen:<Settings store={store} audio={audioAdapter}/>},
+        {id:'settings',title:fa?'تنظیمات':'Settings',english:'Settings',description:'Audio, haptics and debug export',detail:fa?'تنظیمات بازی':'Game settings',motif:'⚙',screen:<Settings store={store} audio={audioAdapter}/>},
       ]}/>;
     }
   }

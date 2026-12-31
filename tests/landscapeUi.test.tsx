@@ -9,8 +9,9 @@ import { syntheticWorld } from './syntheticWorld';
 
 it('keeps reference navigation and real hub entry content without fake screenshots',()=>{
   expect(NAV_ITEMS).toEqual(['market','squad','home','training','club']);
-  const html=renderToStaticMarkup(<ClubHub fa entries={[{id:'market',title:'نقل و انتقالات',english:'Transfers',description:'خرید و فروش',detail:'ورود',motif:'⇄',screen:<span>Market screen</span>}]}/>);
-  expect(html).toContain('نقل و انتقالات');
+  const html=renderToStaticMarkup(<ClubHub fa={false} entries={[{id:'market',title:'Transfers',english:'Transfers',description:'Buy and sell',detail:'Enter market',motif:'⇄',screen:<span>Market screen</span>}]}/>);
+  expect(html).toContain('Enter market');
+  expect(html).not.toMatch(/\p{Script=Arabic}/u);
   expect(html).toContain('Transfers');
   expect(html).not.toContain('Market screen');
 });
