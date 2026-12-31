@@ -112,3 +112,33 @@
   .club-hub-card:has(.hub-photograph) { min-height: 12rem; }
   .stadium-hero { min-height: 11rem; }
 }
+
+/* Web browsers cannot universally force a physical screen orientation. */
+@layer components {
+  .landscape-gate {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    border: 0;
+    padding: max(1.25rem, var(--safe-area-inset-top)) max(1.25rem, var(--safe-area-inset-right)) max(1.25rem, var(--safe-area-inset-bottom)) max(1.25rem, var(--safe-area-inset-left));
+    background: radial-gradient(ellipse at 50% 0%, #1d354a, #0b1725 70%);
+    color: var(--color-foreground);
+    overflow: auto;
+  }
+  .landscape-gate::backdrop { background: #0b1725; }
+  .landscape-device {
+    display: grid;
+    place-items: center;
+    width: 5rem;
+    height: 3rem;
+    border: 2px solid #dab977;
+    border-radius: .6rem;
+    color: #e8cd91;
+    font-size: 2rem;
+  }
+}

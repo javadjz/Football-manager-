@@ -16,6 +16,53 @@ const labels = {
 };
 const icons = ['⇄','♟','▦','◎','◆'];
 const routeTitle: Record<AppRoute,number> = {market:0,squad:1,home:2,training:3,club:4,match:2};
+const portraitQuery = '(orientation: portrait) and (any-pointer: coarse)';
+
+function isMobilePortrait(): boolean {
+  return !Capacitor.isNativePlatform() && typeof window !== 'undefined' &&
+    typeof window.matchMedia === 'function' && window.matchMedia(portraitQuery).matches;
+}
+
+async function enterLandscapeFullscreen(): Promise<void> {
+  // Browser orientation locks generally require fullscreen initiated by a user gesture.
+  try {
+    if (!document.fullscreenElement) await document.documentElement.requestFullscreen?.();
+  } catch { /* Physical rotation remains available. */ }
+  try {
+    const orientation = screen.orientation as (typeof screen.orientation & {
+      lock?: (orientation: 'landscape') => Promise<void>;
+    }) | undefined;
+    await orientation?.lock?.('landscape');
+  } catch { /* Some browsers never permit programmatic orientation locks. */ }
+}
+
+function LandscapeGate() {
+  const ref = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const dialog = ref.current;
+    if (!dialog) return;
+    if (typeof dialog.showModal === 'function') dialog.showModal();
+    else dialog.setAttribute('open', '');
+    return () => {
+      if (dialog.open && typeof dialog.close === 'function') dialog.close();
+    };
+  }, []);
+  return (
+    <dialog ref={ref} className="landscape-gate" aria-labelledby="landscape-title"
+      onCancel={(event) => event.preventDefault()}>
+      <div className="mx-auto flex min-h-full max-w-sm flex-col items-center justify-center gap-5 text-center">
+        <span className="landscape-device" aria-hidden="true">↻</span>
+        <h1 id="landscape-title" className="text-2xl font-bold text-gold-strong">Play in landscape</h1>
+        <p className="text-base text-muted">Turn your phone sideways for the full football management experience.</p>
+        <Button onClick={() => void enterLandscapeFullscreen()} className="w-full">
+          Enter landscape fullscreen
+        </Button>
+        <p className="text-sm text-muted">If your browser cannot rotate automatically, enable auto-rotate and turn your device.</p>
+      </div>
+    </dialog>
+  );
+}
+
 export interface AppShellProps {
   renderScreen: (route: AppRoute, navigate: (route: AppRoute) => void) => ReactNode;
   store?: GameStore;
@@ -27,6 +74,19 @@ export function AppShell({ renderScreen, store = gameStore, audio = audioAdapter
   const { world, busy, navigationBlocked, error, actions } = useGameStore(store);
   const [route, setRoute] = useState<AppRoute>('home');
   const [exit, setExit] = useState(false);
+  const [portrait, setPortrait] = useState(isMobilePortrait);
+  useEffect(() => {
+    if (Capacitor.isNativePlatform() || typeof window.matchMedia !== 'function') return;
+    const query = window.matchMedia(portraitQuery);
+    const update = () => setPortrait(query.matches);
+    query.addEventListener?.('change', update);
+    window.addEventListener('resize', update);
+    update();
+    return () => {
+      query.removeEventListener?.('change', update);
+      window.removeEventListener('resize', update);
+    };
+  }, []);
   const locale = getLocale();
   const blocked = navigationBlocked || world?.rolloverState.phase === 'in_progress';
   const navigate = (next: AppRoute) => {
@@ -71,7 +131,7 @@ export function AppShell({ renderScreen, store = gameStore, audio = audioAdapter
   }, [store]);
   useEffect(() => {
     const visibility = () => {
-      if (document.hidden) {
+      if (document.hidden || portrait) {
         store.setPaused(true);
         audio?.pauseAll();
         onPause?.();
@@ -80,9 +140,12 @@ export function AppShell({ renderScreen, store = gameStore, audio = audioAdapter
     document.addEventListener('visibilitychange', visibility);
     visibility();
     return () => document.removeEventListener('visibilitychange', visibility);
-  }, [store, audio, onPause]);
+  }, [store, audio, onPause, portrait]);
   return (
+    <>
     <div
+      inert={portrait}
+      aria-hidden={portrait || undefined}
       dir="ltr"
       className="club-shell min-h-dvh bg-background text-foreground pt-[var(--safe-area-inset-top)] ps-[var(--safe-area-inset-inline-start)] pe-[var(--safe-area-inset-inline-end)]"
     >
@@ -178,5 +241,7 @@ export function AppShell({ renderScreen, store = gameStore, audio = audioAdapter
           : 'Saved changes remain in the career slot.'}
       </Modal>
     </div>
+    {portrait && <LandscapeGate />}
+    </>
   );
 }
