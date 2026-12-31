@@ -11,7 +11,7 @@ import { runJan1Transition, runJuly1Rollover } from './rules/rolloverRegenAwards
 import { getCareerAbsoluteDay, resolveEndOfDayOffers } from './rules/transfersLoans';
 import { resolveKnockoutFixture } from './rules/fixtures';
 import { computeStandings } from './rules/standings';
-import { revealScoutedPlayer } from './rules/scoutingAcademy';
+import { discoverScoutTalent } from './rules/scoutingAcademy';
 import { npcFinanceStaff } from './ai/npcFinanceStaff';
 import { TRAINING_MODE_CONFIG } from './config/ageCurve';
 import { applyDebtModeGuards } from './rules/stadiumFinance';
@@ -74,19 +74,7 @@ function prepare(s: WorldState) {
     }
     c.activeScoutMissions = c.activeScoutMissions.filter((m) => {
       if (m.completionDayIndex > today) return true;
-      const country = s.scoutCountries[m.countryCode]!;
-      const id = s.scoutPoolIds.find(
-        (x) => s.players[x]?.nationality === m.countryCode && !country.scoutedPlayerIds.includes(x),
-      );
-      if (id) {
-        country.scoutedPlayerIds.push(id);
-        country.lastScoutedDayIndex = today;
-        s.players[id] = revealScoutedPlayer(s.players[id]!);
-      } else {
-        c.cash += m.cashPaid * 0.75;
-        if (season === 1) c.restrictedScoutingBudget += m.restrictedPaid * 0.75;
-        if (c.isPlayerClub) s.inbox = [...(s.inbox ?? []), { id: 'scout-refund:' + m.id, message: m.countryCode + ': pool exhausted — 75% refund (unexpired funds only)', read: false }];
-      }
+      discoverScoutTalent(s,m.countryCode,today);
       return false;
     });
   }

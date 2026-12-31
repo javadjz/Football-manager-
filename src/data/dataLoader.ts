@@ -87,17 +87,16 @@ export function validateOptionFiles(input: unknown, expectedSeason = manifest.da
       throw Error('Invalid league membership for ' + id);
   }
   const players = read(checks.players, raw.players, 'players');
-  const scoutPool = read(checks.players, raw.scoutPool, 'scoutPool');
+  const scoutPool = read(checks.players, raw.scoutPool ?? [], 'scoutPool');
   const scoutCountries = read(checks.scoutCountries, raw.scoutCountries, 'scoutCountries');
   const countries = unique(
     scoutCountries.map((c) => c.countryId),
     'country id',
   );
   if (
-    players.length !== manifest.expectedCounts.main ||
-    scoutPool.length !== manifest.expectedCounts.scoutPool
+    players.length !== manifest.expectedCounts.main
   )
-    throw Error('Invalid main or scoutPool count');
+    throw Error('Invalid main player count');
   const all = [...players, ...scoutPool];
   unique(
     all.map((p) => p.id),
@@ -117,11 +116,12 @@ export function validateOptionFiles(input: unknown, expectedSeason = manifest.da
     scoutPool.some(
       (p) =>
         !countries.has(p.nationality) ||
+        p.clubId !== null ||
+        scoutCountries.find(c => c.countryId === p.nationality)?.regionBucket !== p.portrait.regionBucket ||
         p.age !== 16 ||
         p.portrait.portraitType !== 'fictional' ||
         p.portrait.isPortraitRevealed,
-    ) ||
-    new Set(scoutPool.map((p) => p.nationality)).size !== countries.size
+    )
   )
     throw Error('Invalid scout pool');
   const fixtures = read(checks.fixtures, raw.fixtures === undefined ? [] : raw.fixtures, 'fixtures');
@@ -140,16 +140,16 @@ export async function loadOptionFiles(expectedSeason = manifest.dataSeason): Pro
   // Vitest runs without a browser WebView; production uses emitted raw JSON URLs.
   const testSources = import.meta.env.MODE === 'test' ? import.meta.glob(
     ['../../assets/data/leagues.json','../../assets/data/clubs.json','../../assets/data/players.json',
-      '../../assets/data/countries.json','../../assets/data/scoutPool.json','../../assets/data/fixtures.json'],
+      '../../assets/data/countries.json','../../assets/data/fixtures.json'],
     { import: 'default' },
   ) : {};
   const urls = import.meta.glob<string>(
     ['../../assets/data/leagues.json','../../assets/data/clubs.json','../../assets/data/players.json',
-      '../../assets/data/countries.json','../../assets/data/scoutPool.json','../../assets/data/fixtures.json'],
+      '../../assets/data/countries.json','../../assets/data/fixtures.json'],
     { query: '?url&no-inline', import: 'default', eager: true },
   );
   const raw: Record<string, unknown> = { ...manifest };
-  for (const name of ['leagues', 'clubs', 'players', 'countries', 'scoutPool', 'fixtures']) {
+  for (const name of ['leagues', 'clubs', 'players', 'countries', 'fixtures']) {
     const key = '../../assets/data/' + name + '.json';
     const load = testSources[key], url = urls[key];
     if (!load && !url) {

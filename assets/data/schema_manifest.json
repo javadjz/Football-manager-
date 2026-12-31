@@ -6,8 +6,8 @@
     "clubs": 150,
     "main": 3300,
     "academy": 1650,
-    "scoutPool": 1650,
-    "players": 6600
+    "scoutPool": 0,
+    "players": 4950
   },
   "schemas": {
     "clubs": "schemas/clubs.schema.json",
@@ -16,5 +16,5 @@
     "countries": "schemas/countries.schema.json",
     "fixtures": "schemas/fixtures.schema.json"
   },
-  "description": "Counts describe the initialized world. players.json and scoutPool.json use the players schema. Academy players and schedules are generated at career creation."
+  "description": "New careers start with 3300 main and 1650 academy players. Scouting prospects are generated on demand, with no fixed pool cap. Legacy seed pools may be imported; the bundled game does not load them."
 }

@@ -1,4 +1,8 @@
 import { SCOUTING_LEVELS } from '../config/staff';
+import { calculateOVR } from '../math/ovr';
+import { POSITIONS } from '../types/enums';
+import { createFictionalPlayer } from './worldInit';
+import { chooseTalentName, normalizeTalentName } from './talentNames';
 import { clampSkill } from '../math/skills';
 import { spendFromScoutingBudget } from '../math/opex';
 import { createRng, hashString } from '../rng';
@@ -10,12 +14,11 @@ import { getCareerAbsoluteDay } from './transfersLoans';
 
 export const SCOUT_MISSION_COST = 0.20;
 export const SCOUT_MISSION_DAYS = 14;
-export const SCOUT_EXHAUSTED_REFUND_RATE = 0.75;
 export const LOCKED_MISSION_REFUND_RATE = 0.50;
 
 type MissionStartResult =
   | {ok:true;state:WorldState;missionId:string}
-  | {ok:false;state:WorldState;reason:'unknown_club'|'unknown_country'|'slots_full'|'insufficient_budget'|'pool_exhausted'|'debt'};
+  | {ok:false;state:WorldState;reason:'unknown_club'|'unknown_country'|'slots_full'|'insufficient_budget'|'debt'};
 
 function refund(club: Club, restrictedPaid: number, cashPaid: number, fraction: number): Club {
   return {...club,restrictedScoutingBudget:club.restrictedScoutingBudget+restrictedPaid*fraction,cash:club.cash+cashPaid*fraction};
@@ -33,11 +36,6 @@ export function startScoutMission(club: Club,countryCode: string,state: WorldSta
   if(slotIndex>=slots)return {ok:false,state,reason:'slots_full'};
   const spend=spendFromScoutingBudget(current,SCOUT_MISSION_COST);
   if(!spend.success)return {ok:false,state,reason:'insufficient_budget'};
-  const available=state.scoutPoolIds.some(id=>state.players[id]?.nationality===countryCode&&!country.scoutedPlayerIds.includes(id));
-  if(!available){
-    const refunded=refund(spend.club,spend.paidFromRestricted,spend.paidFromCash,SCOUT_EXHAUSTED_REFUND_RATE);
-    return {ok:false,state:{...state,clubs:{...state.clubs,[club.id]:refunded}},reason:'pool_exhausted'};
-  }
   const day=getCareerAbsoluteDay(state);
   const baseId='scout:'+hashString(state.careerSeed,club.id,countryCode,day,slotIndex);
   let id=baseId, suffix=1;
@@ -69,8 +67,54 @@ export function cancelLockedMission(club: Club,missionId: string,absoluteDayInde
 }
 export function revealScoutedPlayer(player: Player): Player {
   return {...player,portrait:{...player.portrait,isPortraitRevealed:true,
-    portraitCatalogId:player.portrait.portraitType==='fictional'?'fictional:'+player.id:player.portrait.portraitCatalogId??'real:'+player.id}};
+    portraitCatalogId:player.portrait.portraitCatalogId??(player.portrait.portraitType==='fictional'?'fictional:'+player.id:'real:'+player.id)}};
 }
+/**
+ * Complete a paid mission. Existing legacy/recycled prospects are used first.
+ * Only discovered players are materialized. Each country has its own persistent
+ * sequence, independent of match RNG, other countries and mission slot order.
+ * The caller owns a private working state.
+ */
+export function discoverScoutTalent(state: WorldState, countryCode: string, day: number): Player {
+  const country=state.scoutCountries[countryCode];
+  if(!country)throw Error('Unknown scouting country: '+countryCode);
+  const discovered=new Set(country.scoutedPlayerIds);
+  const existingId=state.scoutPoolIds.find(id=>state.players[id]?.nationality===countryCode&&!discovered.has(id));
+  let player: Player;
+  if(existingId){
+    player=state.players[existingId]!;
+  }else{
+    let serial=country.generatedTalentCount??0;
+    if(!Number.isSafeInteger(serial)||serial<0)throw Error('Invalid talent sequence');
+    let id: string;
+    do{
+      if(serial===Number.MAX_SAFE_INTEGER)throw Error('Talent sequence exhausted');
+      id='talent:'+countryCode+':'+(++serial);
+    }while(state.players[id]||discovered.has(id) || state.players['regen:'+id+':1']);
+    const stream=createRng(hashString(state.careerSeed,'talent-v1',countryCode,serial));
+    const clubs=Object.values(state.clubs).sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0);
+    const origin=stream.fork('origin').pick(clubs);
+    // Keep the original developmental rating and potential bands, with ~13.5% keepers.
+    const position=stream.fork('position').chance(0.135)?'GK':stream.fork('outfield').pick(POSITIONS.slice(1));
+    player=createFictionalPlayer({id,clubId:origin.id,nationality:countryCode,regionBucket:country.regionBucket,
+      position,age:16,rating:stream.fork('rating').int(46,68),startYear:state.calendar.utcYear},stream.fork('attributes'));
+    const usedNames=new Set(Object.values(state.players).map(p=>normalizeTalentName(p.name)));
+    player.name=chooseTalentName(countryCode,country.regionBucket,stream.fork('name'),usedNames);
+    player.potential=Math.min(96,calculateOVR(player.skills,position)+stream.fork('potential').int(8,28));
+    player.clubId=null;
+    player.portrait={portraitType:'fictional',regionBucket:country.regionBucket,isPortraitRevealed:false,
+      portraitCatalogId:'catalog-v1:'+state.careerSeed+':'+id};
+    country.generatedTalentCount=serial;
+    state.scoutPoolIds=[...state.scoutPoolIds,id];
+    state.ovrDriftBaseline={...state.ovrDriftBaseline,[id]:calculateOVR(player.skills,position)};
+  }
+  const revealed=revealScoutedPlayer(player);
+  state.players[revealed.id]=revealed;
+  country.scoutedPlayerIds.push(revealed.id);
+  country.lastScoutedDayIndex=day;
+  return revealed;
+}
+
 export function getAcademyPromotionQueue(club: Club,players: Readonly<Record<string,Player>>): string[] {
   return [...new Set(club.academyIds)].filter(id=>(players[id]?.age??0)>=21).sort();
 }

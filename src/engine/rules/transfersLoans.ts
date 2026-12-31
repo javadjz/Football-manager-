@@ -53,7 +53,7 @@ export function canSubmitTransferOffer(state: WorldState, offer: TransferOffer):
   const day=state.calendar.dayIndex,year=state.calendar.utcYear;
   if(offer.expiresDayIndex<day||offer.createdDayIndex>day)return false;
   if(offer.kind==='free_agent')return offer.fee===0&&state.freeAgentIds.includes(player.id)&&player.clubId===null;
-  if(offer.kind==='scout_pool')return offer.fee===0&&state.scoutPoolIds.includes(player.id)&&player.clubId===null;
+  if(offer.kind==='scout_pool')return offer.fee===0&&state.scoutPoolIds.includes(player.id)&&player.clubId===null&&player.portrait.isPortraitRevealed;
   if(offer.kind==='bosman')return offer.fee===0&&canMakeBosmanOffer(player,year,day);
   if(!isTransferWindowOpen(year,day)||!player.clubId||player.contract.loan||player.contract.hasPendingTransfer||offer.fromClubId!==player.clubId)return false;
   const seller=state.clubs[player.clubId];

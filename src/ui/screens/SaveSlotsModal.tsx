@@ -48,6 +48,10 @@ export function parseCareerBackup(json: string): WorldState {
       Object.values(s.clubs).filter((c) => c.leagueId === league.id).length !== league.clubCount
     )
       throw Error('Invalid league membership');
+  for (const country of Object.values(s.scoutCountries)) {
+    const count=country.generatedTalentCount;
+    if(count!==undefined&&(!Number.isSafeInteger(count)||count<0))throw Error('Invalid scouting sequence');
+  }
   const ids = new Set<string>();
   const register = (id: string, clubId: string | null) => {
     if (ids.has(id) || !s.players[id] || s.players[id]!.clubId !== clubId)

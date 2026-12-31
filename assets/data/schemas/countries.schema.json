@@ -19,11 +19,24 @@
         }
       },
       "lastScoutedDayIndex": {
-        "type": ["null", "number"]
+        "type": [
+          "null",
+          "number"
+        ]
+      },
+      "generatedTalentCount": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 9007199254740991
       }
     },
     "additionalProperties": false,
-    "required": ["countryId", "lastScoutedDayIndex", "regionBucket", "scoutedPlayerIds"]
+    "required": [
+      "countryId",
+      "lastScoutedDayIndex",
+      "regionBucket",
+      "scoutedPlayerIds"
+    ]
   },
   "definitions": {
     "RegionBucket": {

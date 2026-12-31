@@ -144,6 +144,8 @@ export interface ScoutCountryState {
   regionBucket: RegionBucket;
   scoutedPlayerIds: string[];
   lastScoutedDayIndex: number | null;
+  /** Monotonic serial for on-demand discoveries; missing in legacy saves. */
+  generatedTalentCount?: number;
 }
 
 export interface FreeAgentEntry {

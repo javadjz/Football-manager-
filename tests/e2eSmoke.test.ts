@@ -63,7 +63,7 @@ it('runs both owner careers through a full season and preserves three independen
     let state=initializeWorld(files,{saveVersion:1,dataSeason:2026,startYear:2026,careerSeed:seed,
       playerClub:{id:'e2e-'+leagueId,name:'Smoke '+leagueId,shortName:'SMK',leagueId,colors:{primary:'#15151a',secondary:'#f5f5f7'}}});
     assertInvariants(state);assertNoMedia(state);
-    expect(Object.keys(state.players)).toHaveLength(6600);
+    expect(Object.keys(state.players)).toHaveLength(4950);
     const openingCash=state.clubs[state.playerClubId]!.cash;
     const mission=startScoutMission(state.clubs[state.playerClubId]!,'IRN',state);
     expect(mission.ok).toBe(true);state=mission.state;

@@ -45,7 +45,7 @@ export function validateData(leagueId?: string) {
     leagues: read('leagues'),
     clubs: read('clubs'),
     players: read('players'),
-    scoutPool: read('scoutPool'),
+    scoutPool: [],
     scoutCountries: read('countries'),
     fixtures: existsSync(new URL('fixtures.json', root)) ? read('fixtures') : [],
   };

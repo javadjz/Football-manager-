@@ -169,3 +169,6 @@ This offline snapshot selects 22 players per club, including three keepers. It i
 - [Shams Azar Qazvin](https://gioscore.com/football/team/shams-azar-qazvin/131933)
 - [Malavan](https://gioscore.com/football/team/malavan/17371)
 - [Mes Shahr-e Babak](https://gioscore.com/football/team/mes-shahr-e-babak/229280)
+
+## Dynamic scouting
+New careers begin with 4,950 registered players (3,300 main and 1,650 academy). The legacy scout JSON arrays are retained for compatibility/reference but not loaded by the game. A paid, completed 14-day mission discovers one age-16 prospect; existing undiscovered legacy/recycled prospects are used first. Thereafter the country's persisted sequence creates an uncapped stream of identities using the supplied international name bank and existing rating bands. Existing careers keep their discovered prospects. The owner-provided character, equipment and frame PDFs describe catalog assets, not installed artwork. Only approved, aligned transparent individual cells at `assets/portraits/catalog/cells/<PACK>_<sheet>_<cell>.png` can render; until supplied, the anonymous silhouette remains. No raster images are generated or embedded in saves.

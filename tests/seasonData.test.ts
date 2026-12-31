@@ -25,7 +25,7 @@ it('loads the offline 2026/27 squads and keeps the two Iranian guest clubs in Fr
   expect(leagues.FRA_1!.clubIds).toHaveLength(20);
   expect(leagues.FRA_1!.clubIds.filter((id) => id.startsWith('IRN-')).sort()).toEqual(['IRN-MSB', 'IRN-NAS']);
   expect(Object.values(leagues).flatMap((l) => l.fixtures)).toHaveLength(2678);
-  expect(Object.keys(world.players)).toHaveLength(6600);
+  expect(Object.keys(world.players)).toHaveLength(4950);
   const ids = new Set(files.players.map((p) => p.id));
   for (const club of Object.values(world.clubs)) {
     expect(club.squadIds).toHaveLength(22);
@@ -38,5 +38,5 @@ it('loads the offline 2026/27 squads and keeps the two Iranian guest clubs in Fr
   expect(draw(files.players[0]!)).toBe(draw(files.players[0]!));
   // Until approved catalog artwork is present, all missing faces are anonymous.
   expect(draw(files.players[0]!)).toBe(draw(files.players[1]!));
-  expect(draw(files.scoutPool[0]!)).toBe(draw(files.scoutPool[1]!));
+  expect(files.scoutPool).toHaveLength(0);
 }, 20000);

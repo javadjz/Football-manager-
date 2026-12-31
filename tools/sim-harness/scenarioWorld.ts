@@ -3,7 +3,6 @@ import clubs from '../../assets/data/clubs.json';
 import players from '../../assets/data/players.json';
 import leagues from '../../assets/data/leagues.json';
 import countries from '../../assets/data/countries.json';
-import pool from '../../assets/data/scoutPool.json';
 import { validateOptionFiles } from '../../src/data/dataLoader';
 import { initializeWorld } from '../../src/engine/rules/worldInit';
 import type { LeagueId } from '../../src/engine/types';
@@ -14,7 +13,7 @@ const files = validateOptionFiles({
   players,
   leagues,
   scoutCountries: countries,
-  scoutPool: pool,
+  scoutPool: [],
 });
 export function createScenarioWorld(seed: number, leagueId: LeagueId = 'IRN_1') {
   return initializeWorld(files, {

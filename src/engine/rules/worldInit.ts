@@ -13,6 +13,7 @@ import type { Player, PlayerSkills } from '../types/player';
 import type { ScoutCountryState, WorldState } from '../types/world';
 import { generateDomesticCup, generateLeagueFixtures, resolveKnockoutFixture } from './fixtures';
 import { emptyStanding } from './standings';
+import { chooseTalentName, normalizeTalentName } from './talentNames';
 import { generateUcl, selectUclEntrants, type UclEntrant } from './uclDraw';
 
 export interface LoadedOptionFiles {
@@ -41,7 +42,7 @@ export function createFictionalPlayer(options: FictionalPlayerOptions, rng: RngP
   const skills = Object.fromEntries(SKILL_KEYS.map(key => [key, Math.round(clampSkill(rating + (options.uniformSkills ? 0 : rng.int(-7, 7))))])) as PlayerSkills;
   const ovr = calculateOVR(skills, position);
   return {
-    id, name: 'Fictional Player ' + id, clubId, nationality, age, primaryPosition: position, secondaryPositions: [],
+    id, name: chooseTalentName(nationality, regionBucket, rng.fork('name:'+id)), clubId, nationality, age, primaryPosition: position, secondaryPositions: [],
     skills, potential: clampSkill(ovr + rng.int(3, 15)), preferredFoot: rng.chance(0.24) ? 'left' : 'right',
     weakFootStars: rng.pick([2, 3, 4] as const),
     contract: { wage: estimateAnnualWage(ovr), expiresJuneYear: startYear + (options.contractYears ?? rng.int(1, 4)), signingBonus: 0,
@@ -59,7 +60,7 @@ const rankClubs = (a: Club, b: Club): number => b.reputation - a.reputation || i
 export function initializeWorld(files: LoadedOptionFiles, opts: NewCareerOptions): WorldState {
   const { playerClub: custom, careerSeed, startYear, saveVersion, dataSeason } = opts;
   if (files.clubs.length !== 150 || new Set(files.clubs.map(c=>c.id)).size !== 150) throw new Error('Expected 150 unique clubs');
-  if (files.scoutPool.length !== 1650 || files.scoutCountries.length !== 50 || new Set(files.scoutCountries.map(c=>c.countryId)).size !== 50) throw new Error('Expected 1650 scouts across 50 countries');
+  if (files.scoutCountries.length !== 50 || new Set(files.scoutCountries.map(c=>c.countryId)).size !== 50) throw new Error('Expected 50 unique scout countries');
   if (!Number.isSafeInteger(careerSeed) || !Number.isSafeInteger(startYear)) throw new Error('Invalid career options');
   const sourceClubs = files.clubs.map(clone);
   for (const league of LEAGUE_CONFIG) if (sourceClubs.filter(c=>c.leagueId===league.id).length !== league.clubCount) throw new Error('Invalid club count: '+league.id);
@@ -97,6 +98,13 @@ export function initializeWorld(files: LoadedOptionFiles, opts: NewCareerOptions
     if (c.isPlayerClub && p.portrait.portraitType==='real') p.contract.expiresJuneYear=startYear+rng.fork('contract:'+p.id).int(1,4);
     players[p.id]=p; c.squadIds.push(p.id);
   }
+  const reservedNames = new Set(files.players.map(p => normalizeTalentName(p.name)));
+  const usedNames = new Set<string>();
+  const assignName = (p: Player): Player => {
+    p.name = chooseTalentName(p.nationality,p.portrait.regionBucket,rng.fork('talent-name:'+p.id),usedNames,reservedNames);
+    usedNames.add(normalizeTalentName(p.name));
+    return p;
+  };
   let serial=0;
   function nextId(prefix: string): string {
     let id: string;
@@ -108,8 +116,8 @@ export function initializeWorld(files: LoadedOptionFiles, opts: NewCareerOptions
     const stream=rng.fork(id);
     const first=c.squadIds.map(id=>players[id]).find(p=>p!==undefined);
     const region=first?.portrait.regionBucket ?? 'IRN_WEST_ASIA';
-    return createFictionalPlayer({ id, clubId:c.id, nationality:first?.nationality ?? 'IRN', regionBucket:region, position,
-      age:academy?stream.int(16,20):stream.int(19,31), rating:academy?stream.int(48,65):stream.int(60,70), startYear },stream);
+    return assignName(createFictionalPlayer({ id, clubId:c.id, nationality:first?.nationality ?? 'IRN', regionBucket:region, position,
+      age:academy?stream.int(16,20):stream.int(19,31), rating:academy?stream.int(48,65):stream.int(60,70), startYear },stream));
   }
   function addPlayer(c: Club, position: Position): void { const p=generated(c,position); players[p.id]=p; c.squadIds.push(p.id); }
   function gkCount(c: Club): number { return c.squadIds.filter(id=>players[id]?.primaryPosition==='GK').length; }
@@ -148,10 +156,9 @@ export function initializeWorld(files: LoadedOptionFiles, opts: NewCareerOptions
     if (!countryIds.has(src.nationality)) throw new Error('Unknown scout country: '+src.nationality);
     const p=clone(src);p.age=16;p.clubId=null;p.originClubId=remap(p.originClubId);delete p.contract.loan;
     p.portrait={portraitType:'fictional',isPortraitRevealed:false,regionBucket:p.portrait.regionBucket};
-    p.contract.hasPendingTransfer=false;players[p.id]=p;scoutPoolIds.push(p.id);
+    p.contract.hasPendingTransfer=false;assignName(p);players[p.id]=p;scoutPoolIds.push(p.id);
   }
-  if(new Set(scoutPoolIds.map(id=>players[id]!.nationality)).size!==50) throw new Error('Scout pool must cover all 50 countries');
-  if(Object.keys(players).length!==6600) throw new Error('World must contain exactly 6600 players');
+  if(Object.keys(players).length!==4950+scoutPoolIds.length) throw new Error('Invalid initial player accounting');
   const owner=clubs[custom.id]!;
   owner.cash=3*calculateMonthlyClubOpEx(owner,players).total;
   owner.seasonalLedgerSummary={...owner.seasonalLedgerSummary,season:1,openingCash:owner.cash,closingCash:owner.cash};

@@ -11,6 +11,7 @@ import { spawnCrisisGoalkeeper, countSquadGoalkeepers } from '../../../src/engin
 import {
   startScoutMission,
   downgradeStaffLevel,
+  discoverScoutTalent,
   SCOUT_MISSION_COST,
 } from '../../../src/engine/rules/scoutingAcademy';
 import { runJuly1Rollover } from '../../../src/engine/rules/rolloverRegenAwards';
@@ -173,22 +174,18 @@ export async function runStress(seed = 2026): Promise<StressResult[]> {
     assertInvariants(r.state);
     return r.spawnedId;
   });
-  await test('Exhausted scouting country 75% refund', () => {
-    const state = createScenarioWorld(seed),
-      club = state.clubs[state.playerClubId]!,
-      country = Object.values(state.scoutCountries)[0]!;
-    country.scoutedPlayerIds = state.scoutPoolIds.filter(
-      (id) => state.players[id]?.nationality === country.countryId,
-    );
-    const budget = club.restrictedScoutingBudget;
-    const r = startScoutMission(club, country.countryId, state);
-    requireCheck(!r.ok && r.reason === 'pool_exhausted', 'Expected exhausted pool');
-    requireCheck(
-      Math.abs(r.state.clubs[club.id]!.restrictedScoutingBudget - (budget - SCOUT_MISSION_COST * 0.25)) <
-        1e-8,
-      'Refund mismatch',
-    );
-    return '75% refunded';
+  await test('Scouting beyond former country quota', () => {
+    const state=createScenarioWorld(seed), club=state.clubs[state.playerClubId]!;
+    const country=Object.values(state.scoutCountries)[0]!;
+    for(let i=0;i<34;i++)discoverScoutTalent(state,country.countryId,i);
+    const budget=club.restrictedScoutingBudget;
+    const r=startScoutMission(club,country.countryId,state);
+    requireCheck(r.ok,'Mission blocked after former quota');
+    requireCheck(Math.abs(r.state.clubs[club.id]!.restrictedScoutingBudget-(budget-SCOUT_MISSION_COST))<1e-8,'Mission cost mismatch');
+    const next=discoverScoutTalent(r.state,country.countryId,48);
+    requireCheck(next.age===16 && country.scoutedPlayerIds.length===35,'New prospect missing');
+    assertInvariants(r.state);
+    return '35 prospects, no country cap';
   });
   await test('Scouting downgrade L5 to L1 with four missions', () => {
     let state = createScenarioWorld(seed);

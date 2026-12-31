@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { portraitResolver, type ResolvedPortrait } from '@/game/portraits/portraitResolver';
+import { resolveCatalogLayers } from '@/game/portraits/catalogRecipe';
 import { FictionalPortrait } from '@/game/portraits/FictionalPortrait';
 import type { Player, PortraitRef, WorldState } from '@/engine/types';
 
@@ -25,12 +26,23 @@ export function resolvePlayerPortraits(world: WorldState, players: readonly Play
   return result;
 }
 
+function CatalogLayers({urls}:{urls:readonly string[]}) {
+  const [ready,setReady]=useState<readonly string[]>([]);
+  const [failed,setFailed]=useState(false);
+  return <div aria-hidden="true" className={'absolute inset-0 bg-background transition-opacity duration-300 '+(!failed&&ready.length===urls.length?'opacity-100':'opacity-0')}>
+    {urls.map(url=><img key={url} src={url} alt="" decoding="async" loading="lazy"
+      onLoad={()=>setReady(old=>old.includes(url)?old:[...old,url])} onError={()=>setFailed(true)}
+      className="absolute inset-0 h-full w-full object-contain"/>)}
+  </div>;
+}
+
 export function PlayerPortrait({player,world,resolved,className='',resolvePortraitUrl}: {
   player:Player;world:WorldState;resolved?:ResolvedPortrait;className?:string;
   resolvePortraitUrl?:(ref:PortraitRef)=>string|undefined;
 }) {
   const identity=useMemo(()=>resolved??resolvePlayerPortraits(world,[player]).get(player.id),[resolved,world,player]);
   const url=(player.portrait.isPortraitRevealed?resolvePortraitUrl?.(player.portrait):undefined)??identity?.url;
+  const layers=useMemo(()=>url?undefined:resolveCatalogLayers(player),[url,player]);
   const [loaded,setLoaded]=useState<string>();
   const [failed,setFailed]=useState<string>();
   const ready=!!url&&loaded===url&&failed!==url;
@@ -40,6 +52,7 @@ export function PlayerPortrait({player,world,resolved,className='',resolvePortra
     </div>
     {url&&failed!==url&&<img key={url} alt="" aria-hidden="true" loading="lazy" decoding="async" src={url} onLoad={()=>setLoaded(url)} onError={()=>setFailed(url)}
       className={'absolute inset-0 h-full w-full object-contain transition-opacity duration-300 motion-reduce:transition-none '+(ready?'opacity-100':'opacity-0')}/>}
+    {layers&&<CatalogLayers key={layers.join('|')} urls={layers}/>}
     <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-[12%] bg-gradient-to-t from-background to-transparent"/>
   </div>;
 }

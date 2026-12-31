@@ -48,18 +48,11 @@ it('rejects invalid player fields and embedded media', () => {
   }
 });
 
-it('generates deterministic academy and scout seeds with exact accounting', async () => {
+it('generates deterministic academy slots without preallocating scouts', async () => {
   const { generateDay1Fictional } = await import('../tools/data/generate_day1_fictional');
   const { academy, scoutPool } = generateDay1Fictional();
   expect(generateDay1Fictional()).toEqual({ academy, scoutPool, seed: 2026 });
   expect(academy).toHaveLength(1650);
-  expect(scoutPool).toHaveLength(1650);
-  expect(scoutPool.filter((p) => p.primaryPosition === 'GK')).toHaveLength(225);
-  expect(new Set(scoutPool.map((p) => p.nationality)).size).toBe(50);
-  expect(
-    scoutPool.every(
-      (p) => p.age === 16 && p.portrait.portraitType === 'fictional' && !p.portrait.isPortraitRevealed,
-    ),
-  ).toBe(true);
-  expect(3300 + academy.length + scoutPool.length).toBe(6600);
+  expect(scoutPool).toHaveLength(0);
+  expect(3300 + academy.length).toBe(4950);
 });

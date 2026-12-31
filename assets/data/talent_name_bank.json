@@ -1,0 +1,2070 @@
+{
+  "source": "User-provided International Names Directory (10 pages)",
+  "groups": [
+    {
+      "name": "Persian",
+      "rows": [
+        {
+          "first": "Arash",
+          "last": "Mohammadi"
+        },
+        {
+          "first": "Kian",
+          "last": "Hosseini"
+        },
+        {
+          "first": "Aria",
+          "last": "Rezaei"
+        },
+        {
+          "first": "Saman",
+          "last": "Karimi"
+        },
+        {
+          "first": "Farhad",
+          "last": "Jafari"
+        },
+        {
+          "first": "Soroush",
+          "last": "Mousavi"
+        },
+        {
+          "first": "Pouya",
+          "last": "Rahimi"
+        },
+        {
+          "first": "Mehrdad",
+          "last": "Kazemi"
+        },
+        {
+          "first": "Bahram",
+          "last": "Nouri"
+        },
+        {
+          "first": "Parsa",
+          "last": "Ghasemi"
+        },
+        {
+          "first": "Amir",
+          "last": "Ahmadi"
+        },
+        {
+          "first": "Sina",
+          "last": "Moradi"
+        },
+        {
+          "first": "Nima",
+          "last": "Sharifi"
+        },
+        {
+          "first": "Dariush",
+          "last": "Taheri"
+        },
+        {
+          "first": "Kamran",
+          "last": "Abbasi"
+        },
+        {
+          "first": "Babak",
+          "last": "Sadeghi"
+        },
+        {
+          "first": "Mani",
+          "last": "Farhadi"
+        },
+        {
+          "first": "Radin",
+          "last": "Maleki"
+        },
+        {
+          "first": "Sohrab",
+          "last": "Yousefi"
+        },
+        {
+          "first": "Yazdan",
+          "last": "Zarei"
+        }
+      ]
+    },
+    {
+      "name": "English",
+      "rows": [
+        {
+          "first": "Oliver",
+          "last": "Smith"
+        },
+        {
+          "first": "Harry",
+          "last": "Jones"
+        },
+        {
+          "first": "Jack",
+          "last": "Williams"
+        },
+        {
+          "first": "George",
+          "last": "Brown"
+        },
+        {
+          "first": "Charlie",
+          "last": "Taylor"
+        },
+        {
+          "first": "William",
+          "last": "Davies"
+        },
+        {
+          "first": "Arthur",
+          "last": "Wilson"
+        },
+        {
+          "first": "Henry",
+          "last": "Evans"
+        },
+        {
+          "first": "Oscar",
+          "last": "Thomas"
+        },
+        {
+          "first": "James",
+          "last": "Johnson"
+        },
+        {
+          "first": "Edward",
+          "last": "Roberts"
+        },
+        {
+          "first": "Thomas",
+          "last": "Walker"
+        },
+        {
+          "first": "Alfie",
+          "last": "Wright"
+        },
+        {
+          "first": "Theo",
+          "last": "Thompson"
+        },
+        {
+          "first": "Liam",
+          "last": "White"
+        },
+        {
+          "first": "Daniel",
+          "last": "Clarke"
+        },
+        {
+          "first": "Matthew",
+          "last": "Hall"
+        },
+        {
+          "first": "Samuel",
+          "last": "Green"
+        },
+        {
+          "first": "David",
+          "last": "Baker"
+        },
+        {
+          "first": "Michael",
+          "last": "Adams"
+        }
+      ]
+    },
+    {
+      "name": "French",
+      "rows": [
+        {
+          "first": "Lucas",
+          "last": "Martin"
+        },
+        {
+          "first": "Leo",
+          "last": "Bernard"
+        },
+        {
+          "first": "Gabriel",
+          "last": "Dubois"
+        },
+        {
+          "first": "Arthur",
+          "last": "Robert"
+        },
+        {
+          "first": "Louis",
+          "last": "Richard"
+        },
+        {
+          "first": "Hugo",
+          "last": "Petit"
+        },
+        {
+          "first": "Jules",
+          "last": "Durand"
+        },
+        {
+          "first": "Antoine",
+          "last": "Leroy"
+        },
+        {
+          "first": "Pierre",
+          "last": "Moreau"
+        },
+        {
+          "first": "Paul",
+          "last": "Simon"
+        },
+        {
+          "first": "Thibault",
+          "last": "Laurent"
+        },
+        {
+          "first": "Clement",
+          "last": "Lefebvre"
+        },
+        {
+          "first": "Mathieu",
+          "last": "Michel"
+        },
+        {
+          "first": "Romain",
+          "last": "Garcia"
+        },
+        {
+          "first": "Olivier",
+          "last": "David"
+        },
+        {
+          "first": "Adrien",
+          "last": "Bertrand"
+        },
+        {
+          "first": "Julien",
+          "last": "Roux"
+        },
+        {
+          "first": "Nicolas",
+          "last": "Vincent"
+        },
+        {
+          "first": "Maxime",
+          "last": "Fournier"
+        },
+        {
+          "first": "Raphael",
+          "last": "Girard"
+        }
+      ]
+    },
+    {
+      "name": "Dutch",
+      "rows": [
+        {
+          "first": "Daan",
+          "last": "De Jong"
+        },
+        {
+          "first": "Sem",
+          "last": "Jansen"
+        },
+        {
+          "first": "Luuk",
+          "last": "De Vries"
+        },
+        {
+          "first": "Bram",
+          "last": "Van den Berg"
+        },
+        {
+          "first": "Dylan",
+          "last": "Van Dijk"
+        },
+        {
+          "first": "Thijs",
+          "last": "Bakker"
+        },
+        {
+          "first": "Milan",
+          "last": "Visser"
+        },
+        {
+          "first": "Lars",
+          "last": "Meijer"
+        },
+        {
+          "first": "Jort",
+          "last": "De Boer"
+        },
+        {
+          "first": "Finn",
+          "last": "Mulder"
+        },
+        {
+          "first": "Rik",
+          "last": "De Groot"
+        },
+        {
+          "first": "Joost",
+          "last": "Bos"
+        },
+        {
+          "first": "Piet",
+          "last": "Vos"
+        },
+        {
+          "first": "Henk",
+          "last": "Peters"
+        },
+        {
+          "first": "Arjen",
+          "last": "Hendriks"
+        },
+        {
+          "first": "Wesley",
+          "last": "Van Leeuwen"
+        },
+        {
+          "first": "Frenkie",
+          "last": "Dekker"
+        },
+        {
+          "first": "Matthijs",
+          "last": "Brouwer"
+        },
+        {
+          "first": "Daley",
+          "last": "De Wit"
+        },
+        {
+          "first": "Virgil",
+          "last": "Smits"
+        }
+      ]
+    },
+    {
+      "name": "Spanish",
+      "rows": [
+        {
+          "first": "Sergio",
+          "last": "Garcia"
+        },
+        {
+          "first": "Alvaro",
+          "last": "Rodriguez"
+        },
+        {
+          "first": "Daniel",
+          "last": "Gonzalez"
+        },
+        {
+          "first": "Pablo",
+          "last": "Fernandez"
+        },
+        {
+          "first": "Adrian",
+          "last": "Lopez"
+        },
+        {
+          "first": "Diego",
+          "last": "Martinez"
+        },
+        {
+          "first": "Javier",
+          "last": "Sanchez"
+        },
+        {
+          "first": "Raul",
+          "last": "Perez"
+        },
+        {
+          "first": "Carlos",
+          "last": "Gomez"
+        },
+        {
+          "first": "Marcos",
+          "last": "Martin"
+        },
+        {
+          "first": "Jorge",
+          "last": "Jimenez"
+        },
+        {
+          "first": "Iker",
+          "last": "Ruiz"
+        },
+        {
+          "first": "Jordi",
+          "last": "Hernandez"
+        },
+        {
+          "first": "Mario",
+          "last": "Diaz"
+        },
+        {
+          "first": "Luis",
+          "last": "Moreno"
+        },
+        {
+          "first": "Andres",
+          "last": "Alvarez"
+        },
+        {
+          "first": "Fernando",
+          "last": "Munoz"
+        },
+        {
+          "first": "Miguel",
+          "last": "Romero"
+        },
+        {
+          "first": "Pedro",
+          "last": "Alonso"
+        },
+        {
+          "first": "Isco",
+          "last": "Gutierrez"
+        }
+      ]
+    },
+    {
+      "name": "Italian",
+      "rows": [
+        {
+          "first": "Lorenzo",
+          "last": "Rossi"
+        },
+        {
+          "first": "Alessandro",
+          "last": "Russo"
+        },
+        {
+          "first": "Matteo",
+          "last": "Ferrari"
+        },
+        {
+          "first": "Marco",
+          "last": "Esposito"
+        },
+        {
+          "first": "Andrea",
+          "last": "Bianchi"
+        },
+        {
+          "first": "Francesco",
+          "last": "Romano"
+        },
+        {
+          "first": "Luca",
+          "last": "Colombo"
+        },
+        {
+          "first": "Davide",
+          "last": "Ricci"
+        },
+        {
+          "first": "Simone",
+          "last": "Marino"
+        },
+        {
+          "first": "Federico",
+          "last": "Greco"
+        },
+        {
+          "first": "Gianluigi",
+          "last": "Bruno"
+        },
+        {
+          "first": "Leonardo",
+          "last": "Gallo"
+        },
+        {
+          "first": "Riccardo",
+          "last": "Conti"
+        },
+        {
+          "first": "Fabio",
+          "last": "De Luca"
+        },
+        {
+          "first": "Antonio",
+          "last": "Mancini"
+        },
+        {
+          "first": "Daniele",
+          "last": "Costa"
+        },
+        {
+          "first": "Claudio",
+          "last": "Giordano"
+        },
+        {
+          "first": "Mario",
+          "last": "Rizzo"
+        },
+        {
+          "first": "Paolo",
+          "last": "Lombardi"
+        },
+        {
+          "first": "Roberto",
+          "last": "Moretti"
+        }
+      ]
+    },
+    {
+      "name": "German",
+      "rows": [
+        {
+          "first": "Lukas",
+          "last": "Mueller"
+        },
+        {
+          "first": "Jonas",
+          "last": "Schmidt"
+        },
+        {
+          "first": "Leon",
+          "last": "Schneider"
+        },
+        {
+          "first": "Niklas",
+          "last": "Fischer"
+        },
+        {
+          "first": "Manuel",
+          "last": "Weber"
+        },
+        {
+          "first": "Toni",
+          "last": "Meyer"
+        },
+        {
+          "first": "Thomas",
+          "last": "Wagner"
+        },
+        {
+          "first": "Joshua",
+          "last": "Becker"
+        },
+        {
+          "first": "Kai",
+          "last": "Schulz"
+        },
+        {
+          "first": "Sebastian",
+          "last": "Hoffmann"
+        },
+        {
+          "first": "Marco",
+          "last": "Schaefer"
+        },
+        {
+          "first": "Ilkay",
+          "last": "Koch"
+        },
+        {
+          "first": "Julian",
+          "last": "Bauer"
+        },
+        {
+          "first": "Timo",
+          "last": "Richter"
+        },
+        {
+          "first": "Maximilian",
+          "last": "Klein"
+        },
+        {
+          "first": "Florian",
+          "last": "Wolf"
+        },
+        {
+          "first": "Mario",
+          "last": "Schroeder"
+        },
+        {
+          "first": "Philipp",
+          "last": "Neumann"
+        },
+        {
+          "first": "Mats",
+          "last": "Schwarz"
+        },
+        {
+          "first": "Bastian",
+          "last": "Zimmermann"
+        }
+      ]
+    },
+    {
+      "name": "Brazilian",
+      "rows": [
+        {
+          "first": "Gabriel",
+          "last": "Silva"
+        },
+        {
+          "first": "Thiago",
+          "last": "Santos"
+        },
+        {
+          "first": "Rafael",
+          "last": "Oliveira"
+        },
+        {
+          "first": "Philippe",
+          "last": "Souza"
+        },
+        {
+          "first": "Marcelo",
+          "last": "Rodrigues"
+        },
+        {
+          "first": "Bruno",
+          "last": "Ferreira"
+        },
+        {
+          "first": "Casemiro",
+          "last": "Alves"
+        },
+        {
+          "first": "David",
+          "last": "Pereira"
+        },
+        {
+          "first": "Danilo",
+          "last": "Lima"
+        },
+        {
+          "first": "Fabinho",
+          "last": "Gomes"
+        },
+        {
+          "first": "Ederson",
+          "last": "Costa"
+        },
+        {
+          "first": "Alisson",
+          "last": "Ribeiro"
+        },
+        {
+          "first": "Marquinhos",
+          "last": "Martins"
+        },
+        {
+          "first": "Richarlison",
+          "last": "Carvalho"
+        },
+        {
+          "first": "Vinicius",
+          "last": "Almeida"
+        },
+        {
+          "first": "Rodrygo",
+          "last": "Lopes"
+        },
+        {
+          "first": "Paulinho",
+          "last": "Soares"
+        },
+        {
+          "first": "Fernandinho",
+          "last": "Fernandes"
+        },
+        {
+          "first": "Luiz",
+          "last": "Vieira"
+        },
+        {
+          "first": "Gustavo",
+          "last": "Barbosa"
+        }
+      ]
+    },
+    {
+      "name": "Asian and Arabic",
+      "rows": [
+        {
+          "first": "Heung-min",
+          "last": "Son"
+        },
+        {
+          "first": "Takumi",
+          "last": "Minamino"
+        },
+        {
+          "first": "Shinji",
+          "last": "Kagawa"
+        },
+        {
+          "first": "Keisuke",
+          "last": "Honda"
+        },
+        {
+          "first": "Yuto",
+          "last": "Nagatomo"
+        },
+        {
+          "first": "Takefusa",
+          "last": "Kubo"
+        },
+        {
+          "first": "Maya",
+          "last": "Yoshida"
+        },
+        {
+          "first": "Daichi",
+          "last": "Kamada"
+        },
+        {
+          "first": "Kaoru",
+          "last": "Mitoma"
+        },
+        {
+          "first": "Wu",
+          "last": "Lei"
+        },
+        {
+          "first": "Zhang",
+          "last": "Wang"
+        },
+        {
+          "first": "Chen",
+          "last": "Liu"
+        },
+        {
+          "first": "Min-jae",
+          "last": "Kim"
+        },
+        {
+          "first": "Kang-in",
+          "last": "Lee"
+        },
+        {
+          "first": "Ji-sung",
+          "last": "Park"
+        },
+        {
+          "first": "Hee-chan",
+          "last": "Hwang"
+        },
+        {
+          "first": "Sumit",
+          "last": "Patel"
+        },
+        {
+          "first": "Arjun",
+          "last": "Sharma"
+        },
+        {
+          "first": "Rahul",
+          "last": "Singh"
+        },
+        {
+          "first": "Sunil",
+          "last": "Chhetri"
+        },
+        {
+          "first": "Mohamed",
+          "last": "Salah"
+        },
+        {
+          "first": "Riyad",
+          "last": "Mahrez"
+        },
+        {
+          "first": "Achraf",
+          "last": "Hakimi"
+        },
+        {
+          "first": "Hakim",
+          "last": "Ziyech"
+        },
+        {
+          "first": "Salem",
+          "last": "Al-Dawsari"
+        },
+        {
+          "first": "Omar",
+          "last": "Al Somah"
+        },
+        {
+          "first": "Yassine",
+          "last": "Bounou"
+        },
+        {
+          "first": "Sofyan",
+          "last": "Amrabat"
+        },
+        {
+          "first": "Tarek",
+          "last": "Hamed"
+        },
+        {
+          "first": "Akram",
+          "last": "Afif"
+        },
+        {
+          "first": "Almoez",
+          "last": "Ali"
+        },
+        {
+          "first": "Baghdad",
+          "last": "Bounedjah"
+        },
+        {
+          "first": "Ismael",
+          "last": "Bennacer"
+        },
+        {
+          "first": "Nasser",
+          "last": "Al-Mansoori"
+        },
+        {
+          "first": "Fahad",
+          "last": "Al-Muwallad"
+        },
+        {
+          "first": "Salman",
+          "last": "Al-Faraj"
+        },
+        {
+          "first": "Youssef",
+          "last": "En-Nesyri"
+        },
+        {
+          "first": "Amine",
+          "last": "Harit"
+        },
+        {
+          "first": "Abderrazak",
+          "last": "Hamdallah"
+        },
+        {
+          "first": "Ahmed",
+          "last": "Hegazi"
+        }
+      ]
+    },
+    {
+      "name": "European",
+      "rows": [
+        {
+          "first": "Luka",
+          "last": "Modric"
+        },
+        {
+          "first": "Robert",
+          "last": "Lewandowski"
+        },
+        {
+          "first": "Kevin",
+          "last": "De Bruyne"
+        },
+        {
+          "first": "Erling",
+          "last": "Haaland"
+        },
+        {
+          "first": "Zlatan",
+          "last": "Ibrahimovic"
+        },
+        {
+          "first": "Christian",
+          "last": "Eriksen"
+        },
+        {
+          "first": "Martin",
+          "last": "Odegaard"
+        },
+        {
+          "first": "Granit",
+          "last": "Xhaka"
+        },
+        {
+          "first": "Xherdan",
+          "last": "Shaqiri"
+        },
+        {
+          "first": "Thibaut",
+          "last": "Courtois"
+        },
+        {
+          "first": "Romelu",
+          "last": "Lukaku"
+        },
+        {
+          "first": "Jan",
+          "last": "Oblak"
+        },
+        {
+          "first": "Samir",
+          "last": "Handanovic"
+        },
+        {
+          "first": "Sergej",
+          "last": "Milinkovic"
+        },
+        {
+          "first": "Aleksandar",
+          "last": "Mitrovic"
+        },
+        {
+          "first": "Ivan",
+          "last": "Perisic"
+        },
+        {
+          "first": "Mateo",
+          "last": "Kovacic"
+        },
+        {
+          "first": "Petr",
+          "last": "Cech"
+        },
+        {
+          "first": "Patrik",
+          "last": "Schick"
+        },
+        {
+          "first": "Milos",
+          "last": "Kerkez"
+        },
+        {
+          "first": "Dominik",
+          "last": "Szoboszlai"
+        },
+        {
+          "first": "David",
+          "last": "Alaba"
+        },
+        {
+          "first": "Marcel",
+          "last": "Sabitzer"
+        },
+        {
+          "first": "Bruno",
+          "last": "Fernandes"
+        },
+        {
+          "first": "Bernardo",
+          "last": "Silva"
+        },
+        {
+          "first": "Ruben",
+          "last": "Dias"
+        },
+        {
+          "first": "Joao",
+          "last": "Felix"
+        },
+        {
+          "first": "Andriy",
+          "last": "Shevchenko"
+        },
+        {
+          "first": "Oleksandr",
+          "last": "Zinchenko"
+        },
+        {
+          "first": "Hakan",
+          "last": "Calhanoglu"
+        },
+        {
+          "first": "Arda",
+          "last": "Guler"
+        },
+        {
+          "first": "Kostas",
+          "last": "Tsimikas"
+        },
+        {
+          "first": "Rasmus",
+          "last": "Hojlund"
+        },
+        {
+          "first": "Emil",
+          "last": "Forsberg"
+        },
+        {
+          "first": "Alexander",
+          "last": "Isak"
+        },
+        {
+          "first": "Joakim",
+          "last": "Maehle"
+        },
+        {
+          "first": "Scott",
+          "last": "McTominay"
+        },
+        {
+          "first": "Andrew",
+          "last": "Robertson"
+        },
+        {
+          "first": "Gareth",
+          "last": "Bale"
+        },
+        {
+          "first": "Khvicha",
+          "last": "Kvaratskhelia"
+        }
+      ]
+    },
+    {
+      "name": "African",
+      "rows": [
+        {
+          "first": "Sadio",
+          "last": "Mane"
+        },
+        {
+          "first": "Victor",
+          "last": "Osimhen"
+        },
+        {
+          "first": "Kalidou",
+          "last": "Koulibaly"
+        },
+        {
+          "first": "Didier",
+          "last": "Drogba"
+        },
+        {
+          "first": "Samuel",
+          "last": "Eto'o"
+        },
+        {
+          "first": "Yaya",
+          "last": "Toure"
+        },
+        {
+          "first": "Pierre-Emerick",
+          "last": "Aubameyang"
+        },
+        {
+          "first": "Edouard",
+          "last": "Mendy"
+        },
+        {
+          "first": "Andre",
+          "last": "Onana"
+        },
+        {
+          "first": "Thomas",
+          "last": "Partey"
+        },
+        {
+          "first": "Mohammed",
+          "last": "Kudus"
+        },
+        {
+          "first": "Serhou",
+          "last": "Guirassy"
+        },
+        {
+          "first": "Ademola",
+          "last": "Lookman"
+        },
+        {
+          "first": "Ismaila",
+          "last": "Sarr"
+        },
+        {
+          "first": "Naby",
+          "last": "Keita"
+        },
+        {
+          "first": "Franck",
+          "last": "Kessie"
+        },
+        {
+          "first": "Sebastien",
+          "last": "Haller"
+        },
+        {
+          "first": "Michael",
+          "last": "Essien"
+        },
+        {
+          "first": "George",
+          "last": "Weah"
+        },
+        {
+          "first": "Jay-Jay",
+          "last": "Okocha"
+        }
+      ]
+    },
+    {
+      "name": "South American",
+      "rows": [
+        {
+          "first": "Lionel",
+          "last": "Messi"
+        },
+        {
+          "first": "Lautaro",
+          "last": "Martinez"
+        },
+        {
+          "first": "Julian",
+          "last": "Alvarez"
+        },
+        {
+          "first": "Angel",
+          "last": "Di Maria"
+        },
+        {
+          "first": "Enzo",
+          "last": "Fernandez"
+        },
+        {
+          "first": "Alexis",
+          "last": "Mac Allister"
+        },
+        {
+          "first": "Rodrigo",
+          "last": "De Paul"
+        },
+        {
+          "first": "Emiliano",
+          "last": "Martinez"
+        },
+        {
+          "first": "Cristian",
+          "last": "Romero"
+        },
+        {
+          "first": "Nicolas",
+          "last": "Otamendi"
+        },
+        {
+          "first": "Paulo",
+          "last": "Dybala"
+        },
+        {
+          "first": "Sergio",
+          "last": "Aguero"
+        },
+        {
+          "first": "Luis",
+          "last": "Suarez"
+        },
+        {
+          "first": "Edinson",
+          "last": "Cavani"
+        },
+        {
+          "first": "Federico",
+          "last": "Valverde"
+        },
+        {
+          "first": "Darwin",
+          "last": "Nunez"
+        },
+        {
+          "first": "Ronald",
+          "last": "Araujo"
+        },
+        {
+          "first": "Jose Maria",
+          "last": "Gimenez"
+        },
+        {
+          "first": "James",
+          "last": "Rodriguez"
+        },
+        {
+          "first": "Luis",
+          "last": "Diaz"
+        },
+        {
+          "first": "Radamel",
+          "last": "Falcao"
+        },
+        {
+          "first": "Juan",
+          "last": "Cuadrado"
+        },
+        {
+          "first": "David",
+          "last": "Ospina"
+        },
+        {
+          "first": "Arturo",
+          "last": "Vidal"
+        },
+        {
+          "first": "Alexis",
+          "last": "Sanchez"
+        },
+        {
+          "first": "Claudio",
+          "last": "Bravo"
+        },
+        {
+          "first": "Gary",
+          "last": "Medel"
+        },
+        {
+          "first": "Eduardo",
+          "last": "Vargas"
+        },
+        {
+          "first": "Moises",
+          "last": "Caicedo"
+        },
+        {
+          "first": "Pervis",
+          "last": "Estupinan"
+        },
+        {
+          "first": "Enner",
+          "last": "Valencia"
+        },
+        {
+          "first": "Miguel",
+          "last": "Almiron"
+        },
+        {
+          "first": "Roque",
+          "last": "Santa Cruz"
+        },
+        {
+          "first": "Salomon",
+          "last": "Rondon"
+        },
+        {
+          "first": "Yeferson",
+          "last": "Soteldo"
+        },
+        {
+          "first": "Paolo",
+          "last": "Guerrero"
+        },
+        {
+          "first": "Jefferson",
+          "last": "Farfan"
+        },
+        {
+          "first": "Marcelo",
+          "last": "Moreno"
+        },
+        {
+          "first": "Juan",
+          "last": "Arango"
+        },
+        {
+          "first": "Claudio",
+          "last": "Pizarro"
+        }
+      ]
+    }
+  ],
+  "countrySupplements": {
+    "ALG": {
+      "firstNames": [
+        "Riyad",
+        "Baghdad",
+        "Ismael"
+      ],
+      "lastNames": [
+        "Mahrez",
+        "Bounedjah",
+        "Bennacer"
+      ]
+    },
+    "ARG": {
+      "firstNames": [
+        "Lionel",
+        "Lautaro",
+        "Julian",
+        "Angel",
+        "Enzo",
+        "Alexis",
+        "Rodrigo",
+        "Emiliano",
+        "Cristian",
+        "Nicolas",
+        "Paulo",
+        "Sergio"
+      ],
+      "lastNames": [
+        "Messi",
+        "Martinez",
+        "Alvarez",
+        "Di Maria",
+        "Fernandez",
+        "Mac Allister",
+        "De Paul",
+        "Romero",
+        "Otamendi",
+        "Dybala",
+        "Aguero"
+      ]
+    },
+    "AUT": {
+      "firstNames": [
+        "David",
+        "Marcel"
+      ],
+      "lastNames": [
+        "Alaba",
+        "Sabitzer"
+      ]
+    },
+    "BEL": {
+      "firstNames": [
+        "Kevin",
+        "Thibaut",
+        "Romelu"
+      ],
+      "lastNames": [
+        "De Bruyne",
+        "Courtois",
+        "Lukaku"
+      ]
+    },
+    "BRA": {
+      "firstNames": [
+        "Gabriel",
+        "Thiago",
+        "Rafael",
+        "Philippe",
+        "Marcelo",
+        "Bruno",
+        "Casemiro",
+        "David",
+        "Danilo",
+        "Fabinho",
+        "Ederson",
+        "Alisson",
+        "Marquinhos",
+        "Richarlison",
+        "Vinicius",
+        "Rodrygo",
+        "Paulinho",
+        "Fernandinho",
+        "Luiz",
+        "Gustavo"
+      ],
+      "lastNames": [
+        "Silva",
+        "Santos",
+        "Oliveira",
+        "Souza",
+        "Rodrigues",
+        "Ferreira",
+        "Alves",
+        "Pereira",
+        "Lima",
+        "Gomes",
+        "Costa",
+        "Ribeiro",
+        "Martins",
+        "Carvalho",
+        "Almeida",
+        "Lopes",
+        "Soares",
+        "Fernandes",
+        "Vieira",
+        "Barbosa"
+      ]
+    },
+    "CHI": {
+      "firstNames": [
+        "Arturo",
+        "Alexis",
+        "Claudio",
+        "Gary",
+        "Eduardo"
+      ],
+      "lastNames": [
+        "Vidal",
+        "Sanchez",
+        "Bravo",
+        "Medel",
+        "Vargas"
+      ]
+    },
+    "CIV": {
+      "firstNames": [
+        "Didier",
+        "Yaya",
+        "Franck"
+      ],
+      "lastNames": [
+        "Drogba",
+        "Toure",
+        "Kessie"
+      ]
+    },
+    "CMR": {
+      "firstNames": [
+        "Samuel",
+        "Andre"
+      ],
+      "lastNames": [
+        "Eto'o",
+        "Onana"
+      ]
+    },
+    "COL": {
+      "firstNames": [
+        "James",
+        "Luis",
+        "Radamel",
+        "Juan",
+        "David"
+      ],
+      "lastNames": [
+        "Rodriguez",
+        "Diaz",
+        "Falcao",
+        "Cuadrado",
+        "Ospina"
+      ]
+    },
+    "CRO": {
+      "firstNames": [
+        "Luka",
+        "Ivan",
+        "Mateo"
+      ],
+      "lastNames": [
+        "Modric",
+        "Perisic",
+        "Kovacic"
+      ]
+    },
+    "CZE": {
+      "firstNames": [
+        "Petr",
+        "Patrik"
+      ],
+      "lastNames": [
+        "Cech",
+        "Schick"
+      ]
+    },
+    "DEN": {
+      "firstNames": [
+        "Christian",
+        "Rasmus",
+        "Joakim"
+      ],
+      "lastNames": [
+        "Eriksen",
+        "Hojlund",
+        "Maehle"
+      ]
+    },
+    "ECU": {
+      "firstNames": [
+        "Moises",
+        "Pervis",
+        "Enner"
+      ],
+      "lastNames": [
+        "Caicedo",
+        "Estupinan",
+        "Valencia"
+      ]
+    },
+    "EGY": {
+      "firstNames": [
+        "Mohamed",
+        "Tarek",
+        "Ahmed"
+      ],
+      "lastNames": [
+        "Salah",
+        "Hamed",
+        "Hegazi"
+      ]
+    },
+    "ENG": {
+      "firstNames": [
+        "Oliver",
+        "Harry",
+        "Jack",
+        "George",
+        "Charlie",
+        "William",
+        "Arthur",
+        "Henry",
+        "Oscar",
+        "James",
+        "Edward",
+        "Thomas",
+        "Alfie",
+        "Theo",
+        "Liam",
+        "Daniel",
+        "Matthew",
+        "Samuel",
+        "David",
+        "Michael"
+      ],
+      "lastNames": [
+        "Smith",
+        "Jones",
+        "Williams",
+        "Brown",
+        "Taylor",
+        "Davies",
+        "Wilson",
+        "Evans",
+        "Thomas",
+        "Johnson",
+        "Roberts",
+        "Walker",
+        "Wright",
+        "Thompson",
+        "White",
+        "Clarke",
+        "Hall",
+        "Green",
+        "Baker",
+        "Adams"
+      ]
+    },
+    "ESP": {
+      "firstNames": [
+        "Sergio",
+        "Alvaro",
+        "Daniel",
+        "Pablo",
+        "Adrian",
+        "Diego",
+        "Javier",
+        "Raul",
+        "Carlos",
+        "Marcos",
+        "Jorge",
+        "Iker",
+        "Jordi",
+        "Mario",
+        "Luis",
+        "Andres",
+        "Fernando",
+        "Miguel",
+        "Pedro",
+        "Isco"
+      ],
+      "lastNames": [
+        "Garcia",
+        "Rodriguez",
+        "Gonzalez",
+        "Fernandez",
+        "Lopez",
+        "Martinez",
+        "Sanchez",
+        "Perez",
+        "Gomez",
+        "Martin",
+        "Jimenez",
+        "Ruiz",
+        "Hernandez",
+        "Diaz",
+        "Moreno",
+        "Alvarez",
+        "Munoz",
+        "Romero",
+        "Alonso",
+        "Gutierrez"
+      ]
+    },
+    "FRA": {
+      "firstNames": [
+        "Lucas",
+        "Leo",
+        "Gabriel",
+        "Arthur",
+        "Louis",
+        "Hugo",
+        "Jules",
+        "Antoine",
+        "Pierre",
+        "Paul",
+        "Thibault",
+        "Clement",
+        "Mathieu",
+        "Romain",
+        "Olivier",
+        "Adrien",
+        "Julien",
+        "Nicolas",
+        "Maxime",
+        "Raphael"
+      ],
+      "lastNames": [
+        "Martin",
+        "Bernard",
+        "Dubois",
+        "Robert",
+        "Richard",
+        "Petit",
+        "Durand",
+        "Leroy",
+        "Moreau",
+        "Simon",
+        "Laurent",
+        "Lefebvre",
+        "Michel",
+        "Garcia",
+        "David",
+        "Bertrand",
+        "Roux",
+        "Vincent",
+        "Fournier",
+        "Girard"
+      ]
+    },
+    "GER": {
+      "firstNames": [
+        "Lukas",
+        "Jonas",
+        "Leon",
+        "Niklas",
+        "Manuel",
+        "Toni",
+        "Thomas",
+        "Joshua",
+        "Kai",
+        "Sebastian",
+        "Marco",
+        "Ilkay",
+        "Julian",
+        "Timo",
+        "Maximilian",
+        "Florian",
+        "Mario",
+        "Philipp",
+        "Mats",
+        "Bastian"
+      ],
+      "lastNames": [
+        "Mueller",
+        "Schmidt",
+        "Schneider",
+        "Fischer",
+        "Weber",
+        "Meyer",
+        "Wagner",
+        "Becker",
+        "Schulz",
+        "Hoffmann",
+        "Schaefer",
+        "Koch",
+        "Bauer",
+        "Richter",
+        "Klein",
+        "Wolf",
+        "Schroeder",
+        "Neumann",
+        "Schwarz",
+        "Zimmermann"
+      ]
+    },
+    "GHA": {
+      "firstNames": [
+        "Thomas",
+        "Mohammed",
+        "Michael"
+      ],
+      "lastNames": [
+        "Partey",
+        "Kudus",
+        "Essien"
+      ]
+    },
+    "GRE": {
+      "firstNames": [
+        "Kostas"
+      ],
+      "lastNames": [
+        "Tsimikas"
+      ]
+    },
+    "IRN": {
+      "firstNames": [
+        "Arash",
+        "Kian",
+        "Aria",
+        "Saman",
+        "Farhad",
+        "Soroush",
+        "Pouya",
+        "Mehrdad",
+        "Bahram",
+        "Parsa",
+        "Amir",
+        "Sina",
+        "Nima",
+        "Dariush",
+        "Kamran",
+        "Babak",
+        "Mani",
+        "Radin",
+        "Sohrab",
+        "Yazdan"
+      ],
+      "lastNames": [
+        "Mohammadi",
+        "Hosseini",
+        "Rezaei",
+        "Karimi",
+        "Jafari",
+        "Mousavi",
+        "Rahimi",
+        "Kazemi",
+        "Nouri",
+        "Ghasemi",
+        "Ahmadi",
+        "Moradi",
+        "Sharifi",
+        "Taheri",
+        "Abbasi",
+        "Sadeghi",
+        "Farhadi",
+        "Maleki",
+        "Yousefi",
+        "Zarei"
+      ]
+    },
+    "ITA": {
+      "firstNames": [
+        "Lorenzo",
+        "Alessandro",
+        "Matteo",
+        "Marco",
+        "Andrea",
+        "Francesco",
+        "Luca",
+        "Davide",
+        "Simone",
+        "Federico",
+        "Gianluigi",
+        "Leonardo",
+        "Riccardo",
+        "Fabio",
+        "Antonio",
+        "Daniele",
+        "Claudio",
+        "Mario",
+        "Paolo",
+        "Roberto"
+      ],
+      "lastNames": [
+        "Rossi",
+        "Russo",
+        "Ferrari",
+        "Esposito",
+        "Bianchi",
+        "Romano",
+        "Colombo",
+        "Ricci",
+        "Marino",
+        "Greco",
+        "Bruno",
+        "Gallo",
+        "Conti",
+        "De Luca",
+        "Mancini",
+        "Costa",
+        "Giordano",
+        "Rizzo",
+        "Lombardi",
+        "Moretti"
+      ]
+    },
+    "JPN": {
+      "firstNames": [
+        "Takumi",
+        "Shinji",
+        "Keisuke",
+        "Yuto",
+        "Takefusa",
+        "Maya",
+        "Daichi",
+        "Kaoru"
+      ],
+      "lastNames": [
+        "Minamino",
+        "Kagawa",
+        "Honda",
+        "Nagatomo",
+        "Kubo",
+        "Yoshida",
+        "Kamada",
+        "Mitoma"
+      ]
+    },
+    "KOR": {
+      "firstNames": [
+        "Heung-min",
+        "Min-jae",
+        "Kang-in",
+        "Ji-sung",
+        "Hee-chan"
+      ],
+      "lastNames": [
+        "Son",
+        "Kim",
+        "Lee",
+        "Park",
+        "Hwang"
+      ]
+    },
+    "KSA": {
+      "firstNames": [
+        "Salem",
+        "Fahad",
+        "Salman"
+      ],
+      "lastNames": [
+        "Al-Dawsari",
+        "Al-Muwallad",
+        "Al-Faraj"
+      ]
+    },
+    "MAR": {
+      "firstNames": [
+        "Achraf",
+        "Hakim",
+        "Yassine",
+        "Sofyan",
+        "Youssef",
+        "Amine",
+        "Abderrazak"
+      ],
+      "lastNames": [
+        "Hakimi",
+        "Ziyech",
+        "Bounou",
+        "Amrabat",
+        "En-Nesyri",
+        "Harit",
+        "Hamdallah"
+      ]
+    },
+    "MLI": {
+      "firstNames": [
+        "Naby"
+      ],
+      "lastNames": [
+        "Keita"
+      ]
+    },
+    "NED": {
+      "firstNames": [
+        "Daan",
+        "Sem",
+        "Luuk",
+        "Bram",
+        "Dylan",
+        "Thijs",
+        "Milan",
+        "Lars",
+        "Jort",
+        "Finn",
+        "Rik",
+        "Joost",
+        "Piet",
+        "Henk",
+        "Arjen",
+        "Wesley",
+        "Frenkie",
+        "Matthijs",
+        "Daley",
+        "Virgil"
+      ],
+      "lastNames": [
+        "De Jong",
+        "Jansen",
+        "De Vries",
+        "Van den Berg",
+        "Van Dijk",
+        "Bakker",
+        "Visser",
+        "Meijer",
+        "De Boer",
+        "Mulder",
+        "De Groot",
+        "Bos",
+        "Vos",
+        "Peters",
+        "Hendriks",
+        "Van Leeuwen",
+        "Dekker",
+        "Brouwer",
+        "De Wit",
+        "Smits"
+      ]
+    },
+    "NGA": {
+      "firstNames": [
+        "Victor",
+        "Ademola",
+        "Jay-Jay"
+      ],
+      "lastNames": [
+        "Osimhen",
+        "Lookman",
+        "Okocha"
+      ]
+    },
+    "NOR": {
+      "firstNames": [
+        "Erling",
+        "Martin"
+      ],
+      "lastNames": [
+        "Haaland",
+        "Odegaard"
+      ]
+    },
+    "PAR": {
+      "firstNames": [
+        "Miguel",
+        "Roque"
+      ],
+      "lastNames": [
+        "Almiron",
+        "Santa Cruz"
+      ]
+    },
+    "PER": {
+      "firstNames": [
+        "Paolo",
+        "Jefferson",
+        "Claudio"
+      ],
+      "lastNames": [
+        "Guerrero",
+        "Farfan",
+        "Pizarro"
+      ]
+    },
+    "POL": {
+      "firstNames": [
+        "Robert"
+      ],
+      "lastNames": [
+        "Lewandowski"
+      ]
+    },
+    "POR": {
+      "firstNames": [
+        "Bruno",
+        "Bernardo",
+        "Ruben",
+        "Joao"
+      ],
+      "lastNames": [
+        "Fernandes",
+        "Silva",
+        "Dias",
+        "Felix"
+      ]
+    },
+    "SEN": {
+      "firstNames": [
+        "Sadio",
+        "Kalidou",
+        "Edouard",
+        "Ismaila"
+      ],
+      "lastNames": [
+        "Mane",
+        "Koulibaly",
+        "Mendy",
+        "Sarr"
+      ]
+    },
+    "SRB": {
+      "firstNames": [
+        "Sergej",
+        "Aleksandar"
+      ],
+      "lastNames": [
+        "Milinkovic",
+        "Mitrovic"
+      ]
+    },
+    "SUI": {
+      "firstNames": [
+        "Granit",
+        "Xherdan"
+      ],
+      "lastNames": [
+        "Xhaka",
+        "Shaqiri"
+      ]
+    },
+    "SWE": {
+      "firstNames": [
+        "Zlatan",
+        "Emil",
+        "Alexander"
+      ],
+      "lastNames": [
+        "Ibrahimovic",
+        "Forsberg",
+        "Isak"
+      ]
+    },
+    "TUR": {
+      "firstNames": [
+        "Hakan",
+        "Arda"
+      ],
+      "lastNames": [
+        "Calhanoglu",
+        "Guler"
+      ]
+    },
+    "UKR": {
+      "firstNames": [
+        "Andriy",
+        "Oleksandr"
+      ],
+      "lastNames": [
+        "Shevchenko",
+        "Zinchenko"
+      ]
+    },
+    "URU": {
+      "firstNames": [
+        "Luis",
+        "Edinson",
+        "Federico",
+        "Darwin",
+        "Ronald",
+        "Jose Maria"
+      ],
+      "lastNames": [
+        "Suarez",
+        "Cavani",
+        "Valverde",
+        "Nunez",
+        "Araujo",
+        "Gimenez"
+      ]
+    },
+    "VEN": {
+      "firstNames": [
+        "Salomon",
+        "Yeferson",
+        "Juan"
+      ],
+      "lastNames": [
+        "Rondon",
+        "Soteldo",
+        "Arango"
+      ]
+    }
+  }
+}
