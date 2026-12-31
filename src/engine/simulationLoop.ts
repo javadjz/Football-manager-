@@ -13,6 +13,8 @@ import { resolveKnockoutFixture } from './rules/fixtures';
 import { computeStandings } from './rules/standings';
 import { discoverScoutTalent } from './rules/scoutingAcademy';
 import { npcFinanceStaff } from './ai/npcFinanceStaff';
+import { annualCommercialRevenue, getFanCount } from './math/commercial';
+import { runNpcRecruitment } from './ai/npcTransfers';
 import { TRAINING_MODE_CONFIG } from './config/ageCurve';
 import { applyDebtModeGuards } from './rules/stadiumFinance';
 export interface AdvanceOptions {
@@ -47,10 +49,17 @@ function prepare(s: WorldState) {
       }
       if (!c.isPlayerClub) c = s.clubs[c.id] = npcFinanceStaff(c, s.players, 0, dayIndex, today).club;
       const m = calculateMonthlyClubOpEx(c, s.players),
-        income = getSponsorInstallment(c.sponsorAnnual, date.month);
+        commercial = annualCommercialRevenue(c, s.competitions.leagues[c.leagueId]!.clubIds.length),
+        broadcast = commercial.broadcast / 12, merchandise = commercial.merchandise / 12,
+        income = getSponsorInstallment(c.sponsorAnnual, date.month) + broadcast + merchandise;
+      c.fanCount = getFanCount(c);
       c.cash += income - m.total;
       const a = c.currentMonthAccrued;
       a.income += income;
+      a.broadcastIncome = (a.broadcastIncome ?? 0) + broadcast;
+      a.merchandiseIncome = (a.merchandiseIncome ?? 0) + merchandise;
+      c.seasonalLedgerSummary.broadcastIncome = (c.seasonalLedgerSummary.broadcastIncome ?? 0) + broadcast;
+      c.seasonalLedgerSummary.merchandiseIncome = (c.seasonalLedgerSummary.merchandiseIncome ?? 0) + merchandise;
       a.wages += m.playerWages;
       a.staffExpenses += m.totalStaffWages;
       a.stadiumExpenses += m.stadiumMaintenance;
@@ -145,6 +154,7 @@ export async function advanceSeasonDay(state: WorldState, rng: RngProvider, opts
   if (s.preparedDay !== key) {
     prepare(s);
     if (dayIndex === 184) s = runJan1Transition(s, rng);
+    if (dayIndex === 0 || dayIndex === 184) s = runNpcRecruitment(s, rng.fork("npc-market:" + key));
     s.preparedDay = key;
   }
   const nextComp = s.competitions;

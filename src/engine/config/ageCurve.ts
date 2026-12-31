@@ -14,10 +14,10 @@ export const AGE_CURVE: Readonly<Record<AgeBand, AgeDeltaRow>> = {
   '16-19': { physicalPace: [1, 4], technical: [1, 4], mentalGoalkeeping: [1, 3] },
   '20-23': { physicalPace: [0, 3], technical: [1, 3], mentalGoalkeeping: [1, 3] },
   '24-27': { physicalPace: [-1, 1], technical: [0, 2], mentalGoalkeeping: [0, 2] },
-  '28-29': { physicalPace: [-2, 0], technical: [-1, 1], mentalGoalkeeping: [0, 1] },
-  '30-32': { physicalPace: [-3, -1], technical: [-2, 0], mentalGoalkeeping: [-1, 1] },
-  '33-35': { physicalPace: [-5, -2], technical: [-3, -1], mentalGoalkeeping: [-2, 0] },
-  '36+': { physicalPace: [-7, -3], technical: [-4, -2], mentalGoalkeeping: [-3, -1] },
+  '28-29': { physicalPace: [-3, -1], technical: [-1, 1], mentalGoalkeeping: [0, 1] },
+  '30-32': { physicalPace: [-5, -2], technical: [-3, -1], mentalGoalkeeping: [-2, 0] },
+  '33-35': { physicalPace: [-8, -4], technical: [-5, -2], mentalGoalkeeping: [-3, -1] },
+  '36+': { physicalPace: [-11, -6], technical: [-7, -4], mentalGoalkeeping: [-5, -2] },
 };
 
 export const AGE_CURVE_RULES = { eliteOvr: 95, eliteDeclineAgeMin: 30, eliteDeclineAgeMax: 35, eliteDeclineFactor: 0.5, goalkeeperDeclineDelayYears: 3 } as const;

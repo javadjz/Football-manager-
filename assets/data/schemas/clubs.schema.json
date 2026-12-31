@@ -47,6 +47,21 @@
       "sponsorAnnual": {
         "type": "number"
       },
+      "fanCount": {
+        "type": "integer", "minimum": 1, "maximum": 213456783
+      },
+      "previousLeagueRank": {
+        "type": "integer", "minimum": 1, "maximum": 20
+      },
+      "npcStrengthTarget": {
+        "type": "number", "minimum": 1, "maximum": 99
+      },
+      "npcFormationId": {
+        "enum": ["4-3-3-holding","4-3-3-attack","4-2-3-1","4-4-2-flat","4-4-2-diamond","4-4-1-1","4-1-4-1","4-3-1-2","3-5-2","3-4-3","5-3-2"]
+      },
+      "npcStyleId": {
+        "enum": ["possession_control","gegenpress","low_block_counter","wing_play","direct_route","balanced_midblock"]
+      },
       "debtSeasons": {
         "type": "number"
       },
@@ -305,6 +320,12 @@
         "income": {
           "type": "number"
         },
+        "broadcastIncome": {
+          "type": "number", "minimum": 0
+        },
+        "merchandiseIncome": {
+          "type": "number", "minimum": 0
+        },
         "wages": {
           "type": "number"
         },
@@ -361,6 +382,12 @@
         },
         "income": {
           "type": "number"
+        },
+        "broadcastIncome": {
+          "type": "number", "minimum": 0
+        },
+        "merchandiseIncome": {
+          "type": "number", "minimum": 0
         },
         "wages": {
           "type": "number"
@@ -421,6 +448,12 @@
         },
         "income": {
           "type": "number"
+        },
+        "broadcastIncome": {
+          "type": "number", "minimum": 0
+        },
+        "merchandiseIncome": {
+          "type": "number", "minimum": 0
         },
         "wages": {
           "type": "number"

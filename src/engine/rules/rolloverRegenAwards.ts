@@ -11,6 +11,7 @@ import { createFictionalPlayer } from './worldInit';
 import { archiveSeason, nextSeasonCompetitions } from './seasonSchedule';
 import { POSITION_LINE } from '../config/ovrWeights';
 import { completeBosmanTransfers } from './transfersLoans';
+import { updateFansAfterSeason } from '../math/commercial';
 import { collectSeasonPerformance, progressClubPlayers } from '../ai/playerProgression';
 import { LEAGUE_CONFIG, UCL_PRIZES, REPUTATION_ANNUAL_CHANGE_CAP } from '../config/competitions';
 
@@ -101,7 +102,7 @@ function regen(s: WorldState, p: Player, rng: RngProvider, free: boolean) {
   }
   s.players[id] = replacement;
   delete s.players[p.id];
-  s.ovrDriftBaseline[id] = s.ovrDriftBaseline[p.id] ?? rating(p);
+  s.ovrDriftBaseline[id] = rating(replacement);
   delete s.ovrDriftBaseline[p.id];
   for (const o of Object.values(s.offers))
     if (o.playerId === p.id && o.status === 'pending') o.status = 'withdrawn';
@@ -171,6 +172,7 @@ function settle(s: WorldState) {
       !l.standings.every((r) => r.played === 2 * (l.clubIds.length - 1))
     )
       continue;
+    l.standings.forEach((row,index)=>updateFansAfterSeason(s.clubs[row.clubId]!,index+1,l.clubIds.length));
     add(l.standings[0]!.clubId, 0, l.clubIds.length === 20 ? 4 : 3);
     add(l.standings.at(-1)!.clubId, 0, -3);
   }
@@ -292,7 +294,14 @@ export async function runJuly1Rollover(
       case 'increment_age': {
         // Develop using the completed season's age, club, and actual match XP.
         // Persist development and age together so recovery never applies growth twice.
-        s.players = progressClubPlayers(s, rng.fork('annual_player_progression'), collectSeasonPerformance(s));
+        const developed = progressClubPlayers(s, rng.fork('annual_player_progression'), collectSeasonPerformance(s));
+        // Legitimate age decline is not a calibration error. Never let the global drift guard restore veteran skills.
+        for (const p of active()) if (p.age >= 28) {
+          const after = rating(developed[p.id]!);
+          const before = rating(p);
+          if(after < before) s.ovrDriftBaseline[p.id] = Math.max(1, Math.min(after, (s.ovrDriftBaseline[p.id] ?? before) + after - before));
+        }
+        s.players = developed;
         returnLoans(s, 'A', season + 1);
         completeBosmanTransfers(s);
         const frozen = new Set(s.scoutPoolIds);
@@ -306,7 +315,7 @@ export async function runJuly1Rollover(
         for (const p of active())
           if (
             inputs?.retiringIds?.includes(p.id) ||
-            p.age >= 41 ||
+            p.age >= (p.primaryPosition === 'GK' ? 40 : 37) ||
             (p.contract.farewellEndSeason ?? Infinity) <= season
           )
             regen(s, p, rng, false);
@@ -354,6 +363,10 @@ export async function runJuly1Rollover(
           archiveSeason(s.competitions, season),
         ];
         s.competitions = nextCompetitions;
+        for (const c of clubs(s)) {
+          c.debtSeasons = c.cash < 0 ? c.debtSeasons + 1 : 0;
+          c.seasonalLedgerSummary = {...c.seasonalLedgerSummary,season:season+1,openingCash:c.cash,closingCash:c.cash,broadcastIncome:0,merchandiseIncome:0};
+        }
         // A June injury that extends into July must carry only its remaining duration.
         for (const p of Object.values(s.players)) {
           if (p.injury) {

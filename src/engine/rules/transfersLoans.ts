@@ -63,7 +63,7 @@ export function canSubmitTransferOffer(state: WorldState, offer: TransferOffer):
   return offer.kind==='transfer'||canLoanPlayer(player,year,day);
 }
 
-function executeOffer(state: WorldState,offer: TransferOffer): WorldState|null {
+export function executeTransferOffer(state: WorldState,offer: TransferOffer): WorldState|null {
   if(!canSubmitTransferOffer(state,offer))return null;
   const p=state.players[offer.playerId]!,buyer=state.clubs[offer.toClubId]!;
   if(offer.kind==='bosman'){
@@ -84,7 +84,8 @@ function executeOffer(state: WorldState,offer: TransferOffer): WorldState|null {
   }
   const locked=offer.kind==='free_agent'||offer.kind==='scout_pool'?markRecentlySigned(incoming,getCareerAbsoluteDay(state)):incoming;
   const clubs={...state.clubs,[buyer.id]:{...buyer,cash:buyer.cash-cost,squadIds:[...buyer.squadIds,p.id]}};
-  if(seller)clubs[seller.id]={...removeSquadPlayer(seller,p.id),cash:seller.cash+offer.fee};
+  clubs[buyer.id]!.currentMonthAccrued={...buyer.currentMonthAccrued,transferExpenses:buyer.currentMonthAccrued.transferExpenses+offer.fee,signingBonuses:buyer.currentMonthAccrued.signingBonuses+offer.signingBonus};
+  if(seller)clubs[seller.id]={...removeSquadPlayer(seller,p.id),cash:seller.cash+offer.fee,currentMonthAccrued:{...seller.currentMonthAccrued,income:seller.currentMonthAccrued.income+offer.fee}};
   const freeAgents={...state.freeAgents};delete freeAgents[p.id];
   return {...state,clubs,players:{...state.players,[p.id]:locked},freeAgents,
     freeAgentIds:state.freeAgentIds.filter(id=>id!==p.id),scoutPoolIds:state.scoutPoolIds.filter(id=>id!==p.id)};
@@ -112,7 +113,7 @@ export function resolveEndOfDayOffers(state: WorldState,rng: RngProvider): World
     let winner: string|undefined;
     for(const offer of weighted){
       if(offer.kind==='bosman'&&cashPending)continue;
-      const updated=executeOffer(next,offer);
+      const updated=executeTransferOffer(next,offer);
       if(updated){next={...updated,offers:{...next.offers}};winner=offer.id;break;}
     }
     for(const offer of list)next.offers[offer.id]={...offer,status:offer.id===winner?'accepted':'rejected'};

@@ -1,6 +1,7 @@
 import { isLeapYear } from '../calendar';
 import { LEAGUE_CONFIG, SEASON_ONE_SCOUTING_BUDGET } from '../config/competitions';
 import { calculateMonthlyClubOpEx } from '../math/opex';
+import { getFanCount } from '../math/commercial';
 import { calculateOVR } from '../math/ovr';
 import { SKILL_KEYS, clampSkill } from '../math/skills';
 import { estimateAnnualWage } from '../math/valuation';
@@ -167,6 +168,7 @@ export function initializeWorld(files: LoadedOptionFiles, opts: NewCareerOptions
   for(const cfg of LEAGUE_CONFIG){
     const teams=clubList.filter(c=>c.leagueId===cfg.id).sort(rankClubs);
     const ids=teams.map(c=>c.id);rankings[cfg.id]=ids;
+    teams.forEach((c,i)=>{c.fanCount=getFanCount(c);c.previousLeagueRank=i+1;if(!c.isPlayerClub)c.npcStrengthTarget=c.squadIds.reduce((sum,id)=>sum+calculateOVR(players[id]!.skills,players[id]!.primaryPosition),0)/c.squadIds.length;});
     competitions.leagues[cfg.id]={id:cfg.id,name:cfg.id,season:1,clubIds:ids,standings:ids.map(emptyStanding),fixtures:generateLeagueFixtures(cfg.id,ids,1,careerSeed),results:{}};
     const cup=generateDomesticCup(cfg.id,ids,1,careerSeed);
     const id=cfg.id+':cup';

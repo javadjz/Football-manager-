@@ -1,6 +1,7 @@
 import { FORMATIONS } from '../config/formations';
 import { calculateEffectiveOVR, calculateOVR } from '../math/ovr';
-import { resolveActiveLineLeaders } from '../math/tactics';
+import { TACTICAL_STYLE_IDS } from '../config/tactics';
+import { calculateTacticalFit, resolveActiveLineLeaders } from '../math/tactics';
 import { validatePreKickoff, type SelectedPlayer } from '../rules/squadGuards';
 import type { Club, MatchFixture, Player, FormationId, TacticalStyleId } from '../types';
 
@@ -17,9 +18,9 @@ export function pickNpcLineup(
   fixture: MatchFixture,
   opts: LineupOptions = {},
 ) {
-  const formationId = opts.formation ?? (club.reputation >= 70 ? '4-3-3-holding' : '4-4-2-flat');
+  const formationId = opts.formation ?? (!club.isPlayerClub ? club.npcFormationId : undefined) ?? (club.reputation >= 70 ? '4-3-3-holding' : '4-4-2-flat');
   const styleId =
-    opts.style ??
+    opts.style ?? (!club.isPlayerClub ? club.npcStyleId : undefined) ??
     (club.reputation >= 80
       ? 'possession_control'
       : club.reputation < 40
@@ -74,4 +75,23 @@ export function pickNpcLineup(
     benchShortfall: 9 - bench.length,
     ...validatePreKickoff(club, xi, bench, fixture),
   };
+}
+
+/** Re-evaluate the squad at transfer-window checkpoints instead of forcing a fixed formation. */
+export function optimizeNpcTactics(club: Club, players: Record<string,Player>, fixture: MatchFixture): Club {
+  let best: ReturnType<typeof pickNpcLineup> | undefined;
+  let score=-Infinity;
+  for (const formation of Object.keys(FORMATIONS) as FormationId[]) {
+    const selection=pickNpcLineup(club,players,fixture,{formation});
+    if(!selection.valid)continue;
+    const value=selection.xi.reduce((n,x)=>n+calculateEffectiveOVR(x.player,x.slotPosition).ovr,0);
+    if(value>score){score=value;best=selection;}
+  }
+  if(!best)return club;
+  let style=best.styleId, fit=-Infinity;
+  for(const candidate of TACTICAL_STYLE_IDS){
+    const value=best.xi.reduce((n,x)=>n+calculateTacticalFit(x.player,candidate,'default',club.staffLevels.analyst,0).fit,0)-(candidate==='gegenpress'?11:0);
+    if(value>fit){fit=value;style=candidate;}
+  }
+  return {...club,npcFormationId:best.formationId,npcStyleId:style};
 }

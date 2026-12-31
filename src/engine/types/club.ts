@@ -1,5 +1,5 @@
 import type { AutoTriageMode, CampTier, LeagueId, RegionBucket, TrainingMode, TravelTier } from './enums';
-import type { ClubTactics } from './match';
+import type { ClubTactics, FormationId, TacticalStyleId } from './match';
 import type { SkillCategory } from './player';
 
 type Enumerate<N extends number, A extends number[] = []> = A['length'] extends N
@@ -52,6 +52,9 @@ export interface OpexPolicies {
 /** All ledger amounts are in millions of euros; costs are nonnegative. */
 export interface FinancialAccrual {
   income: number;
+  /** Breakdown of income; optional on legacy saves. */
+  broadcastIncome?: number;
+  merchandiseIncome?: number;
   wages: number;
   signingBonuses: number;
   transferExpenses: number;
@@ -108,6 +111,13 @@ export interface Club {
   cash: number;
   restrictedScoutingBudget: number;
   sponsorAnnual: number;
+  /** Persistent social-media followers and prior domestic finishing position. */
+  fanCount?: number;
+  previousLeagueRank?: number;
+  /** Long-term recruitment target, measured from the initial squad. */
+  npcStrengthTarget?: number;
+  npcFormationId?: FormationId;
+  npcStyleId?: TacticalStyleId;
   debtSeasons: number;
   squadIds: string[];
   academyIds: string[];
