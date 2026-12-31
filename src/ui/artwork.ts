@@ -1,10 +1,12 @@
+import catalog from '../../assets/backgrounds/stadium_catalog.json';
+import { stadiumVisualRecipe } from '@/engine/rules/visualCatalog';
 import { CLUB_OPEX_CONFIG } from '@/engine/config/opex';
 import type { Club } from '@/engine/types/club';
 
 // Vite emits these as separate files, bundled offline with dist. Never put URLs or
 // binary content in WorldState, and never randomly select a stadium.
 const artwork = import.meta.glob<string>('../../assets/backgrounds/**/*.webp', {
-  eager: true, query: '?url', import: 'default',
+  eager: true, query: '?url&no-inline', import: 'default',
 });
 function asset(path: string): string {
   const url = artwork['../../assets/backgrounds/' + path + '.webp'];
@@ -21,8 +23,16 @@ const menuScenes: Record<MenuArtworkId, string> = {
 export function menuArtwork(id: MenuArtworkId): string {
   return asset('menus/' + menuScenes[id]);
 }
-export function stadiumArtwork(club: Pick<Club, 'stadiumLevel'>) {
-  const level = club.stadiumLevel;
-  return { url: asset('stadiums/level-' + String(level).padStart(2, '0')),
-    level, capacity: CLUB_OPEX_CONFIG[level].capacity };
+type StadiumClub = Pick<Club, 'stadiumLevel'> & Partial<Pick<Club,'id'>>;
+
+/** Stable artwork per club and completed stadium level. A deposit never changes the picture. */
+export function stadiumArtwork(club: StadiumClub) {
+  const {level,modelId,pitchId}=stadiumVisualRecipe(club.stadiumLevel,club.id);
+  const model=catalog.modelArtwork[modelId as keyof typeof catalog.modelArtwork];
+  const pitch=catalog.pitches.find(entry=>entry.id===pitchId)!;
+  return {
+    url: asset(model.path.replace(/\.webp$/, '')),
+    level, capacity: CLUB_OPEX_CONFIG[level].capacity, modelId,
+    pitchId: pitch.id, pitchUrl: asset(pitch.path.replace(/\.webp$/, '')),
+  };
 }

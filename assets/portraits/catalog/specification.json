@@ -1,0 +1,1781 @@
+{
+  "schemaVersion": 1,
+  "source": "Owner-provided character, equipment and card prompt catalogs",
+  "groups": [
+    {
+      "category": "equipment",
+      "sheets": [
+        {
+          "id": "JERSEY_SS_01",
+          "grid": {
+            "columns": 5,
+            "rows": 2
+          },
+          "cells": [
+            "JERSEY_SS_01_01",
+            "JERSEY_SS_01_02",
+            "JERSEY_SS_01_03",
+            "JERSEY_SS_01_04",
+            "JERSEY_SS_01_05",
+            "JERSEY_SS_01_06",
+            "JERSEY_SS_01_07",
+            "JERSEY_SS_01_08",
+            "JERSEY_SS_01_09",
+            "JERSEY_SS_01_10"
+          ],
+          "prompt": "Ultra-high quality 4K photorealistic 3D game character creator modular sprite sheet, realistic modern football jerseys (short-sleeve, NO body, NO head, hollow ghost mannequin look, NOT cartoon). Realistic athletic breathable mesh fabric texture, subtle stitching and soft studio lighting. Strict 5x2 grid with wide empty spacing for auto-slicing, strict front-facing symmetrical orthographic view, IDENTICAL shoulder scale and center anchor. Patterns 1-10 (clean unbranded, no logos/text): solid classic white, solid deep navy, solid crimson red, solid emerald green, vertical red-white stripes, vertical blue-black stripes, horizontal navy-yellow hoops, diagonal sash white-red, half-and-half blue-red, checkered red- white. Isolated on a PURE TRANSPARENT PNG BACKGROUND (true alpha transparency), zero background color, zero shadows, no checkerboard. Extreme top-left corner tiny removable black label: \"PACK: JERSEY_SS_01\"."
+        },
+        {
+          "id": "JERSEY_SS_02",
+          "grid": {
+            "columns": 5,
+            "rows": 2
+          },
+          "cells": [
+            "JERSEY_SS_02_01",
+            "JERSEY_SS_02_02",
+            "JERSEY_SS_02_03",
+            "JERSEY_SS_02_04",
+            "JERSEY_SS_02_05",
+            "JERSEY_SS_02_06",
+            "JERSEY_SS_02_07",
+            "JERSEY_SS_02_08",
+            "JERSEY_SS_02_09",
+            "JERSEY_SS_02_10"
+          ],
+          "prompt": "Same exact ultra-high quality 4K photorealistic modular short-sleeve football jersey sprite sheet (hollow ghost mannequin, NO body, NO logos/text), 5x2 grid, wide spacing, identical shoulder scale and anchor. Patterns 11-20: modern geometric triangles cyan- black, gradient sunset orange-black, gradient royal blue-white, chevron V-shape navy-white, subtle pinstripe black-gold, camo urban grey, marble swirl dark green-white, abstract brushstroke purple-teal, lightning bolt graphic yellow-black, diamond pattern maroon-sky blue. Isolated on a PURE TRANSPARENT PNG BACKGROUND (true alpha transparency), zero shadows, no checkerboard. Extreme top-left corner tiny removable black label: \"PACK: JERSEY_SS_02\"."
+        },
+        {
+          "id": "JERSEY_SS_03",
+          "grid": {
+            "columns": 5,
+            "rows": 2
+          },
+          "cells": [
+            "JERSEY_SS_03_01",
+            "JERSEY_SS_03_02",
+            "JERSEY_SS_03_03",
+            "JERSEY_SS_03_04",
+            "JERSEY_SS_03_05",
+            "JERSEY_SS_03_06",
+            "JERSEY_SS_03_07",
+            "JERSEY_SS_03_08",
+            "JERSEY_SS_03_09",
+            "JERSEY_SS_03_10"
+          ],
+          "prompt": "Same exact ultra-high quality 4K photorealistic modular short-sleeve football jersey sprite sheet (hollow ghost mannequin, NO body, NO logos/text), 5x2 grid, wide spacing, identical shoulder scale and anchor. Patterns 21-30: retro 90s zigzag red-black, classic polo collar white-gold, vertical thin stripes sky blue-white, solid matte black with gold trim, solid burgundy with sky trim, solid electric yellow with navy trim, solid teal with white trim, solid coral pink with charcoal trim, diagonal split black-neon green, tonal embossed jacquard navy. Isolated on a PURE TRANSPARENT PNG BACKGROUND (true alpha transparency), zero shadows, no checkerboard. Extreme top-left corner tiny removable black label: \"PACK: JERSEY_SS_03\"."
+        },
+        {
+          "id": "JERSEY_SS_04",
+          "grid": {
+            "columns": 5,
+            "rows": 2
+          },
+          "cells": [
+            "JERSEY_SS_04_01",
+            "JERSEY_SS_04_02",
+            "JERSEY_SS_04_03",
+            "JERSEY_SS_04_04",
+            "JERSEY_SS_04_05",
+            "JERSEY_SS_04_06",
+            "JERSEY_SS_04_07",
+            "JERSEY_SS_04_08",
+            "JERSEY_SS_04_09",
+            "JERSEY_SS_04_10"
+          ],
+          "prompt": "Same exact ultra-high quality 4K photorealistic modular short-sleeve football jersey sprite sheet (hollow ghost mannequin, NO body, NO logos/text), 5x2 grid, wide spacing, identical shoulder scale and anchor. Patterns 31-40: double chest band blue-red on white, thick center stripe red on white, horizontal fade mint-dark green, shattered glass pattern dark blue-silver, subtle honeycomb texture charcoal-red, wavy ocean lines cobalt-white, cross pattern dark green-gold, offset vertical stripe yellow-black, vintage laced collar cream- brown, minimalist monochrome silver-grey. Isolated on a PURE TRANSPARENT PNG BACKGROUND (true alpha transparency), zero shadows, no checkerboard. Extreme top-left corner tiny removable black label: \"PACK: JERSEY_SS_04\"."
+        },
+        {
+          "id": "JERSEY_LS_01",
+          "grid": {
+            "columns": 5,
+            "rows": 2
+          },
+          "cells": [
+            "JERSEY_LS_01_01",
+            "JERSEY_LS_01_02",
+            "JERSEY_LS_01_03",
+            "JERSEY_LS_01_04",
+            "JERSEY_LS_01_05",
+            "JERSEY_LS_01_06",
+            "JERSEY_LS_01_07",
+            "JERSEY_LS_01_08",
+            "JERSEY_LS_01_09",
+            "JERSEY_LS_01_10"
+          ],
+          "prompt": "Ultra-high quality 4K photorealistic 3D game character creator modular sprite sheet, ONLY long-sleeve football jerseys (hollow ghost mannequin, NO body, NO logos/text, NOT cartoon). Realistic athletic fabric texture and creases. Strict 5x2 grid with wide spacing, strict front-facing orthographic view, identical shoulder anchor scale as JERSEY_SS_01. Designs 1-10: solid classic black, solid royal blue, solid scarlet red, solid pure white, vertical stripes black-white, vertical stripes blue-red, neon green goalkeeper padded pattern, bright orange GK geometric, purple GK camo, yellow GK chevron. Isolated on a PURE TRANSPARENT PNG BACKGROUND (true alpha transparency), zero shadows, no checkerboard. Extreme top-left corner tiny removable black label: \"PACK: JERSEY_LS_01\"."
+        },
+        {
+          "id": "JERSEY_LS_02",
+          "grid": {
+            "columns": 5,
+            "rows": 2
+          },
+          "cells": [
+            "JERSEY_LS_02_01",
+            "JERSEY_LS_02_02",
+            "JERSEY_LS_02_03",
+            "JERSEY_LS_02_04",
+            "JERSEY_LS_02_05",
+            "JERSEY_LS_02_06",
+            "JERSEY_LS_02_07",
+            "JERSEY_LS_02_08",
+            "JERSEY_LS_02_09",
+            "JERSEY_LS_02_10"
+          ],
+          "prompt": "Same exact ultra-high quality 4K photorealistic modular long-sleeve football/GK jersey sprite sheet (hollow, NO body, NO logos), 5x2 grid, wide spacing, identical anchor scale. Designs 11-20: cyan-black abstract GK, pink-navy wave GK, lime-charcoal splatter GK, crimson-gold gradient, emerald-black faded stripes, grey-silver honeycomb GK, maroon-white classic sleeves, navy-gold raglan sleeves, white-blue raglan sleeves, black-crimson raglan sleeves. Isolated on a PURE TRANSPARENT PNG BACKGROUND (true alpha transparency), zero shadows, no checkerboard. Extreme top-left corner tiny removable black label: \"PACK: JERSEY_LS_02\"."
+        },
+        {
+          "id": "JERSEY_LS_03",
+          "grid": {
+            "columns": 5,
+            "rows": 2
+          },
+          "cells": [
+            "JERSEY_LS_03_01",
+            "JERSEY_LS_03_02",
+            "JERSEY_LS_03_03",
+            "JERSEY_LS_03_04",
+            "JERSEY_LS_03_05",
+            "JERSEY_LS_03_06",
+            "JERSEY_LS_03_07",
+            "JERSEY_LS_03_08",
+            "JERSEY_LS_03_09",
+            "JERSEY_LS_03_10"
+          ],
+          "prompt": "Same exact ultra-high quality 4K photorealistic modular long-sleeve football/GK jersey sprite sheet (hollow, NO body, NO logos), 5x2 grid, wide spacing, identical anchor scale. Designs 21-30: retro 90s bold GK diamonds, tonal matte black compression fit, dark teal ribbed cuffs, sky blue pinstripe long sleeve, forest green diagonal sash, golden yellow solid with black collar, burnt orange gradient, dark violet embossed mesh, silver metallic accent GK, charcoal brushed fade. Isolated on a PURE TRANSPARENT PNG BACKGROUND (true alpha transparency), zero shadows, no checkerboard. Extreme top-left corner tiny removable black label: \"PACK: JERSEY_LS_03\"."
+        },
+        {
+          "id": "JERSEY_LS_04",
+          "grid": {
+            "columns": 5,
+            "rows": 2
+          },
+          "cells": [
+            "JERSEY_LS_04_01",
+            "JERSEY_LS_04_02",
+            "JERSEY_LS_04_03",
+            "JERSEY_LS_04_04",
+            "JERSEY_LS_04_05",
+            "JERSEY_LS_04_06",
+            "JERSEY_LS_04_07",
+            "JERSEY_LS_04_08",
+            "JERSEY_LS_04_09",
+            "JERSEY_LS_04_10"
+          ],
+          "prompt": "Same exact ultra-high quality 4K photorealistic modular long-sleeve football/GK jersey sprite sheet (hollow, NO body, NO logos), 5x2 grid, wide spacing, identical anchor scale. Designs 31-40: horizontal bands white-navy, classic half-half green-white, checkered blue-white, neon coral geometric GK, turquoise lightning GK, deep bronze athletic, ice blue frosted texture, matte olive tactical, red-black aggressive V-pattern, classic vintage cream long sleeve. Isolated on a PURE TRANSPARENT PNG BACKGROUND (true alpha transparency), zero shadows, no checkerboard. Extreme top-left corner tiny removable black label: \"PACK: JERSEY_LS_04\"."
+        },
+        {
+          "id": "SHORTS_01",
+          "grid": {
+            "columns": 5,
+            "rows": 2
+          },
+          "cells": [
+            "SHORTS_01_01",
+            "SHORTS_01_02",
+            "SHORTS_01_03",
+            "SHORTS_01_04",
+            "SHORTS_01_05",
+            "SHORTS_01_06",
+            "SHORTS_01_07",
+            "SHORTS_01_08",
+            "SHORTS_01_09",
+            "SHORTS_01_10"
+          ],
+          "prompt": "Ultra-high quality 4K photorealistic 3D game character creator modular sprite sheet, ONLY isolated realistic football shorts (hollow ghost mannequin, NO legs, NO logos/text, NOT cartoon). Realistic athletic fabric folds and elastic waistband. Strict 5x2 grid with wide spacing, strict front-facing orthographic view, identical waist scale and center anchor. Styles 1-10: solid black, solid pure white, solid navy, solid crimson red, solid royal blue, solid emerald green, solid yellow, black with white side stripes, white with black side stripes, navy with gold trim. Isolated on a PURE TRANSPARENT PNG BACKGROUND (true alpha transparency), zero shadows, no checkerboard. Extreme top-left corner tiny removable black label: \"PACK: SHORTS_01\"."
+        },
+        {
+          "id": "SHORTS_02",
+          "grid": {
+            "columns": 5,
+            "rows": 2
+          },
+          "cells": [
+            "SHORTS_02_01",
+            "SHORTS_02_02",
+            "SHORTS_02_03",
+            "SHORTS_02_04",
+            "SHORTS_02_05",
+            "SHORTS_02_06",
+            "SHORTS_02_07",
+            "SHORTS_02_08",
+            "SHORTS_02_09",
+            "SHORTS_02_10"
+          ],
+          "prompt": "Same exact ultra-high quality 4K photorealistic modular football shorts sprite sheet (hollow, NO legs, NO logos), 5x2 grid, wide spacing, identical waist anchor scale. Styles 11-20: red with white side panel, royal blue with yellow trim, maroon with sky blue hem, teal with charcoal accents, neon green GK shorts, bright orange GK shorts, purple with silver trim, charcoal grey matte, sky blue classic, cream retro short cut. Isolated on a PURE TRANSPARENT PNG BACKGROUND (true alpha transparency), zero shadows, no checkerboard. Extreme top-left corner tiny removable black label: \"PACK: SHORTS_02\"."
+        },
+        {
+          "id": "SHORTS_03",
+          "grid": {
+            "columns": 5,
+            "rows": 2
+          },
+          "cells": [
+            "SHORTS_03_01",
+            "SHORTS_03_02",
+            "SHORTS_03_03",
+            "SHORTS_03_04",
+            "SHORTS_03_05",
+            "SHORTS_03_06",
+            "SHORTS_03_07",
+            "SHORTS_03_08",
+            "SHORTS_03_09",
+            "SHORTS_03_10"
+          ],
+          "prompt": "Same exact ultra-high quality 4K photorealistic modular football shorts sprite sheet (hollow, NO legs, NO logos), 5x2 grid, wide spacing, identical waist anchor scale. Styles 21-30: black-gold gradient hem, navy-red split hem, white-green retro stripe, camo dark grey urban, geometric side print cyan-black, subtle pinstripe navy-white, electric pink trim on black, burgundy classic, olive tactical, forest green gold piping. Isolated on a PURE TRANSPARENT PNG BACKGROUND (true alpha transparency), zero shadows, no checkerboard. Extreme top-left corner tiny removable black label: \"PACK: SHORTS_03\"."
+        },
+        {
+          "id": "SHORTS_04",
+          "grid": {
+            "columns": 5,
+            "rows": 2
+          },
+          "cells": [
+            "SHORTS_04_01",
+            "SHORTS_04_02",
+            "SHORTS_04_03",
+            "SHORTS_04_04",
+            "SHORTS_04_05",
+            "SHORTS_04_06",
+            "SHORTS_04_07",
+            "SHORTS_04_08",
+            "SHORTS_04_09",
+            "SHORTS_04_10"
+          ],
+          "prompt": "Same exact ultra-high quality 4K photorealistic modular football shorts sprite sheet (hollow, NO legs, NO logos), 5x2 grid, wide spacing, identical waist anchor scale. Styles 31-40: bright yellow navy side panel, silver grey athletic, cobalt blue textured mesh, coral neon GK, turquoise diagonal cut, dark violet tonal, black-red lightning side, white double red trim, deep bronze solid, classic matte slate. Isolated on a PURE TRANSPARENT PNG BACKGROUND (true alpha transparency), zero shadows, no checkerboard. Extreme top-left corner tiny removable black label: \"PACK: SHORTS_04\"."
+        },
+        {
+          "id": "SOCKS_01",
+          "grid": {
+            "columns": 5,
+            "rows": 2
+          },
+          "cells": [
+            "SOCKS_01_01",
+            "SOCKS_01_02",
+            "SOCKS_01_03",
+            "SOCKS_01_04",
+            "SOCKS_01_05",
+            "SOCKS_01_06",
+            "SOCKS_01_07",
+            "SOCKS_01_08",
+            "SOCKS_01_09",
+            "SOCKS_01_10"
+          ],
+          "prompt": "Ultra-high quality 4K photorealistic 3D game character creator modular sprite sheet, ONLY isolated pairs of realistic knee-high football socks (NO legs, NO shoes, hollow ghost mannequin look, NOT cartoon). Realistic ribbed knit athletic fabric texture. Strict 5x2 grid with wide spacing, strict front-facing orthographic view, identical calf-width spacing anchor. Styles 1-10: solid black, solid white, solid navy, solid red, solid royal blue, solid emerald green, solid yellow, hooped black-white, hooped red-white, hooped blue-yellow. Isolated on a PURE TRANSPARENT PNG BACKGROUND (true alpha transparency), zero shadows, no checkerboard. Extreme top-left corner tiny removable black label: \"PACK: SOCKS_01\"."
+        },
+        {
+          "id": "SOCKS_02",
+          "grid": {
+            "columns": 5,
+            "rows": 2
+          },
+          "cells": [
+            "SOCKS_02_01",
+            "SOCKS_02_02",
+            "SOCKS_02_03",
+            "SOCKS_02_04",
+            "SOCKS_02_05",
+            "SOCKS_02_06",
+            "SOCKS_02_07",
+            "SOCKS_02_08",
+            "SOCKS_02_09",
+            "SOCKS_02_10"
+          ],
+          "prompt": "Same exact ultra-high quality 4K photorealistic modular football sock pairs sprite sheet (hollow, NO legs, NO shoes), 5x2 grid, wide spacing, identical spacing anchor. Styles 11-20: white with navy fold-over cuff, black with gold stripes, red with black cuff, neon green GK socks, bright orange GK socks, purple with white rings, sky blue solid, maroon with sky cuff, charcoal grey compression grip, teal athletic ribbed. Isolated on a PURE TRANSPARENT PNG BACKGROUND (true alpha transparency), zero shadows, no checkerboard. Extreme top-left corner tiny removable black label: \"PACK: SOCKS_02\"."
+        },
+        {
+          "id": "SOCKS_03",
+          "grid": {
+            "columns": 5,
+            "rows": 2
+          },
+          "cells": [
+            "SOCKS_03_01",
+            "SOCKS_03_02",
+            "SOCKS_03_03",
+            "SOCKS_03_04",
+            "SOCKS_03_05",
+            "SOCKS_03_06",
+            "SOCKS_03_07",
+            "SOCKS_03_08",
+            "SOCKS_03_09",
+            "SOCKS_03_10"
+          ],
+          "prompt": "Same exact ultra-high quality 4K photorealistic modular football sock pairs sprite sheet (hollow, NO legs, NO shoes), 5x2 grid, wide spacing, identical spacing anchor. Styles 21-30: white cropped grip sock with black tape, black sleeve sock with white ankle pad, red-white gradient fade, navy-cyan geometric cuff, yellow-black striped calf, burgundy classic gold ring, olive matte, forest green double stripe, silver grey seamless, electric pink trim on black. Isolated on a PURE TRANSPARENT PNG BACKGROUND (true alpha transparency), zero shadows, no checkerboard. Extreme top-left corner tiny removable black label: \"PACK: SOCKS_03\"."
+        },
+        {
+          "id": "SOCKS_04",
+          "grid": {
+            "columns": 5,
+            "rows": 2
+          },
+          "cells": [
+            "SOCKS_04_01",
+            "SOCKS_04_02",
+            "SOCKS_04_03",
+            "SOCKS_04_04",
+            "SOCKS_04_05",
+            "SOCKS_04_06",
+            "SOCKS_04_07",
+            "SOCKS_04_08",
+            "SOCKS_04_09",
+            "SOCKS_04_10"
+          ],
+          "prompt": "Same exact ultra-high quality 4K photorealistic modular football sock pairs sprite sheet (hollow, NO legs, NO shoes), 5x2 grid, wide spacing, identical spacing anchor. Styles 31-40: low-cut shin guard sleeve look, classic retro white triple stripe, turquoise bright, coral neon, cobalt blue solid, cream vintage knit, dark violet cuff, bronze accent black, ice blue frosted, slate minimalist. Isolated on a PURE TRANSPARENT PNG BACKGROUND (true alpha transparency), zero shadows, no checkerboard. Extreme top-left corner tiny removable black label: \"PACK: SOCKS_04\"."
+        },
+        {
+          "id": "BOOTS_01",
+          "grid": {
+            "columns": 5,
+            "rows": 2
+          },
+          "cells": [
+            "BOOTS_01_01",
+            "BOOTS_01_02",
+            "BOOTS_01_03",
+            "BOOTS_01_04",
+            "BOOTS_01_05",
+            "BOOTS_01_06",
+            "BOOTS_01_07",
+            "BOOTS_01_08",
+            "BOOTS_01_09",
+            "BOOTS_01_10"
+          ],
+          "prompt": "Ultra-high quality 4K photorealistic 3D game character creator modular sprite sheet, ONLY isolated pairs of realistic modern football cleats/boots (front-facing orthographic view matching standing legs, NO legs, NO logos/text, NOT cartoon). Realistic synthetic leather, knitted collar, metallic studs texture. Strict 5x2 grid with wide spacing, identical spacing anchor. Styles 1-10: classic blackout leather, pure whiteout speed boot, crimson red-black high-top, electric neon green-black, royal blue-silver, bright orange-white, metallic gold limited edition, matte black with gold soleplate, yellow-black aggressive knit, cyan-white sleek. Isolated on a PURE TRANSPARENT PNG BACKGROUND (true alpha transparency), zero shadows, no checkerboard. Extreme top-left corner tiny removable black label: \"PACK: BOOTS_01\"."
+        },
+        {
+          "id": "BOOTS_02",
+          "grid": {
+            "columns": 5,
+            "rows": 2
+          },
+          "cells": [
+            "BOOTS_02_01",
+            "BOOTS_02_02",
+            "BOOTS_02_03",
+            "BOOTS_02_04",
+            "BOOTS_02_05",
+            "BOOTS_02_06",
+            "BOOTS_02_07",
+            "BOOTS_02_08",
+            "BOOTS_02_09",
+            "BOOTS_02_10"
+          ],
+          "prompt": "Same exact ultra-high quality 4K photorealistic modular football boots pairs sprite sheet (front-facing, NO logos), 5x2 grid, wide spacing, identical anchor. Styles 11-20: purple-iridescent sole, pink-black speed laceless, emerald green-white, silver chrome- navy, burgundy-gold classic, charcoal-crimson textured, turquoise-black low cut, cream vintage kangaroo leather, matte white-sky blue, gradient sunset red-yellow. Isolated on a PURE TRANSPARENT PNG BACKGROUND (true alpha transparency), zero shadows, no checkerboard. Extreme top-left corner tiny removable black label: \"PACK: BOOTS_02\"."
+        },
+        {
+          "id": "BOOTS_03",
+          "grid": {
+            "columns": 5,
+            "rows": 2
+          },
+          "cells": [
+            "BOOTS_03_01",
+            "BOOTS_03_02",
+            "BOOTS_03_03",
+            "BOOTS_03_04",
+            "BOOTS_03_05",
+            "BOOTS_03_06",
+            "BOOTS_03_07",
+            "BOOTS_03_08",
+            "BOOTS_03_09",
+            "BOOTS_03_10"
+          ],
+          "prompt": "Same exact ultra-high quality 4K photorealistic modular football boots pairs sprite sheet (front-facing, NO logos), 5x2 grid, wide spacing, identical anchor. Styles 21-30: copper metallic-black, neon lime-purple, icy blue-white frosted, deep navy-orange, olive camo-black, scarlet-silver high ankle, mint green-charcoal, matte slate-yellow, red-white retro fold-over tongue, black-blue geometric knit. Isolated on a PURE TRANSPARENT PNG BACKGROUND (true alpha transparency), zero shadows, no checkerboard. Extreme top-left corner tiny removable black label: \"PACK: BOOTS_03\"."
+        },
+        {
+          "id": "BOOTS_04",
+          "grid": {
+            "columns": 5,
+            "rows": 2
+          },
+          "cells": [
+            "BOOTS_04_01",
+            "BOOTS_04_02",
+            "BOOTS_04_03",
+            "BOOTS_04_04",
+            "BOOTS_04_05",
+            "BOOTS_04_06",
+            "BOOTS_04_07",
+            "BOOTS_04_08",
+            "BOOTS_04_09",
+            "BOOTS_04_10"
+          ],
+          "prompt": "Same exact ultra-high quality 4K photorealistic modular football boots pairs sprite sheet (front-facing, NO logos), 5x2 grid, wide spacing, identical anchor. Styles 31-40: titanium grey-lime, coral pink-white, dark violet-gold, electric blue-red split, bronze classic stitched, snow white-gold studs, obsidian black-neon pink, amber-black textured, teal- white laceless, classic heritage brown leather. Isolated on a PURE TRANSPARENT PNG BACKGROUND (true alpha transparency), zero shadows, no checkerboard. Extreme top-left corner tiny removable black label: \"PACK: BOOTS_04\"."
+        },
+        {
+          "id": "COLLAR_01",
+          "grid": {
+            "columns": 5,
+            "rows": 2
+          },
+          "cells": [
+            "COLLAR_01_01",
+            "COLLAR_01_02",
+            "COLLAR_01_03",
+            "COLLAR_01_04",
+            "COLLAR_01_05",
+            "COLLAR_01_06",
+            "COLLAR_01_07",
+            "COLLAR_01_08",
+            "COLLAR_01_09",
+            "COLLAR_01_10"
+          ],
+          "prompt": "Ultra-high quality 4K photorealistic 3D game character creator modular sprite sheet, ONLY isolated football jersey collars and necklines (hollow center, NO shirt body, NO neck, NOT cartoon). Realistic stitched athletic rib knit texture. Strict 5x2 grid with wide spacing, strict front-facing orthographic view, identical neck anchor scale. Styles 1-10: classic round crew white, round crew black, deep V-neck navy, overlapped V-neck red, polo fold- down white, polo fold-down black, Mandarin collar gold trim, vintage laced collar cream, thick ribbed crew emerald, zip-up mock neck charcoal. Isolated on a PURE TRANSPARENT PNG BACKGROUND (true alpha transparency), zero shadows, no checkerboard. Extreme top-left corner tiny removable black label: \"PACK: COLLAR_01\"."
+        },
+        {
+          "id": "COLLAR_02",
+          "grid": {
+            "columns": 5,
+            "rows": 2
+          },
+          "cells": [
+            "COLLAR_02_01",
+            "COLLAR_02_02",
+            "COLLAR_02_03",
+            "COLLAR_02_04",
+            "COLLAR_02_05",
+            "COLLAR_02_06",
+            "COLLAR_02_07",
+            "COLLAR_02_08",
+            "COLLAR_02_09",
+            "COLLAR_02_10"
+          ],
+          "prompt": "Same exact ultra-high quality 4K photorealistic modular jersey collar sprite sheet (hollow, NO body), 5x2 grid, wide spacing, identical anchor scale. Styles 11-20: sharp V-neck gold, double-stripe crew red-white, buttoned henley navy, high compression turtleneck black, asymmetrical overlap cyan, wide athletic scoop white, retro tipped polo sky blue, narrow ribbed burgundy, seamless bonded matte grey, neon green accented crew. Isolated on a PURE TRANSPARENT PNG BACKGROUND (true alpha transparency), zero shadows, no checkerboard. Extreme top-left corner tiny removable black label: \"PACK: COLLAR_02\"."
+        },
+        {
+          "id": "COLLAR_03",
+          "grid": {
+            "columns": 5,
+            "rows": 2
+          },
+          "cells": [
+            "COLLAR_03_01",
+            "COLLAR_03_02",
+            "COLLAR_03_03",
+            "COLLAR_03_04",
+            "COLLAR_03_05",
+            "COLLAR_03_06",
+            "COLLAR_03_07",
+            "COLLAR_03_08",
+            "COLLAR_03_09",
+            "COLLAR_03_10"
+          ],
+          "prompt": "Same exact ultra-high quality 4K photorealistic modular jersey collar sprite sheet (hollow, NO body), 5x2 grid, wide spacing, identical anchor scale. Styles 21-30: mandarin snap-button maroon, thick black-gold trim V, classic white-navy polo, double-layer mesh collar blue, diagonal split black-orange, clean raw-edge slate, vintage thick wool knit brown, yellow-black chevron V, royal blue silver trim, teal double-piped crew. Isolated on a PURE TRANSPARENT PNG BACKGROUND (true alpha transparency), zero shadows, no checkerboard. Extreme top-left corner tiny removable black label: \"PACK: COLLAR_03\"."
+        },
+        {
+          "id": "COLLAR_04",
+          "grid": {
+            "columns": 5,
+            "rows": 2
+          },
+          "cells": [
+            "COLLAR_04_01",
+            "COLLAR_04_02",
+            "COLLAR_04_03",
+            "COLLAR_04_04",
+            "COLLAR_04_05",
+            "COLLAR_04_06",
+            "COLLAR_04_07",
+            "COLLAR_04_08",
+            "COLLAR_04_09",
+            "COLLAR_04_10"
+          ],
+          "prompt": "Same exact ultra-high quality 4K photorealistic modular jersey collar sprite sheet (hollow, NO body), 5x2 grid, wide spacing, identical anchor scale. Styles 31-40: bright coral bonded V, forest green gold polo, dark violet subtle crew, silver metallic trim neck, ice blue frosted ribbed, olive tactical zip, crimson sharp notch, bronze classic crew, turquoise athletic V, minimalist monochrome white. Isolated on a PURE TRANSPARENT PNG BACKGROUND (true alpha transparency), zero shadows, no checkerboard. Extreme top-left corner tiny removable black label: \"PACK: COLLAR_04\"."
+        },
+        {
+          "id": "GLOVES_01",
+          "grid": {
+            "columns": 5,
+            "rows": 2
+          },
+          "cells": [
+            "GLOVES_01_01",
+            "GLOVES_01_02",
+            "GLOVES_01_03",
+            "GLOVES_01_04",
+            "GLOVES_01_05",
+            "GLOVES_01_06",
+            "GLOVES_01_07",
+            "GLOVES_01_08",
+            "GLOVES_01_09",
+            "GLOVES_01_10"
+          ],
+          "prompt": "Ultra-high quality 4K photorealistic 3D game character creator modular sprite sheet, ONLY isolated pairs of realistic modern football goalkeeper gloves (palm/backhand front-facing orthographic view, NO hands/arms, NO logos, NOT cartoon). Realistic latex foam, neoprene backhand, punch zone silicone textures. Strict 5x2 grid with wide spacing, identical spacing anchor. Styles 1-10: classic white-black latex, neon green-black negative cut, bright orange-white hybrid, royal blue-yellow roll finger, blackout matte tactical, red-white pro padded, electric cyan-navy, gold-black limited edition, purple-pink strapless, silver-crimson armored. Isolated on a PURE TRANSPARENT PNG BACKGROUND (true alpha transparency), zero shadows, no checkerboard. Extreme top-left corner tiny removable black label: \"PACK: GLOVES_01\"."
+        },
+        {
+          "id": "GLOVES_02",
+          "grid": {
+            "columns": 5,
+            "rows": 2
+          },
+          "cells": [
+            "GLOVES_02_01",
+            "GLOVES_02_02",
+            "GLOVES_02_03",
+            "GLOVES_02_04",
+            "GLOVES_02_05",
+            "GLOVES_02_06",
+            "GLOVES_02_07",
+            "GLOVES_02_08",
+            "GLOVES_02_09",
+            "GLOVES_02_10"
+          ],
+          "prompt": "Same exact ultra-high quality 4K photorealistic modular goalkeeper gloves sprite sheet (NO hands, NO logos), 5x2 grid, wide spacing, identical anchor. Styles 11- 20: yellow-black aggressive claw, emerald-white knitted cuff, turquoise-black sleek, burgundy- gold classic strap, charcoal-lime breathable mesh, coral pink-navy modern, ice blue-white frosted grip, bronze-black armored, sky blue-white retro thick, olive-black stealth. Isolated on a PURE TRANSPARENT PNG BACKGROUND (true alpha transparency), zero shadows, no checkerboard. Extreme top-left corner tiny removable black label: \"PACK: GLOVES_02\"."
+        },
+        {
+          "id": "GLOVES_03",
+          "grid": {
+            "columns": 5,
+            "rows": 2
+          },
+          "cells": [
+            "GLOVES_03_01",
+            "GLOVES_03_02",
+            "GLOVES_03_03",
+            "GLOVES_03_04",
+            "GLOVES_03_05",
+            "GLOVES_03_06",
+            "GLOVES_03_07",
+            "GLOVES_03_08",
+            "GLOVES_03_09",
+            "GLOVES_03_10"
+          ],
+          "prompt": "Same exact ultra-high quality 4K photorealistic modular goalkeeper gloves sprite sheet (NO hands, NO logos), 5x2 grid, wide spacing, identical anchor. Styles 21- 30: neon lime-purple gradient, titanium grey-red, snow white-gold grip, deep navy-orange padded, scarlet-black geometric, mint green-charcoal, amber-black textured, dark violet-silver, cream vintage retro latex, electric blue-white split. Isolated on a PURE TRANSPARENT PNG BACKGROUND (true alpha transparency), zero shadows, no checkerboard. Extreme top-left corner tiny removable black label: \"PACK: GLOVES_03\"."
+        },
+        {
+          "id": "GLOVES_04",
+          "grid": {
+            "columns": 5,
+            "rows": 2
+          },
+          "cells": [
+            "GLOVES_04_01",
+            "GLOVES_04_02",
+            "GLOVES_04_03",
+            "GLOVES_04_04",
+            "GLOVES_04_05",
+            "GLOVES_04_06",
+            "GLOVES_04_07",
+            "GLOVES_04_08",
+            "GLOVES_04_09",
+            "GLOVES_04_10"
+          ],
+          "prompt": "Same exact ultra-high quality 4K photorealistic modular goalkeeper gloves sprite sheet (NO hands, NO logos), 5x2 grid, wide spacing, identical anchor. Styles 31- 40: obsidian-neon pink, cobalt-yellow striped, slate-cyan minimalist, red-gold championship, teal-white strapless, maroon-silver pro, black-white zebra pattern, neon yellow-blue, grey- orange tactical, classic tan heritage foam. Isolated on a PURE TRANSPARENT PNG BACKGROUND (true alpha transparency), zero shadows, no checkerboard. Extreme top-left corner tiny removable black label: \"PACK: GLOVES_04\"."
+        },
+        {
+          "id": "GEAR_01",
+          "grid": {
+            "columns": 5,
+            "rows": 2
+          },
+          "cells": [
+            "GEAR_01_01",
+            "GEAR_01_02",
+            "GEAR_01_03",
+            "GEAR_01_04",
+            "GEAR_01_05",
+            "GEAR_01_06",
+            "GEAR_01_07",
+            "GEAR_01_08",
+            "GEAR_01_09",
+            "GEAR_01_10"
+          ],
+          "prompt": "Ultra-high quality 4K photorealistic 3D game character creator modular sprite sheet, ONLY isolated football captain armbands (hollow tubular band, NO arm, NO logos, NOT cartoon). Realistic elastic fabric texture with subtle Velcro strap. Strict 5x2 grid with wide spacing, strict front-facing orthographic view, identical scale anchor. Styles 1-10: classic yellow \"C\", bright red \"C\", pure white \"C\", solid black \"C\", rainbow equality band, neon green band, royal blue \"C\", gold metallic \"C\", orange captain band, navy-white striped \"C\". Isolated on a PURE TRANSPARENT PNG BACKGROUND (true alpha transparency), zero shadows, no checkerboard. Extreme top-left corner tiny removable black label: \"PACK: GEAR_01\"."
+        },
+        {
+          "id": "GEAR_02",
+          "grid": {
+            "columns": 5,
+            "rows": 2
+          },
+          "cells": [
+            "GEAR_02_01",
+            "GEAR_02_02",
+            "GEAR_02_03",
+            "GEAR_02_04",
+            "GEAR_02_05",
+            "GEAR_02_06",
+            "GEAR_02_07",
+            "GEAR_02_08",
+            "GEAR_02_09",
+            "GEAR_02_10"
+          ],
+          "prompt": "Same exact ultra-high quality 4K photorealistic modular sprite sheet, ONLY isolated athletic headbands and sweatbands (hollow circle/band, NO head, NO logos, realistic cotton-terry & silicone elastic textures), 5x2 grid, wide spacing, identical scale anchor. Styles 11-20: thin black elastic headband, thin white elastic, thick terrycloth white, thick terrycloth black, red athletic headband, navy ribbed headband, neon green sports band, gold subtle hair band, grey braided tie headband, burgundy sleek elastic. Isolated on a PURE TRANSPARENT PNG BACKGROUND (true alpha transparency), zero shadows, no checkerboard. Extreme top-left corner tiny removable black label: \"PACK: GEAR_02\"."
+        },
+        {
+          "id": "GEAR_03",
+          "grid": {
+            "columns": 5,
+            "rows": 2
+          },
+          "cells": [
+            "GEAR_03_01",
+            "GEAR_03_02",
+            "GEAR_03_03",
+            "GEAR_03_04",
+            "GEAR_03_05",
+            "GEAR_03_06",
+            "GEAR_03_07",
+            "GEAR_03_08",
+            "GEAR_03_09",
+            "GEAR_03_10"
+          ],
+          "prompt": "Same exact ultra-high quality 4K photorealistic modular sprite sheet, ONLY isolated pairs of athletic wristbands and taped wrists (hollow, NO arms, NO logos, realistic cotton terrycloth & white athletic tape), 5x2 grid, wide spacing, identical spacing anchor. Styles 21-30: white terrycloth wristbands, black terrycloth, red wristbands, navy blue wristbands, yellow wristbands, white athletic medical tape wrap, black kinesiology tape wrap, blue kinesiology tape, double-layer long white sleevelet, neon green wristbands. Isolated on a PURE TRANSPARENT PNG BACKGROUND (true alpha transparency), zero shadows, no checkerboard. Extreme top-left corner tiny removable black label: \"PACK: GEAR_03\"."
+        },
+        {
+          "id": "GEAR_04",
+          "grid": {
+            "columns": 5,
+            "rows": 2
+          },
+          "cells": [
+            "GEAR_04_01",
+            "GEAR_04_02",
+            "GEAR_04_03",
+            "GEAR_04_04",
+            "GEAR_04_05",
+            "GEAR_04_06",
+            "GEAR_04_07",
+            "GEAR_04_08",
+            "GEAR_04_09",
+            "GEAR_04_10"
+          ],
+          "prompt": "Same exact ultra-high quality 4K photorealistic modular sprite sheet, ONLY isolated athletic neck warmers (snoods) and compression sleeves (hollow, NO body, NO logos, realistic fleece & spandex textures), 5x2 grid, wide spacing, identical scale anchor. Styles 31- 40: black fleece snood, navy neck warmer, dark grey tactical snood, crimson cold-weather snood, white compression arm sleeve pair, black compression arm sleeve pair, red single sleeve, navy knee brace sleeve pair, black shin guard ankle strap pair, white ankle wrap tape pair. Isolated on a PURE TRANSPARENT PNG BACKGROUND (true alpha transparency), zero shadows, no checkerboard. Extreme top-left corner tiny removable black label: \"PACK: GEAR_04\"."
+        }
+      ]
+    },
+    {
+      "category": "character",
+      "sheets": [
+        {
+          "id": "SKIN_BASE_01",
+          "grid": {
+            "columns": 5,
+            "rows": 2
+          },
+          "cells": [
+            "SKIN_BASE_01_01",
+            "SKIN_BASE_01_02",
+            "SKIN_BASE_01_03",
+            "SKIN_BASE_01_04",
+            "SKIN_BASE_01_05",
+            "SKIN_BASE_01_06",
+            "SKIN_BASE_01_07",
+            "SKIN_BASE_01_08",
+            "SKIN_BASE_01_09",
+            "SKIN_BASE_01_10"
+          ],
+          "prompt": "Ultra-high quality 4K photorealistic 3D game character creator sprite sheet, realistic digital human football player render (NOT cartoon, NOT anime, NOT vector), natural realistic skin textures with subtle pores and soft even studio lighting. 10 distinct bald base heads arranged in a strict 5x2 grid with wide empty spacing between every head for easy auto-slicing. Strict symmetrical front-facing orthographic view. Skin tones 1-10: very fair porcelain to warm ivory. IDENTICAL head scale, neck thickness, and center anchor position for all 10 heads. No hair, no facial features (blank smooth realistic face template), NO ears (ears are separate layer). Isolated on a completely PURE TRANSPARENT PNG BACKGROUND (true alpha transparency) with ZERO background color, ZERO shadows, ZERO gradients, ZERO checkerboard patterns. Extreme top-left corner outside grid put tiny clean flat black text label: \"PACK: SKIN_BASE_01\"."
+        },
+        {
+          "id": "SKIN_BASE_02",
+          "grid": {
+            "columns": 5,
+            "rows": 2
+          },
+          "cells": [
+            "SKIN_BASE_02_01",
+            "SKIN_BASE_02_02",
+            "SKIN_BASE_02_03",
+            "SKIN_BASE_02_04",
+            "SKIN_BASE_02_05",
+            "SKIN_BASE_02_06",
+            "SKIN_BASE_02_07",
+            "SKIN_BASE_02_08",
+            "SKIN_BASE_02_09",
+            "SKIN_BASE_02_10"
+          ],
+          "prompt": "Same exact ultra-high quality 4K photorealistic 3D game character creator sprite sheet (NOT cartoon, realistic skin texture), 5x2 grid, wide margins, strict front-facing symmetrical orthographic view, identical head scale and neck anchor as SKIN_BASE_01. 10 bald blank base heads (NO ears, NO hair, NO features). Skin tones 11-20: light beige, golden tan, Mediterranean olive. Isolated on a PURE TRANSPARENT PNG BACKGROUND (true alpha transparency), zero background color, zero shadows, zero gradients, no checkerboard. Extreme top-left corner tiny removable black label: \"PACK: SKIN_BASE_02\"."
+        },
+        {
+          "id": "SKIN_BASE_03",
+          "grid": {
+            "columns": 5,
+            "rows": 2
+          },
+          "cells": [
+            "SKIN_BASE_03_01",
+            "SKIN_BASE_03_02",
+            "SKIN_BASE_03_03",
+            "SKIN_BASE_03_04",
+            "SKIN_BASE_03_05",
+            "SKIN_BASE_03_06",
+            "SKIN_BASE_03_07",
+            "SKIN_BASE_03_08",
+            "SKIN_BASE_03_09",
+            "SKIN_BASE_03_10"
+          ],
+          "prompt": "Same exact ultra-high quality 4K photorealistic 3D game character creator sprite sheet (NOT cartoon, realistic skin texture), 5x2 grid, wide margins, strict front-facing symmetrical orthographic view, identical head scale and neck anchor as SKIN_BASE_01. 10 bald blank base heads (NO ears, NO hair, NO features). Skin tones 21-30: warm bronze, caramel, sun-kissed amber. Isolated on a PURE TRANSPARENT PNG BACKGROUND (true alpha transparency), zero background color, zero shadows, zero gradients, no checkerboard. Extreme top-left corner tiny removable black label: \"PACK: SKIN_BASE_03\"."
+        },
+        {
+          "id": "SKIN_BASE_04",
+          "grid": {
+            "columns": 5,
+            "rows": 2
+          },
+          "cells": [
+            "SKIN_BASE_04_01",
+            "SKIN_BASE_04_02",
+            "SKIN_BASE_04_03",
+            "SKIN_BASE_04_04",
+            "SKIN_BASE_04_05",
+            "SKIN_BASE_04_06",
+            "SKIN_BASE_04_07",
+            "SKIN_BASE_04_08",
+            "SKIN_BASE_04_09",
+            "SKIN_BASE_04_10"
+          ],
+          "prompt": "Same exact ultra-high quality 4K photorealistic 3D game character creator sprite sheet (NOT cartoon, realistic skin texture), 5x2 grid, wide margins, strict front-facing symmetrical orthographic view, identical head scale and neck anchor as SKIN_BASE_01. 10 bald blank base heads (NO ears, NO hair, NO features). Skin tones 31-40: rich chestnut, deep espresso, warm ebony, cool dark mahogany. Isolated on a PURE TRANSPARENT PNG BACKGROUND (true alpha transparency), zero background color, zero shadows, zero gradients, no checkerboard. Extreme top-left corner tiny removable black label: \"PACK: SKIN_BASE_04\"."
+        },
+        {
+          "id": "HAIR_01",
+          "grid": {
+            "columns": 5,
+            "rows": 2
+          },
+          "cells": [
+            "HAIR_01_01",
+            "HAIR_01_02",
+            "HAIR_01_03",
+            "HAIR_01_04",
+            "HAIR_01_05",
+            "HAIR_01_06",
+            "HAIR_01_07",
+            "HAIR_01_08",
+            "HAIR_01_09",
+            "HAIR_01_10"
+          ],
+          "prompt": "Ultra-high quality 4K photorealistic 3D game character creator modular sprite sheet, ONLY hair pieces (NO head, NO face, hollow center where forehead sits). Realistic digital human hair strands and natural textures for football players (NOT cartoon, NOT anime), strict 5x2 grid with wide empty spacing for auto-slicing. Strict front-facing symmetrical orthographic view, IDENTICAL crown scale to fit standard base head. Hairstyles 1-10: buzz cut, classic crew cut, short fade, spiky textured, side part, slick back, pompadour, undercut, curly top fade, cropped afro. Dark neutral charcoal-black color (easy to tint in engine). Isolated on a PURE TRANSPARENT PNG BACKGROUND (true alpha transparency), ZERO background color, ZERO shadows, ZERO gradients, no checkerboard. Extreme top-left corner tiny removable black label: \"PACK: HAIR_01\"."
+        },
+        {
+          "id": "HAIR_02",
+          "grid": {
+            "columns": 5,
+            "rows": 2
+          },
+          "cells": [
+            "HAIR_02_01",
+            "HAIR_02_02",
+            "HAIR_02_03",
+            "HAIR_02_04",
+            "HAIR_02_05",
+            "HAIR_02_06",
+            "HAIR_02_07",
+            "HAIR_02_08",
+            "HAIR_02_09",
+            "HAIR_02_10"
+          ],
+          "prompt": "Same exact ultra-high quality 4K photorealistic modular hair sprite sheet (NO head, NO face, realistic hair strands), 5x2 grid, wide margins, strict front-facing view, identical scale to fit standard base head. Hairstyles 11-20: dreadlocks short, cornrows, braided topknot, man bun, medium wavy, surfer shag, curtain bangs, mullet modern, high top fade, mohawk subtle. Dark neutral charcoal-black color for tinting. Isolated on a PURE TRANSPARENT PNG BACKGROUND (true alpha transparency), zero background color, zero shadows, no checkerboard. Extreme top-left corner tiny removable black label: \"PACK: HAIR_02\"."
+        },
+        {
+          "id": "HAIR_03",
+          "grid": {
+            "columns": 5,
+            "rows": 2
+          },
+          "cells": [
+            "HAIR_03_01",
+            "HAIR_03_02",
+            "HAIR_03_03",
+            "HAIR_03_04",
+            "HAIR_03_05",
+            "HAIR_03_06",
+            "HAIR_03_07",
+            "HAIR_03_08",
+            "HAIR_03_09",
+            "HAIR_03_10"
+          ],
+          "prompt": "Same exact ultra-high quality 4K photorealistic modular hair sprite sheet (NO head, NO face, realistic hair strands), 5x2 grid, wide margins, strict front-facing view, identical scale to fit standard base head. Hairstyles 21-30: long dreadlocks, messy curls, faux hawk, Caesar cut, flat top, taper fade, swept fringe, textured quiff, shoulder-length straight, braided headband look. Dark neutral charcoal-black color for tinting. Isolated on a PURE TRANSPARENT PNG BACKGROUND (true alpha transparency), zero background color, zero shadows, no checkerboard. Extreme top-left corner tiny removable black label: \"PACK: HAIR_03\"."
+        },
+        {
+          "id": "HAIR_04",
+          "grid": {
+            "columns": 5,
+            "rows": 2
+          },
+          "cells": [
+            "HAIR_04_01",
+            "HAIR_04_02",
+            "HAIR_04_03",
+            "HAIR_04_04",
+            "HAIR_04_05",
+            "HAIR_04_06",
+            "HAIR_04_07",
+            "HAIR_04_08",
+            "HAIR_04_09",
+            "HAIR_04_10"
+          ],
+          "prompt": "Same exact ultra-high quality 4K photorealistic modular hair sprite sheet (NO head, NO face, realistic hair strands), 5x2 grid, wide margins, strict front-facing view, identical scale to fit standard base head. Hairstyles 31-40: receding hairline, balding crown, veteran short crop, afro puff, twist braids, spiky punk, wavy pompadour, shaggy bob, tight ringlets, slicked undercut fade. Dark neutral charcoal-black color for tinting. Isolated on a PURE TRANSPARENT PNG BACKGROUND (true alpha transparency), zero background color, zero shadows, no checkerboard. Extreme top-left corner tiny removable black label: \"PACK: HAIR_04\"."
+        },
+        {
+          "id": "FACE_SHAPE_01",
+          "grid": {
+            "columns": 5,
+            "rows": 2
+          },
+          "cells": [
+            "FACE_SHAPE_01_01",
+            "FACE_SHAPE_01_02",
+            "FACE_SHAPE_01_03",
+            "FACE_SHAPE_01_04",
+            "FACE_SHAPE_01_05",
+            "FACE_SHAPE_01_06",
+            "FACE_SHAPE_01_07",
+            "FACE_SHAPE_01_08",
+            "FACE_SHAPE_01_09",
+            "FACE_SHAPE_01_10"
+          ],
+          "prompt": "Ultra-high quality 4K photorealistic 3D game character creator sprite sheet, 10 distinct realistic human jawline and head contours (blank neutral light skin tone with natural skin texture, NO eyes, NO nose, NO mouth, NO ears, NO hair, NOT cartoon). Strict 5x2 grid, wide spacing for auto-slicing, strict front-facing orthographic view, identical upper skull anchor point so hair fits all. Face shapes 1-10: oval, round, square strong jaw, sharp diamond, inverted triangle, heart shape, oblong long, pear wide jaw, chiseled athletic, soft rounded. Isolated on a PURE TRANSPARENT PNG BACKGROUND (true alpha transparency), zero background color, zero shadows, no checkerboard. Extreme top-left corner tiny removable black label: \"PACK: FACE_SHAPE_01\"."
+        },
+        {
+          "id": "FACE_SHAPE_02",
+          "grid": {
+            "columns": 5,
+            "rows": 2
+          },
+          "cells": [
+            "FACE_SHAPE_02_01",
+            "FACE_SHAPE_02_02",
+            "FACE_SHAPE_02_03",
+            "FACE_SHAPE_02_04",
+            "FACE_SHAPE_02_05",
+            "FACE_SHAPE_02_06",
+            "FACE_SHAPE_02_07",
+            "FACE_SHAPE_02_08",
+            "FACE_SHAPE_02_09",
+            "FACE_SHAPE_02_10"
+          ],
+          "prompt": "Same exact ultra-high quality 4K photorealistic blank face shape sprite sheet (NO features, NO ears, natural skin texture), 5x2 grid, wide spacing, identical skull anchor point and scale. Face shapes 11-20: broad jaw veteran, narrow youthful, angular cheekbones, heavy chin, pointed chin, flat chin, rugged wide, slim elongated, trapezoidal, heroic sculpted. Isolated on a PURE TRANSPARENT PNG BACKGROUND (true alpha transparency), zero background color, zero shadows, no checkerboard. Extreme top-left corner tiny removable black label: \"PACK: FACE_SHAPE_02\"."
+        },
+        {
+          "id": "FACE_SHAPE_03",
+          "grid": {
+            "columns": 5,
+            "rows": 2
+          },
+          "cells": [
+            "FACE_SHAPE_03_01",
+            "FACE_SHAPE_03_02",
+            "FACE_SHAPE_03_03",
+            "FACE_SHAPE_03_04",
+            "FACE_SHAPE_03_05",
+            "FACE_SHAPE_03_06",
+            "FACE_SHAPE_03_07",
+            "FACE_SHAPE_03_08",
+            "FACE_SHAPE_03_09",
+            "FACE_SHAPE_03_10"
+          ],
+          "prompt": "Same exact ultra-high quality 4K photorealistic blank face shape sprite sheet (NO features, NO ears, natural skin texture), 5x2 grid, wide spacing, identical skull anchor point and scale as FACE_SHAPE_01. Face shapes 21-30: asymmetrical subtle tough, high forehead oval, low forehead broad, square wide chin, cleft chin silhouette, round athletic, lean gaunt, muscular neck base, youthful cheeks, sharp V-line. Isolated on a PURE TRANSPARENT PNG BACKGROUND (true alpha transparency), zero background color, zero shadows, no checkerboard. Extreme top-left corner tiny removable black label: \"PACK: FACE_SHAPE_03\"."
+        },
+        {
+          "id": "FACE_SHAPE_04",
+          "grid": {
+            "columns": 5,
+            "rows": 2
+          },
+          "cells": [
+            "FACE_SHAPE_04_01",
+            "FACE_SHAPE_04_02",
+            "FACE_SHAPE_04_03",
+            "FACE_SHAPE_04_04",
+            "FACE_SHAPE_04_05",
+            "FACE_SHAPE_04_06",
+            "FACE_SHAPE_04_07",
+            "FACE_SHAPE_04_08",
+            "FACE_SHAPE_04_09",
+            "FACE_SHAPE_04_10"
+          ],
+          "prompt": "Same exact ultra-high quality 4K photorealistic blank face shape sprite sheet (NO features, NO ears, natural skin texture), 5x2 grid, wide spacing, identical skull anchor point and scale as FACE_SHAPE_01. Face shapes 31-40: subtle heavy jaw, boxy jaw, delicate oval, wide cheekbones narrow chin, bulldog jaw, narrow temple broad jaw, tall crown narrow, compact round, rugged squared, balanced classic. Isolated on a PURE TRANSPARENT PNG BACKGROUND (true alpha transparency), zero background color, zero shadows, no checkerboard. Extreme top-left corner tiny removable black label: \"PACK: FACE_SHAPE_04\"."
+        },
+        {
+          "id": "NOSE_01",
+          "grid": {
+            "columns": 5,
+            "rows": 2
+          },
+          "cells": [
+            "NOSE_01_01",
+            "NOSE_01_02",
+            "NOSE_01_03",
+            "NOSE_01_04",
+            "NOSE_01_05",
+            "NOSE_01_06",
+            "NOSE_01_07",
+            "NOSE_01_08",
+            "NOSE_01_09",
+            "NOSE_01_10"
+          ],
+          "prompt": "Ultra-high quality 4K photorealistic 3D game character creator modular sprite sheet, ONLY isolated realistic human noses (NO face, NO eyes, NO skin rectangle box, NOT cartoon). Strict 5x2 grid with wide empty spacing for easy slicing. Strict front-facing orthographic view, natural skin texture and soft neutral shading suitable for blending on any skin tone. IDENTICAL center alignment anchor. Noses 1-10: small button, straight classic, wide flat, narrow sharp, subtle upturned, Roman arched, bulbous round, aquiline hawk, broad bridge, slender pointed. Isolated on a PURE TRANSPARENT PNG BACKGROUND (true alpha transparency), zero background color, zero shadows, no checkerboard. Extreme top-left corner tiny removable black label: \"PACK: NOSE_01\"."
+        },
+        {
+          "id": "NOSE_02",
+          "grid": {
+            "columns": 5,
+            "rows": 2
+          },
+          "cells": [
+            "NOSE_02_01",
+            "NOSE_02_02",
+            "NOSE_02_03",
+            "NOSE_02_04",
+            "NOSE_02_05",
+            "NOSE_02_06",
+            "NOSE_02_07",
+            "NOSE_02_08",
+            "NOSE_02_09",
+            "NOSE_02_10"
+          ],
+          "prompt": "Same exact ultra-high quality 4K photorealistic modular isolated noses sprite sheet (realistic texture, NOT cartoon), 5x2 grid, wide spacing, strict front-facing orthographic view, identical anchor scale. Noses 11-20: boxy tip, flared nostrils, pinched nostrils, broken crooked boxer, wide athletic, short stubby, long straight, curved downward, flat bridge, fleshy round. Isolated on a PURE TRANSPARENT PNG BACKGROUND (true alpha transparency), zero background color, zero shadows, no checkerboard. Extreme top-left corner tiny removable black label: \"PACK: NOSE_02\"."
+        },
+        {
+          "id": "NOSE_03",
+          "grid": {
+            "columns": 5,
+            "rows": 2
+          },
+          "cells": [
+            "NOSE_03_01",
+            "NOSE_03_02",
+            "NOSE_03_03",
+            "NOSE_03_04",
+            "NOSE_03_05",
+            "NOSE_03_06",
+            "NOSE_03_07",
+            "NOSE_03_08",
+            "NOSE_03_09",
+            "NOSE_03_10"
+          ],
+          "prompt": "Same exact ultra-high quality 4K photorealistic modular isolated noses sprite sheet (realistic texture, NOT cartoon), 5x2 grid, wide spacing, strict front-facing orthographic view, identical anchor scale. Noses 21-30: delicate narrow, thick bridge, prominent tip, concave bridge, square nostrils, asymmetrical subtle, sharp triangular, soft oval tip, wide base, high narrow bridge. Isolated on a PURE TRANSPARENT PNG BACKGROUND (true alpha transparency), zero background color, zero shadows, no checkerboard. Extreme top-left corner tiny removable black label: \"PACK: NOSE_03\"."
+        },
+        {
+          "id": "NOSE_04",
+          "grid": {
+            "columns": 5,
+            "rows": 2
+          },
+          "cells": [
+            "NOSE_04_01",
+            "NOSE_04_02",
+            "NOSE_04_03",
+            "NOSE_04_04",
+            "NOSE_04_05",
+            "NOSE_04_06",
+            "NOSE_04_07",
+            "NOSE_04_08",
+            "NOSE_04_09",
+            "NOSE_04_10"
+          ],
+          "prompt": "Same exact ultra-high quality 4K photorealistic modular isolated noses sprite sheet (realistic texture, NOT cartoon), 5x2 grid, wide spacing, strict front-facing orthographic view, identical anchor scale. Noses 31-40: sculpted heroic, rugged wide, minimal slim, long narrow, flared bold, rounded snub, sharp hooked, flat wide tip, smooth shaded classic, heavy veteran bridge. Isolated on a PURE TRANSPARENT PNG BACKGROUND (true alpha transparency), zero background color, zero shadows, no checkerboard. Extreme top-left corner tiny removable black label: \"PACK: NOSE_04\"."
+        },
+        {
+          "id": "EAR_01",
+          "grid": {
+            "columns": 5,
+            "rows": 2
+          },
+          "cells": [
+            "EAR_01_01",
+            "EAR_01_02",
+            "EAR_01_03",
+            "EAR_01_04",
+            "EAR_01_05",
+            "EAR_01_06",
+            "EAR_01_07",
+            "EAR_01_08",
+            "EAR_01_09",
+            "EAR_01_10"
+          ],
+          "prompt": "Ultra-high quality 4K photorealistic 3D game character creator modular sprite sheet, ONLY isolated pairs of realistic human ears (left and right ear positioned at exact standard head-width distance with empty transparent center between them, NOT cartoon). Strict 5x2 grid, wide spacing, strict front-facing orthographic view, natural skin texture. Ears 1-10: small neat, standard oval, large protruding, attached earlobe, detached earlobe, pointed top subtle, round compact, square outer rim, flat pinned back, wide cupped. Isolated on a PURE TRANSPARENT PNG BACKGROUND (true alpha transparency), zero background color, zero shadows, no checkerboard. Extreme top-left corner tiny removable black label: \"PACK: EAR_01\"."
+        },
+        {
+          "id": "EAR_02",
+          "grid": {
+            "columns": 5,
+            "rows": 2
+          },
+          "cells": [
+            "EAR_02_01",
+            "EAR_02_02",
+            "EAR_02_03",
+            "EAR_02_04",
+            "EAR_02_05",
+            "EAR_02_06",
+            "EAR_02_07",
+            "EAR_02_08",
+            "EAR_02_09",
+            "EAR_02_10"
+          ],
+          "prompt": "Same exact ultra-high quality 4K photorealistic modular isolated ear pairs sprite sheet (realistic texture), 5x2 grid, wide spacing, identical head-width separation anchor. Ears 11-20: cauliflower wrestler subtle, thick rim, thin delicate rim, notched edge, long elongated, tiny close-set, low-set pair, high-set pair, angled outward top, angled outward bottom. Isolated on a PURE TRANSPARENT PNG BACKGROUND (true alpha transparency), zero background color, zero shadows, no checkerboard. Extreme top-left corner tiny removable black label: \"PACK: EAR_02\"."
+        },
+        {
+          "id": "EAR_03",
+          "grid": {
+            "columns": 5,
+            "rows": 2
+          },
+          "cells": [
+            "EAR_03_01",
+            "EAR_03_02",
+            "EAR_03_03",
+            "EAR_03_04",
+            "EAR_03_05",
+            "EAR_03_06",
+            "EAR_03_07",
+            "EAR_03_08",
+            "EAR_03_09",
+            "EAR_03_10"
+          ],
+          "prompt": "Same exact ultra-high quality 4K photorealistic modular isolated ear pairs sprite sheet (realistic texture), 5x2 grid, wide spacing, identical head-width separation anchor. Ears 21-30: pierced single stud left, pierced both studs, small hoop earring left, small hoop both, diamond stud both, athletic taped subtle, narrow vertical, wide horizontal, scalloped rim, heavy lobe. Isolated on a PURE TRANSPARENT PNG BACKGROUND (true alpha transparency), zero background color, zero shadows, no checkerboard. Extreme top-left corner tiny removable black label: \"PACK: EAR_03\"."
+        },
+        {
+          "id": "EAR_04",
+          "grid": {
+            "columns": 5,
+            "rows": 2
+          },
+          "cells": [
+            "EAR_04_01",
+            "EAR_04_02",
+            "EAR_04_03",
+            "EAR_04_04",
+            "EAR_04_05",
+            "EAR_04_06",
+            "EAR_04_07",
+            "EAR_04_08",
+            "EAR_04_09",
+            "EAR_04_10"
+          ],
+          "prompt": "Same exact ultra-high quality 4K photorealistic modular isolated ear pairs sprite sheet (realistic texture), 5x2 grid, wide spacing, identical head-width separation anchor. Ears 31-40: sharp top curve, flat top curve, deeply detailed inner, subtle smooth inner, slightly asymmetric natural, broad rounded lobe, tiny tight lobe, bold flared pair, tucked tight pair, balanced classic pair. Isolated on a PURE TRANSPARENT PNG BACKGROUND (true alpha transparency), zero background color, zero shadows, no checkerboard. Extreme top-left corner tiny removable black label: \"PACK: EAR_04\"."
+        },
+        {
+          "id": "EXPR_01",
+          "grid": {
+            "columns": 5,
+            "rows": 2
+          },
+          "cells": [
+            "EXPR_01_01",
+            "EXPR_01_02",
+            "EXPR_01_03",
+            "EXPR_01_04",
+            "EXPR_01_05",
+            "EXPR_01_06",
+            "EXPR_01_07",
+            "EXPR_01_08",
+            "EXPR_01_09",
+            "EXPR_01_10"
+          ],
+          "prompt": "Ultra-high quality 4K photorealistic 3D game character creator modular sprite sheet, ONLY isolated pairs of realistic human eyes and eyebrows together (NO face contour, NO nose, NO mouth, NOT cartoon). Natural iris detail, pure white sclera preserved sharply against transparent background. Strict 5x2 grid, wide empty spacing, strict front-facing orthographic view, identical eye-spacing anchor. Expressions 1-10: calm focused, confident steady gaze, fierce determined, stern glare, serious veteran, alert wide-eyed, tired exhausted, squinting sunny, slight warm eyes, intense captain stare. Isolated on a PURE TRANSPARENT PNG BACKGROUND (true alpha transparency), zero background color, zero shadows, no checkerboard. Extreme top-left corner tiny removable black label: \"PACK: EXPR_01\"."
+        },
+        {
+          "id": "EXPR_02",
+          "grid": {
+            "columns": 5,
+            "rows": 2
+          },
+          "cells": [
+            "EXPR_02_01",
+            "EXPR_02_02",
+            "EXPR_02_03",
+            "EXPR_02_04",
+            "EXPR_02_05",
+            "EXPR_02_06",
+            "EXPR_02_07",
+            "EXPR_02_08",
+            "EXPR_02_09",
+            "EXPR_02_10"
+          ],
+          "prompt": "Same exact ultra-high quality 4K photorealistic modular eyes+eyebrows sprite sheet (realistic human eyes, NOT cartoon), 5x2 grid, wide spacing, identical eye-spacing anchor. Expressions 11-20: raised skeptical brow, arched aggressive brows, thick bushy flat brows, thin sharp brows, sad disappointed, shocked alert, sleepy hooded eyes, sharp hawk eyes, neutral bright eyes, cold analytical gaze. Isolated on a PURE TRANSPARENT PNG BACKGROUND (true alpha transparency), zero background color, zero shadows, no checkerboard. Extreme top-left corner tiny removable black label: \"PACK: EXPR_02\"."
+        },
+        {
+          "id": "EXPR_03",
+          "grid": {
+            "columns": 5,
+            "rows": 2
+          },
+          "cells": [
+            "EXPR_03_01",
+            "EXPR_03_02",
+            "EXPR_03_03",
+            "EXPR_03_04",
+            "EXPR_03_05",
+            "EXPR_03_06",
+            "EXPR_03_07",
+            "EXPR_03_08",
+            "EXPR_03_09",
+            "EXPR_03_10"
+          ],
+          "prompt": "Same exact ultra-high quality 4K photorealistic modular eyes+eyebrows sprite sheet (realistic human eyes, NOT cartoon), 5x2 grid, wide spacing, identical eye-spacing anchor. Expressions 21-30: cocky raised brow, furrowed stressed brow, scar through left brow, focused penalty kick stare, calm composed stare, frustrated tight glare, curious tilted brows, stoic emotionless, fierce battle glare, cool veteran eyes. Isolated on a PURE TRANSPARENT PNG BACKGROUND (true alpha transparency), zero background color, zero shadows, no checkerboard. Extreme top-left corner tiny removable black label: \"PACK: EXPR_03\"."
+        },
+        {
+          "id": "EXPR_04",
+          "grid": {
+            "columns": 5,
+            "rows": 2
+          },
+          "cells": [
+            "EXPR_04_01",
+            "EXPR_04_02",
+            "EXPR_04_03",
+            "EXPR_04_04",
+            "EXPR_04_05",
+            "EXPR_04_06",
+            "EXPR_04_07",
+            "EXPR_04_08",
+            "EXPR_04_09",
+            "EXPR_04_10"
+          ],
+          "prompt": "Same exact ultra-high quality 4K photorealistic modular eyes+eyebrows sprite sheet (realistic human eyes, NOT cartoon), 5x2 grid, wide spacing, identical eye-spacing anchor. Expressions 31-40: youthful alert eyes, wise narrow eyes, deep-set serious eyes, hooded calm eyes, arched athletic brows, split brow cut, bold unibrow subtle, worried upturned inner brows, sharp almond glare, classic neutral athlete. Isolated on a PURE TRANSPARENT PNG BACKGROUND (true alpha transparency), zero background color, zero shadows, no checkerboard. Extreme top-left corner tiny removable black label: \"PACK: EXPR_04\"."
+        },
+        {
+          "id": "MOUTH_01",
+          "grid": {
+            "columns": 5,
+            "rows": 2
+          },
+          "cells": [
+            "MOUTH_01_01",
+            "MOUTH_01_02",
+            "MOUTH_01_03",
+            "MOUTH_01_04",
+            "MOUTH_01_05",
+            "MOUTH_01_06",
+            "MOUTH_01_07",
+            "MOUTH_01_08",
+            "MOUTH_01_09",
+            "MOUTH_01_10"
+          ],
+          "prompt": "Ultra-high quality 4K photorealistic 3D game character creator modular sprite sheet, ONLY isolated realistic human mouths and lips (NO face, NO nose, NO chin, NOT cartoon). Natural lip texture, subtle neutral shading. Strict 5x2 grid, wide empty spacing, strict front-facing orthographic view, identical center anchor scale. Mouths 1-10 (minimal smiles, mostly serious/neutral): neutral closed relaxed, thin stern line, full lips relaxed, subtle half-smirk, slight calm closed smile, firm composed line, focused slightly parted, gritted teeth intense, frowning disappointed, pursed lips concentrated. Isolated on a PURE TRANSPARENT PNG BACKGROUND (true alpha transparency), zero background color, zero shadows, no checkerboard. Extreme top-left corner tiny removable black label: \"PACK: MOUTH_01\"."
+        },
+        {
+          "id": "MOUTH_02",
+          "grid": {
+            "columns": 5,
+            "rows": 2
+          },
+          "cells": [
+            "MOUTH_02_01",
+            "MOUTH_02_02",
+            "MOUTH_02_03",
+            "MOUTH_02_04",
+            "MOUTH_02_05",
+            "MOUTH_02_06",
+            "MOUTH_02_07",
+            "MOUTH_02_08",
+            "MOUTH_02_09",
+            "MOUTH_02_10"
+          ],
+          "prompt": "Same exact ultra-high quality 4K photorealistic modular isolated mouths/lips sprite sheet (realistic texture, minimal smiles), 5x2 grid, wide spacing, identical anchor scale. Mouths 11-20: snarling aggressive, slight open panting breath, pressed tight focused, chewing lip tense, lopsided skeptical smirk, stern closed mouth, tight pressed angry, downturned grumpy, slight parted neutral, firm angled line. Isolated on a PURE TRANSPARENT PNG BACKGROUND (true alpha transparency), zero background color, zero shadows, no checkerboard. Extreme top-left corner tiny removable black label: \"PACK: MOUTH_02\"."
+        },
+        {
+          "id": "MOUTH_03",
+          "grid": {
+            "columns": 5,
+            "rows": 2
+          },
+          "cells": [
+            "MOUTH_03_01",
+            "MOUTH_03_02",
+            "MOUTH_03_03",
+            "MOUTH_03_04",
+            "MOUTH_03_05",
+            "MOUTH_03_06",
+            "MOUTH_03_07",
+            "MOUTH_03_08",
+            "MOUTH_03_09",
+            "MOUTH_03_10"
+          ],
+          "prompt": "Same exact ultra-high quality 4K photorealistic modular isolated mouths/lips sprite sheet (realistic texture, minimal smiles), 5x2 grid, wide spacing, identical anchor scale. Mouths 21-30: thick bottom lip neutral, thin upper lip stern, cupid bow defined closed, wide athletic neutral, narrow small closed, clenched jaw firm, serious open shout, calm slight upturned, tired parted lips, subtle natural smirk. Isolated on a PURE TRANSPARENT PNG BACKGROUND (true alpha transparency), zero background color, zero shadows, no checkerboard. Extreme top-left corner tiny removable black label: \"PACK: MOUTH_03\"."
+        },
+        {
+          "id": "MOUTH_04",
+          "grid": {
+            "columns": 5,
+            "rows": 2
+          },
+          "cells": [
+            "MOUTH_04_01",
+            "MOUTH_04_02",
+            "MOUTH_04_03",
+            "MOUTH_04_04",
+            "MOUTH_04_05",
+            "MOUTH_04_06",
+            "MOUTH_04_07",
+            "MOUTH_04_08",
+            "MOUTH_04_09",
+            "MOUTH_04_10"
+          ],
+          "prompt": "Same exact ultra-high quality 4K photorealistic modular isolated mouths/lips sprite sheet (realistic texture, minimal smiles), 5x2 grid, wide spacing, identical anchor scale. Mouths 31-40: flat stoic line, crooked tough smirk, firm determined lips, biting lower lip tense, gasping shocked, blowing air exhausted, triumphant yell, classic balanced neutral, strong shaded lips, relaxed half-open. Isolated on a PURE TRANSPARENT PNG BACKGROUND (true alpha transparency), zero background color, zero shadows, no checkerboard. Extreme top- left corner tiny removable black label: \"PACK: MOUTH_04\"."
+        },
+        {
+          "id": "BEARD_01",
+          "grid": {
+            "columns": 5,
+            "rows": 2
+          },
+          "cells": [
+            "BEARD_01_01",
+            "BEARD_01_02",
+            "BEARD_01_03",
+            "BEARD_01_04",
+            "BEARD_01_05",
+            "BEARD_01_06",
+            "BEARD_01_07",
+            "BEARD_01_08",
+            "BEARD_01_09",
+            "BEARD_01_10"
+          ],
+          "prompt": "Ultra-high quality 4K photorealistic 3D game character creator modular sprite sheet, ONLY isolated realistic facial hair/beards/mustaches with fine natural hair strands (NO face, NO mouth, NO skin, NOT cartoon). Strict 5x2 grid, wide empty spacing for auto- slicing, strict front-facing orthographic view, identical jaw anchor scale. Dark neutral charcoal-black color (easy to tint in engine). Beards 1-10: light stubble, heavy 5 o'clock shadow, classic full trimmed beard, thick rugged lumberjack beard, short boxed beard, chin strap thin, chin strap thick, goatee classic, anchor beard, Van Dyke beard. Isolated on a PURE TRANSPARENT PNG BACKGROUND (true alpha transparency), zero background color, zero shadows, no checkerboard. Extreme top-left corner tiny removable black label: \"PACK: BEARD_01\"."
+        },
+        {
+          "id": "BEARD_02",
+          "grid": {
+            "columns": 5,
+            "rows": 2
+          },
+          "cells": [
+            "BEARD_02_01",
+            "BEARD_02_02",
+            "BEARD_02_03",
+            "BEARD_02_04",
+            "BEARD_02_05",
+            "BEARD_02_06",
+            "BEARD_02_07",
+            "BEARD_02_08",
+            "BEARD_02_09",
+            "BEARD_02_10"
+          ],
+          "prompt": "Same exact ultra-high quality 4K photorealistic modular facial hair sprite sheet (NO face, NO mouth, natural hair strands), 5x2 grid, wide spacing, identical jaw anchor scale. Beards 11-20: handlebar mustache, classic chevron mustache, thin pencil mustache, horseshoe biker mustache, soul patch minimal, chin curtain, Balbo beard, Verdi beard, Garibaldi full round, ducktail sculpted. Isolated on a PURE TRANSPARENT PNG BACKGROUND (true alpha transparency), zero background color, zero shadows, no checkerboard. Extreme top-left corner tiny removable black label: \"PACK: BEARD_02\"."
+        },
+        {
+          "id": "BEARD_03",
+          "grid": {
+            "columns": 5,
+            "rows": 2
+          },
+          "cells": [
+            "BEARD_03_01",
+            "BEARD_03_02",
+            "BEARD_03_03",
+            "BEARD_03_04",
+            "BEARD_03_05",
+            "BEARD_03_06",
+            "BEARD_03_07",
+            "BEARD_03_08",
+            "BEARD_03_09",
+            "BEARD_03_10"
+          ],
+          "prompt": "Same exact ultra-high quality 4K photorealistic modular facial hair sprite sheet (NO face, NO mouth, natural hair strands), 5x2 grid, wide spacing, identical jaw anchor scale. Beards 21-30: mutton chops subtle, sideburns long thick, patchy youthful stubble, trimmed designer stubble, pointed goatee sharp, rounded chin beard, braided viking beard short, mustache + light stubble, corporate neat beard, rugged veteran stubble. Isolated on a PURE TRANSPARENT PNG BACKGROUND (true alpha transparency), zero background color, zero shadows, no checkerboard. Extreme top-left corner tiny removable black label: \"PACK: BEARD_03\"."
+        },
+        {
+          "id": "BEARD_04",
+          "grid": {
+            "columns": 5,
+            "rows": 2
+          },
+          "cells": [
+            "BEARD_04_01",
+            "BEARD_04_02",
+            "BEARD_04_03",
+            "BEARD_04_04",
+            "BEARD_04_05",
+            "BEARD_04_06",
+            "BEARD_04_07",
+            "BEARD_04_08",
+            "BEARD_04_09",
+            "BEARD_04_10"
+          ],
+          "prompt": "Same exact ultra-high quality 4K photorealistic modular facial hair sprite sheet (NO face, NO mouth, natural hair strands), 5x2 grid, wide spacing, identical jaw anchor scale. Beards 31-40: wide bushy mustache, Walrus mustache, sharp geometric beard, faded cheek beard, hollow-cheek sculpted beard, chin tuft small, asymmetric tough stubble, thick jaw line shadow, full athletic trimmed, clean minimal soul patch. Isolated on a PURE TRANSPARENT PNG BACKGROUND (true alpha transparency), zero background color, zero shadows, no checkerboard. Extreme top-left corner tiny removable black label: \"PACK: BEARD_04\"."
+        }
+      ]
+    },
+    {
+      "category": "card",
+      "sheets": [
+        {
+          "id": "CARD_FRAME_01",
+          "grid": {
+            "columns": 5,
+            "rows": 2
+          },
+          "cells": [
+            "CARD_FRAME_01_01",
+            "CARD_FRAME_01_02",
+            "CARD_FRAME_01_03",
+            "CARD_FRAME_01_04",
+            "CARD_FRAME_01_05",
+            "CARD_FRAME_01_06",
+            "CARD_FRAME_01_07",
+            "CARD_FRAME_01_08",
+            "CARD_FRAME_01_09",
+            "CARD_FRAME_01_10"
+          ],
+          "prompt": "Ultra-high quality 4K photorealistic 3D game UI sprite sheet, FIFA/EA FC Ultimate Team inspired football player card frames (HOLLOW EMPTY CENTER cutout for player portrait, NO text, NO numbers, NO player inside). Realistic brushed metallic, beveled borders, subtle engraved patterns. Strict 5x2 grid with wide empty spacing for auto-slicing, strict front-facing orthographic view, identical shield aspect ratio (portrait 3:4). Frames 1- 10: Bronze Common matte copper, Bronze Rare shiny beveled, Silver Common brushed steel, Silver Rare metallic chrome, Gold Common satin gold, Gold Rare glossy sculpted gold, Classic Shield Emerald trim, Classic Shield Navy trim, Classic Shield Crimson trim, Clean Modern Minimalist white-gold. Isolated on a PURE TRANSPARENT PNG BACKGROUND (true alpha transparency), zero shadows outside frame, no checkerboard. Extreme top-left corner tiny removable black label: \"PACK: CARD_FRAME_01\"."
+        },
+        {
+          "id": "CARD_FRAME_02",
+          "grid": {
+            "columns": 5,
+            "rows": 2
+          },
+          "cells": [
+            "CARD_FRAME_02_01",
+            "CARD_FRAME_02_02",
+            "CARD_FRAME_02_03",
+            "CARD_FRAME_02_04",
+            "CARD_FRAME_02_05",
+            "CARD_FRAME_02_06",
+            "CARD_FRAME_02_07",
+            "CARD_FRAME_02_08",
+            "CARD_FRAME_02_09",
+            "CARD_FRAME_02_10"
+          ],
+          "prompt": "Same exact ultra-high quality 4K photorealistic FUT-style player card frames sprite sheet (HOLLOW EMPTY CENTER, NO text, NO numbers, NO player), 5x2 grid, wide spacing, identical shield ratio. Frames 11-20 (Special Event Editions): Team of the Week dark obsidian-gold, Team of the Season electric blue-gold metallic, Icon Legend marble white-gold carved, Hero comic-realistic bold red-blue bevel, Champions League midnight starry blue-silver, Europa League burnt orange-black metal, Flashback retro bronze-cream border, Player of the Month crimson-neon violet, Future Stars dark indigo-magenta glow border, Winter Wildcard frosted ice blue crystal bevel. Isolated on a PURE TRANSPARENT PNG BACKGROUND (true alpha transparency), zero shadows, no checkerboard. Extreme top-left corner tiny removable black label: \"PACK: CARD_FRAME_02\"."
+        },
+        {
+          "id": "CARD_FRAME_03",
+          "grid": {
+            "columns": 5,
+            "rows": 2
+          },
+          "cells": [
+            "CARD_FRAME_03_01",
+            "CARD_FRAME_03_02",
+            "CARD_FRAME_03_03",
+            "CARD_FRAME_03_04",
+            "CARD_FRAME_03_05",
+            "CARD_FRAME_03_06",
+            "CARD_FRAME_03_07",
+            "CARD_FRAME_03_08",
+            "CARD_FRAME_03_09",
+            "CARD_FRAME_03_10"
+          ],
+          "prompt": "Same exact ultra-high quality 4K photorealistic FUT-style player card frames sprite sheet (HOLLOW EMPTY CENTER, NO text, NO numbers), 5x2 grid, wide spacing, identical shield ratio. Frames 21-30: Radioactive neon toxic green-black, Centennial vintage leather-brass, Dragon Fire molten red-orange ember rim, Royal Crown deep purple-gold velvet bevel, Cyberpunk carbon fiber-cyan LED edge, Desert Mirage sand gold-bronze, Arctic Frost shattered ice silver, Emerald Viper metallic green scale edge, Titanium Stealth dark gunmetal- red, Platinum Diamond faceted crystal white. Isolated on a PURE TRANSPARENT PNG BACKGROUND (true alpha transparency), zero shadows, no checkerboard. Extreme top-left corner tiny removable black label: \"PACK: CARD_FRAME_03\"."
+        },
+        {
+          "id": "CARD_FRAME_04",
+          "grid": {
+            "columns": 5,
+            "rows": 2
+          },
+          "cells": [
+            "CARD_FRAME_04_01",
+            "CARD_FRAME_04_02",
+            "CARD_FRAME_04_03",
+            "CARD_FRAME_04_04",
+            "CARD_FRAME_04_05",
+            "CARD_FRAME_04_06",
+            "CARD_FRAME_04_07",
+            "CARD_FRAME_04_08",
+            "CARD_FRAME_04_09",
+            "CARD_FRAME_04_10"
+          ],
+          "prompt": "Same exact ultra-high quality 4K photorealistic FUT-style player card frames sprite sheet (HOLLOW EMPTY CENTER, NO text, NO numbers), 5x2 grid, wide spacing, identical shield ratio. Frames 31-40: Galactic Nebula dark violet-cyan rim, Sunburst Golden amber bevel, Shadow Assassin matte black-purple edge, Oceanic Wave teal-aqua glass rim, Championship Trophy brushed solid gold, Ruby Gem translucent red bevel, Sapphire Gem translucent blue bevel, Amethyst Gem purple beveled, Onyx Matte minimalist black-silver, Heritage Classic carved oak-gold. Isolated on a PURE TRANSPARENT PNG BACKGROUND (true alpha transparency), zero shadows, no checkerboard. Extreme top-left corner tiny removable black label: \"PACK: CARD_FRAME_04\"."
+        },
+        {
+          "id": "CARD_BG_01",
+          "grid": {
+            "columns": 5,
+            "rows": 2
+          },
+          "cells": [
+            "CARD_BG_01_01",
+            "CARD_BG_01_02",
+            "CARD_BG_01_03",
+            "CARD_BG_01_04",
+            "CARD_BG_01_05",
+            "CARD_BG_01_06",
+            "CARD_BG_01_07",
+            "CARD_BG_01_08",
+            "CARD_BG_01_09",
+            "CARD_BG_01_10"
+          ],
+          "prompt": "Ultra-high quality 4K photorealistic 3D game UI sprite sheet, football player card interior backgrounds (NO frame border, NO player, NO text). Dramatic studio lighting, volumetric fog, abstract energy rays matching FIFA Ultimate Team pack opening aesthetics. Strict 5x2 grid with wide empty spacing, identical vertical 3:4 portrait aspect ratio. Backdrops 1-10: warm bronze radial mist, brushed silver light beams, rich golden stadium glow, dark obsidian gold sparks, royal blue champions starburst, deep crimson energy smoke, emerald green pitch flare, white marble heavenly gold rays, electric cyan digital grid, sunset orange atmospheric haze. Isolated on a PURE TRANSPARENT PNG BACKGROUND (true alpha transparency) outside each rectangular card panel. Extreme top-left corner tiny removable black label: \"PACK: CARD_BG_01\"."
+        },
+        {
+          "id": "CARD_BG_02",
+          "grid": {
+            "columns": 5,
+            "rows": 2
+          },
+          "cells": [
+            "CARD_BG_02_01",
+            "CARD_BG_02_02",
+            "CARD_BG_02_03",
+            "CARD_BG_02_04",
+            "CARD_BG_02_05",
+            "CARD_BG_02_06",
+            "CARD_BG_02_07",
+            "CARD_BG_02_08",
+            "CARD_BG_02_09",
+            "CARD_BG_02_10"
+          ],
+          "prompt": "Same exact ultra-high quality 4K photorealistic FUT card interior backgrounds sprite sheet (NO frame, NO player, NO text), 5x2 grid, wide spacing, identical 3:4 portrait ratio. Backdrops 11-20: icy blue blizzard crystal mist, toxic neon green laser streaks, dark purple nebula clouds, molten lava ember storm, brushed titanium geometric depth, rainbow holographic prism flare, midnight starry sky bokeh, vintage sepia stadium dust, magenta-indigo neon horizon, turquoise ocean light rays. Pure transparent outer spacing. Extreme top-left corner tiny removable black label: \"PACK: CARD_BG_02\"."
+        },
+        {
+          "id": "CARD_BG_03",
+          "grid": {
+            "columns": 5,
+            "rows": 2
+          },
+          "cells": [
+            "CARD_BG_03_01",
+            "CARD_BG_03_02",
+            "CARD_BG_03_03",
+            "CARD_BG_03_04",
+            "CARD_BG_03_05",
+            "CARD_BG_03_06",
+            "CARD_BG_03_07",
+            "CARD_BG_03_08",
+            "CARD_BG_03_09",
+            "CARD_BG_03_10"
+          ],
+          "prompt": "Same exact ultra-high quality 4K photorealistic FUT card interior backgrounds sprite sheet (NO frame, NO player, NO text), 5x2 grid, wide spacing, identical 3:4 portrait ratio. Backdrops 21-30: golden confetti explosion, red flare smoke tunnel, blue-gold diagonal light shafts, dark carbon hexagonal glow, silver chrome liquid ripples, amethyst crystal cave glow, desert sandstorm golden beam, forest dark emerald rays, monochrome spotlight mist, scarlet velvet radial glow. Pure transparent outer spacing. Extreme top-left corner tiny removable black label: \"PACK: CARD_BG_03\"."
+        },
+        {
+          "id": "CARD_BG_04",
+          "grid": {
+            "columns": 5,
+            "rows": 2
+          },
+          "cells": [
+            "CARD_BG_04_01",
+            "CARD_BG_04_02",
+            "CARD_BG_04_03",
+            "CARD_BG_04_04",
+            "CARD_BG_04_05",
+            "CARD_BG_04_06",
+            "CARD_BG_04_07",
+            "CARD_BG_04_08",
+            "CARD_BG_04_09",
+            "CARD_BG_04_10"
+          ],
+          "prompt": "Same exact ultra-high quality 4K photorealistic FUT card interior backgrounds sprite sheet (NO frame, NO player, NO text), 5x2 grid, wide spacing, identical 3:4 portrait ratio. Backdrops 31-40: electric lightning storm blue, pink-gold sunrise beams, matte charcoal dramatic rim light, deep teal underwater caustic glow, fiery orange diagonal flares, platinum diamond sparkle burst, night stadium crowd bokeh blur, bronze antique radial texture, cobalt blue laser grid, pure white radiant aura. Pure transparent outer spacing. Extreme top- left corner tiny removable black label: \"PACK: CARD_BG_04\"."
+        },
+        {
+          "id": "CARD_VFX_01",
+          "grid": {
+            "columns": 5,
+            "rows": 2
+          },
+          "cells": [
+            "CARD_VFX_01_01",
+            "CARD_VFX_01_02",
+            "CARD_VFX_01_03",
+            "CARD_VFX_01_04",
+            "CARD_VFX_01_05",
+            "CARD_VFX_01_06",
+            "CARD_VFX_01_07",
+            "CARD_VFX_01_08",
+            "CARD_VFX_01_09",
+            "CARD_VFX_01_10"
+          ],
+          "prompt": "Ultra-high quality 4K photorealistic game UI VFX overlay sprite sheet, glowing energy effects and lens flares designed to sit on top of football player cards during pack opening. Strict 5x2 grid, wide spacing. VFX 1-10: golden flare sweep, blue electric lightning crackle, white star burst glitter, red fiery ember swirl, cyan holographic shine diagonal, emerald energy ring pulse, silver metallic glint cross, purple mystical smoke wisps, rainbow prismatic lens flare, bronze subtle dust sparkles. Isolated on a PURE TRANSPARENT PNG BACKGROUND (true alpha transparency), zero checkerboard. Extreme top-left corner tiny removable black label: \"PACK: CARD_VFX_01\"."
+        },
+        {
+          "id": "CARD_VFX_02",
+          "grid": {
+            "columns": 5,
+            "rows": 2
+          },
+          "cells": [
+            "CARD_VFX_02_01",
+            "CARD_VFX_02_02",
+            "CARD_VFX_02_03",
+            "CARD_VFX_02_04",
+            "CARD_VFX_02_05",
+            "CARD_VFX_02_06",
+            "CARD_VFX_02_07",
+            "CARD_VFX_02_08",
+            "CARD_VFX_02_09",
+            "CARD_VFX_02_10"
+          ],
+          "prompt": "Same exact ultra-high quality 4K photorealistic card VFX overlay sprite sheet, 5x2 grid, wide spacing. VFX 11-20: icy frost shards scatter, neon green shockwave arc, golden confetti shower, crimson laser flare line, dark shadow aura edges, bright white divine halo ray, metallic foil sheen stripe, amber glowing floating particles, diamond shimmer bokeh, electric plasma rim sparks. Isolated on a PURE TRANSPARENT PNG BACKGROUND (true alpha transparency), zero checkerboard. Extreme top-left corner tiny removable black label: \"PACK: CARD_VFX_02\"."
+        },
+        {
+          "id": "STADIUM_BG_01",
+          "grid": {
+            "columns": 5,
+            "rows": 2
+          },
+          "cells": [
+            "STADIUM_BG_01_01",
+            "STADIUM_BG_01_02",
+            "STADIUM_BG_01_03",
+            "STADIUM_BG_01_04",
+            "STADIUM_BG_01_05",
+            "STADIUM_BG_01_06",
+            "STADIUM_BG_01_07",
+            "STADIUM_BG_01_08",
+            "STADIUM_BG_01_09",
+            "STADIUM_BG_01_10"
+          ],
+          "prompt": "Ultra-high quality 4K photorealistic 3D game environment sprite sheet, dramatic empty football stadium backgrounds and player walkout tunnels for pack opening reveal screens (NO players, NO text). Strict 5x2 grid, wide spacing. Scenes 1-10: night stadium packed crowd bokeh floodlights, misty green pitch from low angle, glowing LED players tunnel, fireworks bursting over stadium roof, golden sunset stadium arch, rainy night stadium spotlights, futuristic neon arena interior, classic historic brick tunnel exit, foggy winter pitch floodlights, champions stage podium lights. Isolated on pure transparent outer margins. Extreme top-left corner tiny removable black label: \"PACK: STADIUM_BG_01\"."
+        },
+        {
+          "id": "STADIUM_BG_02",
+          "grid": {
+            "columns": 5,
+            "rows": 2
+          },
+          "cells": [
+            "STADIUM_BG_02_01",
+            "STADIUM_BG_02_02",
+            "STADIUM_BG_02_03",
+            "STADIUM_BG_02_04",
+            "STADIUM_BG_02_05",
+            "STADIUM_BG_02_06",
+            "STADIUM_BG_02_07",
+            "STADIUM_BG_02_08",
+            "STADIUM_BG_02_09",
+            "STADIUM_BG_02_10"
+          ],
+          "prompt": "Same exact ultra-high quality 4K photorealistic stadium walkout backgrounds sprite sheet (NO players, NO text), 5x2 grid, wide spacing. Scenes 11-20: red flare smoke in stadium stands, blue laser light show arena, VIP glass box overlooking pitch, dramatic trophy room stage, snowy pitch under night lights, rooftop urban street football cage night, coastal stadium overlooking sunset ocean, desert modern dome stadium interior, confetti cannon celebration floor, dark dramatic locker room spotlight. Isolated on pure transparent outer margins. Extreme top-left corner tiny removable black label: \"PACK: STADIUM_BG_02\"."
+        },
+        {
+          "id": "PLAYER_BUST_01",
+          "grid": {
+            "columns": 5,
+            "rows": 2
+          },
+          "cells": [
+            "PLAYER_BUST_01_01",
+            "PLAYER_BUST_01_02",
+            "PLAYER_BUST_01_03",
+            "PLAYER_BUST_01_04",
+            "PLAYER_BUST_01_05",
+            "PLAYER_BUST_01_06",
+            "PLAYER_BUST_01_07",
+            "PLAYER_BUST_01_08",
+            "PLAYER_BUST_01_09",
+            "PLAYER_BUST_01_10"
+          ],
+          "prompt": "Ultra-high quality 4K photorealistic 3D game character sprite sheet, diverse realistic football players (HEAD TO WAIST dynamic bust portraits) wearing clean unbranded jerseys (NO logos, NO text, NO card frames). Dramatic studio rim lighting matching FIFA Ultimate Team dynamic renders, serious/focused/determined athletic expressions (minimal smiles). Strict 5x2 grid with wide spacing, identical waist-up framing. Poses 1-10: arms crossed confident, looking over shoulder intense, fist pump celebration, pointing to sky focused, adjusting captain armband, hands on hips stern, subtle nod determined, roaring battle cry, wiping sweat focused, leaning forward ready. Isolated on a PURE TRANSPARENT PNG BACKGROUND (true alpha transparency), zero shadows, no checkerboard. Extreme top-left corner tiny removable black label: \"PACK: PLAYER_BUST_01\"."
+        },
+        {
+          "id": "PLAYER_BUST_02",
+          "grid": {
+            "columns": 5,
+            "rows": 2
+          },
+          "cells": [
+            "PLAYER_BUST_02_01",
+            "PLAYER_BUST_02_02",
+            "PLAYER_BUST_02_03",
+            "PLAYER_BUST_02_04",
+            "PLAYER_BUST_02_05",
+            "PLAYER_BUST_02_06",
+            "PLAYER_BUST_02_07",
+            "PLAYER_BUST_02_08",
+            "PLAYER_BUST_02_09",
+            "PLAYER_BUST_02_10"
+          ],
+          "prompt": "Same exact ultra-high quality 4K photorealistic diverse football player bust portraits sprite sheet (HEAD TO WAIST, NO logos, NO card frames), 5x2 grid, wide spacing. Poses 11-20: clapping hands motivating, finger to lips hush gesture, holding match ball under arm, goalkeeper adjusting gloves intense, shouting tactical instructions, double arms raised triumph, chest thump pride, serious side profile gaze, collar tug confident, focused eyes downward. Isolated on a PURE TRANSPARENT PNG BACKGROUND (true alpha transparency), zero shadows, no checkerboard. Extreme top-left corner tiny removable black label: \"PACK: PLAYER_BUST_02\"."
+        },
+        {
+          "id": "PLAYER_BUST_03",
+          "grid": {
+            "columns": 5,
+            "rows": 2
+          },
+          "cells": [
+            "PLAYER_BUST_03_01",
+            "PLAYER_BUST_03_02",
+            "PLAYER_BUST_03_03",
+            "PLAYER_BUST_03_04",
+            "PLAYER_BUST_03_05",
+            "PLAYER_BUST_03_06",
+            "PLAYER_BUST_03_07",
+            "PLAYER_BUST_03_08",
+            "PLAYER_BUST_03_09",
+            "PLAYER_BUST_03_10"
+          ],
+          "prompt": "Same exact ultra-high quality 4K photorealistic diverse football player bust portraits sprite sheet (HEAD TO WAIST, NO logos, NO card frames), 5x2 grid, wide spacing. Poses 21-30: veteran calm stare, young rising star intense, sliding knee celebration top half, waving to crowd serious, pulling jersey slightly, arms wide open dominant, clenched jaw glare, sharp forward glance, goalkeeper ready stance bust, looking up determined. Isolated on a PURE TRANSPARENT PNG BACKGROUND (true alpha transparency), zero shadows, no checkerboard. Extreme top-left corner tiny removable black label: \"PACK: PLAYER_BUST_03\"."
+        },
+        {
+          "id": "PLAYER_BUST_04",
+          "grid": {
+            "columns": 5,
+            "rows": 2
+          },
+          "cells": [
+            "PLAYER_BUST_04_01",
+            "PLAYER_BUST_04_02",
+            "PLAYER_BUST_04_03",
+            "PLAYER_BUST_04_04",
+            "PLAYER_BUST_04_05",
+            "PLAYER_BUST_04_06",
+            "PLAYER_BUST_04_07",
+            "PLAYER_BUST_04_08",
+            "PLAYER_BUST_04_09",
+            "PLAYER_BUST_04_10"
+          ],
+          "prompt": "Same exact ultra-high quality 4K photorealistic diverse football player bust portraits sprite sheet (HEAD TO WAIST, NO logos, NO card frames), 5x2 grid, wide spacing. Poses 31-40: hands behind back composed, subtle smirk crossed arms, pointing forward leader, adjusting hair calm, deep breath focus, dramatic back-lit silhouette bust, holding trophy replica outline, intense derby glare, athletic warm-up stretch bust, classic neutral passport bust. Isolated on a PURE TRANSPARENT PNG BACKGROUND (true alpha transparency), zero shadows, no checkerboard. Extreme top-left corner tiny removable black label: \"PACK: PLAYER_BUST_04\"."
+        },
+        {
+          "id": "CARD_UI_01",
+          "grid": {
+            "columns": 5,
+            "rows": 2
+          },
+          "cells": [
+            "CARD_UI_01_01",
+            "CARD_UI_01_02",
+            "CARD_UI_01_03",
+            "CARD_UI_01_04",
+            "CARD_UI_01_05",
+            "CARD_UI_01_06",
+            "CARD_UI_01_07",
+            "CARD_UI_01_08",
+            "CARD_UI_01_09",
+            "CARD_UI_01_10"
+          ],
+          "prompt": "Ultra-high quality 4K photorealistic 3D game UI sprite sheet, metallic stat boxes, rating shield plates, horizontal dividers and name banners for football player cards (NO text, NO numbers). Strict 5x2 grid with wide spacing. Elements 1-10: gold beveled rating shield, silver metallic rating badge, bronze copper rating badge, dark obsidian name ribbon, gold trim horizontal divider, electric blue stat panel, crimson red stat panel, emerald green stat bar, white marble name plate, neon cyan angled divider. Isolated on a PURE TRANSPARENT PNG BACKGROUND (true alpha transparency), zero checkerboard. Extreme top-left corner tiny removable black label: \"PACK: CARD_UI_01\"."
+        },
+        {
+          "id": "CARD_UI_02",
+          "grid": {
+            "columns": 5,
+            "rows": 2
+          },
+          "cells": [
+            "CARD_UI_02_01",
+            "CARD_UI_02_02",
+            "CARD_UI_02_03",
+            "CARD_UI_02_04",
+            "CARD_UI_02_05",
+            "CARD_UI_02_06",
+            "CARD_UI_02_07",
+            "CARD_UI_02_08",
+            "CARD_UI_02_09",
+            "CARD_UI_02_10"
+          ],
+          "prompt": "Same exact ultra-high quality 4K photorealistic card UI plates and dividers sprite sheet (NO text, NO numbers), 5x2 grid, wide spacing. Elements 11-20: vertical thin metallic line, double arrow accent, hexagon rating frame, diamond star icon cluster, glowing corner bracket left-right, brushed steel footer plate, frosted ice glass bar, velvet purple header banner, carbon fiber stat grid box, ornate gold scroll divider. Isolated on a PURE TRANSPARENT PNG BACKGROUND (true alpha transparency), zero checkerboard. Extreme top-left corner tiny removable black label: \"PACK: CARD_UI_02\"."
+        },
+        {
+          "id": "CARD_UI_03",
+          "grid": {
+            "columns": 5,
+            "rows": 2
+          },
+          "cells": [
+            "CARD_UI_03_01",
+            "CARD_UI_03_02",
+            "CARD_UI_03_03",
+            "CARD_UI_03_04",
+            "CARD_UI_03_05",
+            "CARD_UI_03_06",
+            "CARD_UI_03_07",
+            "CARD_UI_03_08",
+            "CARD_UI_03_09",
+            "CARD_UI_03_10"
+          ],
+          "prompt": "Same exact ultra-high quality 4K photorealistic card UI plates and dividers sprite sheet (NO text, NO numbers), 5x2 grid, wide spacing. Elements 21-30: golden star 1 to 5 row (skill moves), silver foot silhouette icons (weak foot), captain armband mini C badge, glowing chemistry diamond dots (3 slots), injury cross mini badge, red/yellow card mini icons, arrow up form indicator green, arrow down indicator red, trophy mini icon gold, crown icon legend. Isolated on a PURE TRANSPARENT PNG BACKGROUND (true alpha transparency), zero checkerboard. Extreme top-left corner tiny removable black label: \"PACK: CARD_UI_03\"."
+        },
+        {
+          "id": "CARD_UI_04",
+          "grid": {
+            "columns": 5,
+            "rows": 2
+          },
+          "cells": [
+            "CARD_UI_04_01",
+            "CARD_UI_04_02",
+            "CARD_UI_04_03",
+            "CARD_UI_04_04",
+            "CARD_UI_04_05",
+            "CARD_UI_04_06",
+            "CARD_UI_04_07",
+            "CARD_UI_04_08",
+            "CARD_UI_04_09",
+            "CARD_UI_04_10"
+          ],
+          "prompt": "Same exact ultra-high quality 4K photorealistic card UI plates and dividers sprite sheet (NO text, NO numbers), 5x2 grid, wide spacing. Elements 31-40: glowing speed bolt icon (PAC), target crosshair icon (SHO), curving arrow icon (PAS), agility swirl icon (DRI), shield wall icon (DEF), bicep strength icon (PHY), goalkeeper glove icon (DIV), radar bar minimal, flame hot streak icon, stopwatch icon stamina. Isolated on a PURE TRANSPARENT PNG BACKGROUND (true alpha transparency), zero checkerboard. Extreme top-left corner tiny removable black label: \"PACK: CARD_UI_04\"."
+        },
+        {
+          "id": "POS_BADGE_01",
+          "grid": {
+            "columns": 5,
+            "rows": 2
+          },
+          "cells": [
+            "POS_BADGE_01_01",
+            "POS_BADGE_01_02",
+            "POS_BADGE_01_03",
+            "POS_BADGE_01_04",
+            "POS_BADGE_01_05",
+            "POS_BADGE_01_06",
+            "POS_BADGE_01_07",
+            "POS_BADGE_01_08",
+            "POS_BADGE_01_09",
+            "POS_BADGE_01_10"
+          ],
+          "prompt": "Ultra-high quality 4K photorealistic 3D game UI sprite sheet, clean metallic miniature shields and circular badges for football player positions and chemistry links (NO text inside). Strict 5x2 grid, wide spacing. Items 1-10: striker red-gold shield, winger neon orange badge, midfielder emerald green shield, defensive mid teal badge, center back royal blue shield, fullback sky blue badge, goalkeeper yellow-black shield, captain gold hexagon badge, legend white marble crest, hero crimson beveled crest. Isolated on a PURE TRANSPARENT PNG BACKGROUND (true alpha transparency), zero checkerboard. Extreme top-left corner tiny removable black label: \"PACK: POS_BADGE_01\"."
+        },
+        {
+          "id": "POS_BADGE_02",
+          "grid": {
+            "columns": 5,
+            "rows": 2
+          },
+          "cells": [
+            "POS_BADGE_02_01",
+            "POS_BADGE_02_02",
+            "POS_BADGE_02_03",
+            "POS_BADGE_02_04",
+            "POS_BADGE_02_05",
+            "POS_BADGE_02_06",
+            "POS_BADGE_02_07",
+            "POS_BADGE_02_08",
+            "POS_BADGE_02_09",
+            "POS_BADGE_02_10"
+          ],
+          "prompt": "Same exact ultra-high quality 4K photorealistic miniature shields/crests sprite sheet (NO text inside), 5x2 grid, wide spacing. Items 11-20: blank club crest template black-gold, blank crest blue-white, blank crest red-white, blank crest green- gold, blank crest purple-silver, blank circular flag frame gold rim, blank rectangular flag frame silver rim, glowing link dot green, link dot amber, link dot red. Isolated on a PURE TRANSPARENT PNG BACKGROUND (true alpha transparency), zero checkerboard. Extreme top-left corner tiny removable black label: \"PACK: POS_BADGE_02\"."
+        },
+        {
+          "id": "SEALED_PACK_01",
+          "grid": {
+            "columns": 5,
+            "rows": 2
+          },
+          "cells": [
+            "SEALED_PACK_01_01",
+            "SEALED_PACK_01_02",
+            "SEALED_PACK_01_03",
+            "SEALED_PACK_01_04",
+            "SEALED_PACK_01_05",
+            "SEALED_PACK_01_06",
+            "SEALED_PACK_01_07",
+            "SEALED_PACK_01_08",
+            "SEALED_PACK_01_09",
+            "SEALED_PACK_01_10"
+          ],
+          "prompt": "Ultra-high quality 4K photorealistic 3D game UI sprite sheet, sealed foil booster card packs resembling FIFA Ultimate Team store packs (NO logos, NO text, realistic crinkly metallic foil texture, dramatic lighting). Strict 5x2 grid with wide spacing, strict front-facing orthographic view. Packs 1-10: Bronze Pack matte copper foil, Premium Bronze shiny copper, Silver Pack brushed steel foil, Premium Silver glossy chrome, Gold Pack satin gold foil, Premium Gold sculpted metallic gold, Rare Players Pack dark obsidian-gold, Mega Pack electric blue-gold, Ultimate Pack royal purple-diamond foil, Icon Legend Pack white marble-gold foil. Isolated on a PURE TRANSPARENT PNG BACKGROUND (true alpha transparency), zero shadows, no checkerboard. Extreme top-left corner tiny removable black label: \"PACK: SEALED_PACK_01\"."
+        },
+        {
+          "id": "SEALED_PACK_02",
+          "grid": {
+            "columns": 5,
+            "rows": 2
+          },
+          "cells": [
+            "SEALED_PACK_02_01",
+            "SEALED_PACK_02_02",
+            "SEALED_PACK_02_03",
+            "SEALED_PACK_02_04",
+            "SEALED_PACK_02_05",
+            "SEALED_PACK_02_06",
+            "SEALED_PACK_02_07",
+            "SEALED_PACK_02_08",
+            "SEALED_PACK_02_09",
+            "SEALED_PACK_02_10"
+          ],
+          "prompt": "Same exact ultra-high quality 4K photorealistic sealed foil booster packs sprite sheet (NO logos, NO text), 5x2 grid, wide spacing. Packs 11-20: Champions League dark starry blue foil, Team of the Season neon cyan-gold, Winter Wildcard frosted ice blue foil, Fire Event molten red-orange foil, Emerald Pack metallic green foil, Crimson Pack ruby red foil, Hero Pack bold red-blue comic metal, Cyber Pack carbon fiber-magenta, Titanium Elite dark gunmetal foil, Championship Trophy Pack pure radiant gold. Isolated on a PURE TRANSPARENT PNG BACKGROUND (true alpha transparency), zero shadows, no checkerboard. Extreme top-left corner tiny removable black label: \"PACK: SEALED_PACK_02\"."
+        }
+      ]
+    }
+  ]
+}

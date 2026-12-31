@@ -47,7 +47,7 @@ export function createFictionalPlayer(options: FictionalPlayerOptions, rng: RngP
     weakFootStars: rng.pick([2, 3, 4] as const),
     contract: { wage: estimateAnnualWage(ovr), expiresJuneYear: startYear + (options.contractYears ?? rng.int(1, 4)), signingBonus: 0,
       isOnFarewellContract: false, hasPendingTransfer: false },
-    portrait: { portraitType: 'fictional', portraitCatalogId: 'fictional:' + id, isPortraitRevealed: true, regionBucket },
+    portrait: { portraitType: 'fictional', portraitCatalogId: 'catalog-v1:' + id, isPortraitRevealed: true, regionBucket },
     rootPlayerId: id, generation: 0, originClubId: clubId, hasGoldenBootBoost: false, hasBallonDorBoost: false,
     isTemporaryMatchPlayer: false, linePerkId: null, playerTraits: [], hiddenModifiers: {},
   };

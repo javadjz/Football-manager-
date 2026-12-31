@@ -178,7 +178,7 @@ export function LineupScreen({ store = gameStore, onBack }: { store?: GameStore;
                   : '')
               }
             >
-              {p&&<PlayerPortrait player={p} world={world} resolved={portraits.get(p.id)} className="w-7"/>}
+              {p&&<PlayerPortrait player={p} world={world} resolved={portraits.get(p.id)} className="w-7" cardFrame/>}
               <span className="font-bold">
                 {slot.position} {eff?.ovr ?? '—'}
               </span>
@@ -236,7 +236,7 @@ export function LineupScreen({ store = gameStore, onBack }: { store?: GameStore;
               onClick={() => swap(p.id)}
               className="justify-start px-2 text-xs"
             >
-              <PlayerPortrait player={p} world={world} resolved={portraits.get(p.id)} className="w-7"/>
+              <PlayerPortrait player={p} world={world} resolved={portraits.get(p.id)} className="w-7" cardFrame/>
               <span>{p.primaryPosition}</span>
               <span className="truncate">{p.name}</span>
             </Button>

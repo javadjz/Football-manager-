@@ -67,7 +67,7 @@ export function cancelLockedMission(club: Club,missionId: string,absoluteDayInde
 }
 export function revealScoutedPlayer(player: Player): Player {
   return {...player,portrait:{...player.portrait,isPortraitRevealed:true,
-    portraitCatalogId:player.portrait.portraitCatalogId??(player.portrait.portraitType==='fictional'?'fictional:'+player.id:'real:'+player.id)}};
+    portraitCatalogId:player.portrait.portraitCatalogId??(player.portrait.portraitType==='fictional'?'catalog-v1:'+player.id:'real:'+player.id)}};
 }
 /**
  * Complete a paid mission. Existing legacy/recycled prospects are used first.

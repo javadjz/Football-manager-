@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { portraitResolver, type ResolvedPortrait } from '@/game/portraits/portraitResolver';
-import { resolveCatalogLayers } from '@/game/portraits/catalogRecipe';
+import { resolveCatalogLayers, resolveCatalogFrame } from '@/game/portraits/catalogRecipe';
 import { FictionalPortrait } from '@/game/portraits/FictionalPortrait';
 import type { Player, PortraitRef, WorldState } from '@/engine/types';
 
@@ -36,13 +36,14 @@ function CatalogLayers({urls}:{urls:readonly string[]}) {
   </div>;
 }
 
-export function PlayerPortrait({player,world,resolved,className='',resolvePortraitUrl}: {
+export function PlayerPortrait({player,world,resolved,className='',resolvePortraitUrl,cardFrame=false}: {
   player:Player;world:WorldState;resolved?:ResolvedPortrait;className?:string;
-  resolvePortraitUrl?:(ref:PortraitRef)=>string|undefined;
+  resolvePortraitUrl?:(ref:PortraitRef)=>string|undefined;cardFrame?:boolean;
 }) {
   const identity=useMemo(()=>resolved??resolvePlayerPortraits(world,[player]).get(player.id),[resolved,world,player]);
   const url=(player.portrait.isPortraitRevealed?resolvePortraitUrl?.(player.portrait):undefined)??identity?.url;
-  const layers=useMemo(()=>url?undefined:resolveCatalogLayers(player),[url,player]);
+  const layers=useMemo(()=>url?undefined:resolveCatalogLayers(player,identity?.colors),[url,player,identity?.colors]);
+  const frame=cardFrame && player.portrait.isPortraitRevealed?resolveCatalogFrame(player):undefined;
   const [loaded,setLoaded]=useState<string>();
   const [failed,setFailed]=useState<string>();
   const ready=!!url&&loaded===url&&failed!==url;
@@ -54,5 +55,6 @@ export function PlayerPortrait({player,world,resolved,className='',resolvePortra
       className={'absolute inset-0 h-full w-full object-contain transition-opacity duration-300 motion-reduce:transition-none '+(ready?'opacity-100':'opacity-0')}/>}
     {layers&&<CatalogLayers key={layers.join('|')} urls={layers}/>}
     <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-[12%] bg-gradient-to-t from-background to-transparent"/>
+    {frame&&<img aria-hidden="true" alt="" src={frame} loading="lazy" decoding="async" className="pointer-events-none absolute inset-0 h-full w-full object-fill"/>}
   </div>;
 }

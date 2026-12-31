@@ -1,0 +1,439 @@
+{
+  "source": "Owner stadium visual and technical catalogs",
+  "levels": [
+    {
+      "level": 1,
+      "capacity": 12500,
+      "modelIds": [
+        "L1-01",
+        "L1-02",
+        "L1-03",
+        "L1-04",
+        "L1-05",
+        "L1-06",
+        "L1-07",
+        "L1-08",
+        "L1-09",
+        "L1-10"
+      ],
+      "illustratedIds": [
+        "L1-01",
+        "L1-02",
+        "L1-10"
+      ]
+    },
+    {
+      "level": 2,
+      "capacity": 15000,
+      "modelIds": [
+        "L2-01",
+        "L2-02",
+        "L2-03",
+        "L2-04",
+        "L2-05",
+        "L2-06",
+        "L2-07",
+        "L2-08",
+        "L2-09",
+        "L2-10"
+      ],
+      "illustratedIds": [
+        "L2-02"
+      ]
+    },
+    {
+      "level": 3,
+      "capacity": 20000,
+      "modelIds": [
+        "L3-01",
+        "L3-02",
+        "L3-03",
+        "L3-04",
+        "L3-05",
+        "L3-06",
+        "L3-07",
+        "L3-08",
+        "L3-09",
+        "L3-10"
+      ],
+      "illustratedIds": [
+        "L3-01",
+        "L3-03",
+        "L3-06",
+        "L3-07"
+      ]
+    },
+    {
+      "level": 4,
+      "capacity": 30000,
+      "modelIds": [
+        "L4-01",
+        "L4-02",
+        "L4-03",
+        "L4-04",
+        "L4-05",
+        "L4-06",
+        "L4-07",
+        "L4-08",
+        "L4-09",
+        "L4-10"
+      ],
+      "illustratedIds": [
+        "L4-01",
+        "L4-02",
+        "L4-03",
+        "L4-04"
+      ]
+    },
+    {
+      "level": 5,
+      "capacity": 40000,
+      "modelIds": [
+        "L5-01",
+        "L5-02",
+        "L5-03",
+        "L5-04",
+        "L5-05",
+        "L5-06",
+        "L5-07",
+        "L5-08",
+        "L5-09",
+        "L5-10"
+      ],
+      "illustratedIds": [
+        "L5-01",
+        "L5-03",
+        "L5-05",
+        "L5-09"
+      ]
+    },
+    {
+      "level": 6,
+      "capacity": 50000,
+      "modelIds": [
+        "L6-01",
+        "L6-02",
+        "L6-03",
+        "L6-04",
+        "L6-05",
+        "L6-06",
+        "L6-07",
+        "L6-08",
+        "L6-09",
+        "L6-10"
+      ],
+      "illustratedIds": [
+        "L6-01",
+        "L6-03",
+        "L6-05",
+        "L6-07"
+      ]
+    },
+    {
+      "level": 7,
+      "capacity": 60000,
+      "modelIds": [
+        "L7-01",
+        "L7-02",
+        "L7-03",
+        "L7-04",
+        "L7-05",
+        "L7-06",
+        "L7-07",
+        "L7-08",
+        "L7-09",
+        "L7-10"
+      ],
+      "illustratedIds": [
+        "L7-05",
+        "L7-08",
+        "L7-10"
+      ]
+    },
+    {
+      "level": 8,
+      "capacity": 70000,
+      "modelIds": [
+        "L8-01",
+        "L8-02",
+        "L8-03",
+        "L8-04",
+        "L8-05",
+        "L8-06",
+        "L8-07",
+        "L8-08",
+        "L8-09",
+        "L8-10"
+      ],
+      "illustratedIds": [
+        "L8-08",
+        "L8-10"
+      ]
+    },
+    {
+      "level": 9,
+      "capacity": 80000,
+      "modelIds": [
+        "L9-01",
+        "L9-02",
+        "L9-03",
+        "L9-04",
+        "L9-05",
+        "L9-06",
+        "L9-07",
+        "L9-08",
+        "L9-09",
+        "L9-10"
+      ],
+      "illustratedIds": [
+        "L9-01",
+        "L9-08"
+      ]
+    },
+    {
+      "level": 10,
+      "capacity": 90000,
+      "modelIds": [
+        "L10-01",
+        "L10-02",
+        "L10-03",
+        "L10-04",
+        "L10-05",
+        "L10-06",
+        "L10-07",
+        "L10-08",
+        "L10-09",
+        "L10-10"
+      ],
+      "illustratedIds": [
+        "L10-02",
+        "L10-03"
+      ]
+    },
+    {
+      "level": 11,
+      "capacity": 100000,
+      "modelIds": [
+        "L11-01",
+        "L11-02",
+        "L11-03",
+        "L11-04",
+        "L11-05",
+        "L11-06",
+        "L11-07",
+        "L11-08",
+        "L11-09",
+        "L11-10"
+      ],
+      "illustratedIds": [
+        "L11-01",
+        "L11-03",
+        "L11-04",
+        "L11-10"
+      ]
+    }
+  ],
+  "modelArtwork": {
+    "L1-01": {
+      "path": "stadiums/L1-01.webp",
+      "sourceImageXref": 38,
+      "cell": 1
+    },
+    "L1-02": {
+      "path": "stadiums/L1-02.webp",
+      "sourceImageXref": 38,
+      "cell": 2
+    },
+    "L2-02": {
+      "path": "stadiums/L2-02.webp",
+      "sourceImageXref": 38,
+      "cell": 3
+    },
+    "L1-10": {
+      "path": "stadiums/L1-10.webp",
+      "sourceImageXref": 38,
+      "cell": 4
+    },
+    "L3-01": {
+      "path": "stadiums/L3-01.webp",
+      "sourceImageXref": 41,
+      "cell": 1
+    },
+    "L3-03": {
+      "path": "stadiums/L3-03.webp",
+      "sourceImageXref": 41,
+      "cell": 2
+    },
+    "L3-06": {
+      "path": "stadiums/L3-06.webp",
+      "sourceImageXref": 41,
+      "cell": 3
+    },
+    "L3-07": {
+      "path": "stadiums/L3-07.webp",
+      "sourceImageXref": 41,
+      "cell": 4
+    },
+    "L4-01": {
+      "path": "stadiums/L4-01.webp",
+      "sourceImageXref": 42,
+      "cell": 1
+    },
+    "L4-02": {
+      "path": "stadiums/L4-02.webp",
+      "sourceImageXref": 42,
+      "cell": 2
+    },
+    "L4-03": {
+      "path": "stadiums/L4-03.webp",
+      "sourceImageXref": 42,
+      "cell": 3
+    },
+    "L4-04": {
+      "path": "stadiums/L4-04.webp",
+      "sourceImageXref": 42,
+      "cell": 4
+    },
+    "L5-01": {
+      "path": "stadiums/L5-01.webp",
+      "sourceImageXref": 45,
+      "cell": 1
+    },
+    "L5-03": {
+      "path": "stadiums/L5-03.webp",
+      "sourceImageXref": 45,
+      "cell": 2
+    },
+    "L5-05": {
+      "path": "stadiums/L5-05.webp",
+      "sourceImageXref": 45,
+      "cell": 3
+    },
+    "L5-09": {
+      "path": "stadiums/L5-09.webp",
+      "sourceImageXref": 45,
+      "cell": 4
+    },
+    "L6-01": {
+      "path": "stadiums/L6-01.webp",
+      "sourceImageXref": 48,
+      "cell": 1
+    },
+    "L6-03": {
+      "path": "stadiums/L6-03.webp",
+      "sourceImageXref": 48,
+      "cell": 2
+    },
+    "L6-05": {
+      "path": "stadiums/L6-05.webp",
+      "sourceImageXref": 48,
+      "cell": 3
+    },
+    "L6-07": {
+      "path": "stadiums/L6-07.webp",
+      "sourceImageXref": 48,
+      "cell": 4
+    },
+    "L8-08": {
+      "path": "stadiums/L8-08.webp",
+      "sourceImageXref": 49,
+      "cell": 1
+    },
+    "L7-05": {
+      "path": "stadiums/L7-05.webp",
+      "sourceImageXref": 49,
+      "cell": 2
+    },
+    "L7-08": {
+      "path": "stadiums/L7-08.webp",
+      "sourceImageXref": 49,
+      "cell": 3
+    },
+    "L7-10": {
+      "path": "stadiums/L7-10.webp",
+      "sourceImageXref": 49,
+      "cell": 4
+    },
+    "L9-01": {
+      "path": "stadiums/L9-01.webp",
+      "sourceImageXref": 52,
+      "cell": 1
+    },
+    "L10-02": {
+      "path": "stadiums/L10-02.webp",
+      "sourceImageXref": 52,
+      "cell": 2
+    },
+    "L10-03": {
+      "path": "stadiums/L10-03.webp",
+      "sourceImageXref": 52,
+      "cell": 3
+    },
+    "L9-08": {
+      "path": "stadiums/L9-08.webp",
+      "sourceImageXref": 52,
+      "cell": 4
+    },
+    "L11-01": {
+      "path": "stadiums/L11-01.webp",
+      "sourceImageXref": 55,
+      "cell": 1
+    },
+    "L11-03": {
+      "path": "stadiums/L11-03.webp",
+      "sourceImageXref": 55,
+      "cell": 2
+    },
+    "L11-04": {
+      "path": "stadiums/L11-04.webp",
+      "sourceImageXref": 55,
+      "cell": 3
+    },
+    "L11-10": {
+      "path": "stadiums/L11-10.webp",
+      "sourceImageXref": 55,
+      "cell": 4
+    },
+    "L8-10": {
+      "path": "stadiums/L7-10.webp",
+      "sourceImageXref": 49,
+      "cell": 4,
+      "sharedWith": "L7-10"
+    }
+  },
+  "pitches": [
+    {
+      "id": "P1",
+      "path": "stadiums/pitch-P1.webp",
+      "sourceImageXref": 37
+    },
+    {
+      "id": "P2",
+      "path": "stadiums/pitch-P2.webp",
+      "sourceImageXref": 39
+    },
+    {
+      "id": "P3",
+      "path": "stadiums/pitch-P3.webp",
+      "sourceImageXref": 41
+    },
+    {
+      "id": "P4",
+      "path": "stadiums/pitch-P4.webp",
+      "sourceImageXref": 43
+    },
+    {
+      "id": "P5",
+      "path": "stadiums/pitch-P5.webp",
+      "sourceImageXref": 45
+    }
+  ],
+  "layerOrder": [
+    "city_base",
+    "pitch",
+    "seating_bowl",
+    "structure",
+    "roof_lighting"
+  ],
+  "note": "32 unique pictured stadium examples and 5 supplied pitch assets; remaining model IDs are specifications only, not rendered images. L7-10 and L8-10 share one illustration."
+}
