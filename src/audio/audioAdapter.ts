@@ -2,7 +2,7 @@ import manifest from '../../assets/audio/manifest.json';
 import type { AudioAdapter } from '../engine/interfaces';
 import { getPreferences, subscribePreferences, updatePreferences } from '../ui/preferences';
 
-const urls = import.meta.glob<string>('/assets/audio/**/*.ogg', { eager: true, query: '?url', import: 'default' });
+const urls = import.meta.glob<string>('/assets/audio/**/*.ogg', { eager: true, query: '?url&no-inline', import: 'default' });
 type SoundId = keyof typeof manifest.sounds;
 export type { SoundId };
 const paths: Record<string,string> = manifest.sounds;

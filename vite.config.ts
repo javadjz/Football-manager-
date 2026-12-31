@@ -11,4 +11,5 @@ export default defineConfig({
     },
   },
   base: './',
+  build: { assetsInlineLimit: 0, manifest: true },
 });

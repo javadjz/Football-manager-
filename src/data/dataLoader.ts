@@ -137,27 +137,31 @@ export function validateOptionFiles(input: unknown, expectedSeason = manifest.da
 
 /** Only top-level data files are bundled. Test fixtures live in a separate subdirectory. */
 export async function loadOptionFiles(expectedSeason = manifest.dataSeason): Promise<OptionFiles> {
-  const sources = import.meta.glob(
-    [
-      '../../assets/data/leagues.json',
-      '../../assets/data/clubs.json',
-      '../../assets/data/players.json',
-      '../../assets/data/countries.json',
-      '../../assets/data/scoutPool.json',
-      '../../assets/data/fixtures.json',
-    ],
-    {
-      import: 'default',
-    },
+  // Vitest runs without a browser WebView; production uses emitted raw JSON URLs.
+  const testSources = import.meta.env.MODE === 'test' ? import.meta.glob(
+    ['../../assets/data/leagues.json','../../assets/data/clubs.json','../../assets/data/players.json',
+      '../../assets/data/countries.json','../../assets/data/scoutPool.json','../../assets/data/fixtures.json'],
+    { import: 'default' },
+  ) : {};
+  const urls = import.meta.glob<string>(
+    ['../../assets/data/leagues.json','../../assets/data/clubs.json','../../assets/data/players.json',
+      '../../assets/data/countries.json','../../assets/data/scoutPool.json','../../assets/data/fixtures.json'],
+    { query: '?url&no-inline', import: 'default', eager: true },
   );
   const raw: Record<string, unknown> = { ...manifest };
   for (const name of ['leagues', 'clubs', 'players', 'countries', 'scoutPool', 'fixtures']) {
-    const load = sources['../../assets/data/' + name + '.json'];
-    if (!load) {
+    const key = '../../assets/data/' + name + '.json';
+    const load = testSources[key], url = urls[key];
+    if (!load && !url) {
       if (name === 'fixtures') continue;
       throw Error('Missing bundled Option File assets/data/' + name + '.json');
     }
-    raw[name === 'countries' ? 'scoutCountries' : name] = await load();
+    if (load) raw[name === 'countries' ? 'scoutCountries' : name] = await load();
+    else {
+      const response = await fetch(url!);
+      if (!response.ok) throw Error('Cannot read bundled Option File '+name+': '+response.status);
+      raw[name === 'countries' ? 'scoutCountries' : name] = await response.json();
+    }
   }
   return validateOptionFiles(raw, expectedSeason);
 }

@@ -22,7 +22,7 @@ export interface ResolvedPortrait {
 }
 const ageBand = (age: number): AgeBand => age <= 20 ? 'youth_16_20' : age <= 29 ? 'adult_21_29' : 'veteran_30_plus';
 const group = (e: PortraitEntry) => e.variantGroupId || e.id;
-const assets = import.meta.glob<string>('/assets/portraits/**/*.{webp,png}', { eager: true, query: '?url', import: 'default' });
+const assets = import.meta.glob<string>('/assets/portraits/**/*.{webp,png}', { eager: true, query: '?url&no-inline', import: 'default' });
 
 export class PortraitResolver {
   private cache = new Map<string, ResolvedPortrait>();
