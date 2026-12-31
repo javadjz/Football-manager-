@@ -4,6 +4,7 @@ import { computeSectionAverages, SKILL_CATEGORIES, SKILLS_BY_CATEGORY } from '@/
 import { applyProfileAction, profileBids, profileDepartureBlock, profileReleaseFee, profileRenewalQuote, profileTraits, type ProfileAction } from '@/engine/rules/playerProfileActions';
 import { recentlySignedLock } from '@/engine/rules/squadGuards';
 import { getCareerAbsoluteDay } from '@/engine/rules/transfersLoans';
+import { portraitResolver } from '@/game/portraits/portraitResolver';
 import { FictionalPortrait } from '@/game/portraits/FictionalPortrait';
 import type { Player, PortraitRef, SkillCategory, WorldState } from '@/engine/types';
 import { dir, getLocale } from '@/i18n';
@@ -34,13 +35,15 @@ export interface PlayerProfileModalProps {
 function PortraitSlot({ player, world, resolvePortraitUrl }: {
   player: Player; world: WorldState; resolvePortraitUrl?: PlayerProfileModalProps['resolvePortraitUrl'];
 }) {
-  const url = player.portrait.isPortraitRevealed && player.portrait.portraitCatalogId ? resolvePortraitUrl?.(player.portrait) : undefined;
   const [failedUrl, setFailedUrl] = useState<string>();
   const colors = (player.clubId ? world.clubs[player.clubId]?.colors : undefined) ?? { primary: '#15151a', secondary: '#8e8e96' };
+  const roster = Object.values(world.players).filter(p => player.clubId ? p.clubId === player.clubId : !p.clubId && p.nationality === player.nationality && p.portrait.isPortraitRevealed);
+  const resolved = portraitResolver.resolveRoster([...roster, player], player.clubId ?? player.nationality, colors).get(player.id);
+  const url = (player.portrait.isPortraitRevealed ? resolvePortraitUrl?.(player.portrait) : undefined) ?? resolved?.url;
   return <div className="w-24 shrink-0 overflow-hidden rounded-md border border-border bg-background">
     {url && failedUrl !== url
       ? <img src={url} alt={player.name} onError={() => setFailedUrl(url)} className="aspect-[100/112] w-full object-contain" />
-      : <FictionalPortrait player={{ ...player, portrait: { ...player.portrait, isPortraitRevealed: false } }} colors={colors} className="w-full" />}
+      : <FictionalPortrait player={{ ...player, portrait: { ...player.portrait, isPortraitRevealed: false } }} colors={colors} number={resolved?.number} className="w-full" />}
   </div>;
 }
 
