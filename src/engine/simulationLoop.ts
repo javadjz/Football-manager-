@@ -76,7 +76,8 @@ function prepare(s: WorldState) {
         s.players[id] = revealScoutedPlayer(s.players[id]!);
       } else {
         c.cash += m.cashPaid * 0.75;
-        c.restrictedScoutingBudget += m.restrictedPaid * 0.75;
+        if (season === 1) c.restrictedScoutingBudget += m.restrictedPaid * 0.75;
+        if (c.isPlayerClub) s.inbox = [...(s.inbox ?? []), { id: 'scout-refund:' + m.id, message: m.countryCode + ': pool exhausted — 75% refund (unexpired funds only)', read: false }];
       }
       return false;
     });

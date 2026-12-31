@@ -1,6 +1,7 @@
 import { SCOUTING_LEVELS } from '../config/staff';
+import { clampSkill } from '../math/skills';
 import { spendFromScoutingBudget } from '../math/opex';
-import { hashString } from '../rng';
+import { createRng, hashString } from '../rng';
 import type { Club, ScoutMission, StaffDepartment, StaffLevel } from '../types/club';
 import type { Player } from '../types/player';
 import type { WorldState } from '../types/world';
@@ -14,7 +15,7 @@ export const LOCKED_MISSION_REFUND_RATE = 0.50;
 
 type MissionStartResult =
   | {ok:true;state:WorldState;missionId:string}
-  | {ok:false;state:WorldState;reason:'unknown_club'|'unknown_country'|'slots_full'|'insufficient_budget'|'pool_exhausted'};
+  | {ok:false;state:WorldState;reason:'unknown_club'|'unknown_country'|'slots_full'|'insufficient_budget'|'pool_exhausted'|'debt'};
 
 function refund(club: Club, restrictedPaid: number, cashPaid: number, fraction: number): Club {
   return {...club,restrictedScoutingBudget:club.restrictedScoutingBudget+restrictedPaid*fraction,cash:club.cash+cashPaid*fraction};
@@ -22,6 +23,7 @@ function refund(club: Club, restrictedPaid: number, cashPaid: number, fraction: 
 export function startScoutMission(club: Club,countryCode: string,state: WorldState): MissionStartResult {
   const current=state.clubs[club.id];
   if(!current)return {ok:false,state,reason:'unknown_club'};
+  if(current.cash<0||current.debtSeasons>0)return {ok:false,state,reason:'debt'};
   const country=state.scoutCountries[countryCode];
   if(!country)return {ok:false,state,reason:'unknown_country'};
   const slots=SCOUTING_LEVELS[current.staffLevels.scouting].concurrentSlots;
@@ -55,15 +57,15 @@ export function downgradeStaffLevel(club: Club,dept: StaffDepartment,newLvl: Sta
   const ordered=[...club.activeScoutMissions].sort((a,b)=>a.slotIndex-b.slotIndex||a.startedDayIndex-b.startedDayIndex||(a.id<b.id?-1:a.id>b.id?1:0));
   return {...club,staffLevels,activeScoutMissions:ordered.map((m,slotIndex)=>({...m,slotIndex,lockedSlot:slotIndex>=slots}))};
 }
-export function cancelLockedMission(club: Club,missionId: string,absoluteDayIndex: number): {club:Club; refund:number; cancelled:boolean} {
+export function cancelLockedMission(club: Club,missionId: string,absoluteDayIndex: number, restrictedExpired = false): {club:Club; refund:number; cancelled:boolean} {
   const mission=club.activeScoutMissions.find(m=>m.id===missionId&&m.lockedSlot);
   if(!mission)return {club,refund:0,cancelled:false};
   const duration=mission.completionDayIndex-mission.startedDayIndex;
   if(duration<=0)throw new Error('Invalid mission duration');
   const remaining=Math.max(0,Math.min(duration,mission.completionDayIndex-absoluteDayIndex));
   const fraction=LOCKED_MISSION_REFUND_RATE*remaining/duration;
-  const updated=refund(club,mission.restrictedPaid,mission.cashPaid,fraction);
-  return {club:{...updated,activeScoutMissions:club.activeScoutMissions.filter(m=>m.id!==missionId)},refund:mission.cost*fraction,cancelled:true};
+  const updated=refund(club,restrictedExpired?0:mission.restrictedPaid,mission.cashPaid,fraction);
+  return {club:{...updated,activeScoutMissions:club.activeScoutMissions.filter(m=>m.id!==missionId)},refund:(mission.cashPaid+(restrictedExpired?0:mission.restrictedPaid))*fraction,cancelled:true};
 }
 export function revealScoutedPlayer(player: Player): Player {
   return {...player,portrait:{...player.portrait,isPortraitRevealed:true,
@@ -85,4 +87,15 @@ export function resolveAcademyDecision(state: WorldState,clubId:string,playerId:
   const entry={playerId,releasedDayIndex:state.calendar.dayIndex,releasedSeason:state.calendar.season};
   return {...state,clubs:{...state.clubs,[clubId]:{...club,academyIds}},players:{...state.players,[playerId]:{...player,clubId:null}},
     freeAgentIds:[...state.freeAgentIds,playerId],freeAgents:{...state.freeAgents,[playerId]:entry}};
+}
+
+/** Deterministic noisy report, stable within a career at a given scouting level. */
+export function scoutedPotentialEstimate(state: WorldState, player: Player): number {
+  const error=SCOUTING_LEVELS[state.clubs[state.playerClubId]!.staffLevels.scouting].potentialError;
+  const rng=createRng(hashString(state.careerSeed,player.id,'profile_scout_estimate'));
+  return clampSkill(player.potential+rng.int(-error,error));
+}
+export function scoutedPotentialBand(state: WorldState, player: Player): readonly [number,number] {
+  const error=SCOUTING_LEVELS[state.clubs[state.playerClubId]!.staffLevels.scouting].potentialError, estimate=scoutedPotentialEstimate(state,player);
+  return [clampSkill(estimate-error),clampSkill(estimate+error)];
 }

@@ -1,9 +1,8 @@
 import { dayIndexToUtcDate, getSeasonLength } from '../calendar';
-import { SCOUTING_LEVELS } from '../config/staff';
 import { calculateOVR } from '../math/ovr';
-import { clampSkill, computeDerivedHiddenTraits, getScoutedAmbitionTier } from '../math/skills';
+import { computeDerivedHiddenTraits, getScoutedAmbitionTier } from '../math/skills';
 import { estimateAnnualWage, severanceFee, signingBonus } from '../math/valuation';
-import { createRng, hashString } from '../rng';
+import { scoutedPotentialEstimate } from './scoutingAcademy';
 import { npcBid } from '../ai/npcTransfers';
 import { farewellEndSeason } from './rolloverRegenAwards';
 import { countSquadGoalkeepers, MIN_GOALKEEPERS, recentlySignedLock, removeSquadPlayer, SQUAD_MIN } from './squadGuards';
@@ -11,10 +10,7 @@ import { canSubmitTransferOffer, getCareerAbsoluteDay } from './transfersLoans';
 import type { Club, Player, SkillCategory, TransferOffer, WorldState } from '../types';
 
 export function profileTraits(state: WorldState, player: Player) {
-  const level = state.clubs[state.playerClubId]!.staffLevels.scouting;
-  const error = SCOUTING_LEVELS[level].potentialError;
-  const rng = createRng(hashString(state.careerSeed, player.id, 'profile_scout_estimate'));
-  const estimate = clampSkill(player.potential + rng.int(-error, error));
+  const estimate = scoutedPotentialEstimate(state, player);
   const { ambition: _privateAmbition, ...traits } = computeDerivedHiddenTraits(player);
   return { ...traits, ambition: getScoutedAmbitionTier(estimate, player.skills.leadership, player.skills.workRate) };
 }
