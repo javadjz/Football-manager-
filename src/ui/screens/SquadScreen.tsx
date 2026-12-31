@@ -5,6 +5,7 @@ import { recentlySignedLock } from '@/engine/rules/squadGuards';
 import { getCareerAbsoluteDay } from '@/engine/rules/transfersLoans';
 import { LineupScreen } from './LineupScreen';
 import { TacticsScreen } from './TacticsScreen';
+import { PlayerProfileModal } from './PlayerProfileModal';
 import { getLocale } from '@/i18n';
 import type { Player, WorldState } from '@/engine/types';
 import { Badge, Button, Card, Chip, EmptyState, StatBar } from '../components';
@@ -45,6 +46,7 @@ export function SquadScreen({
     fa = getLocale() === 'fa';
   const [showLineup, setShowLineup] = useState(false);
   const [showTactics, setShowTactics] = useState(false);
+  const [profileId, setProfileId] = useState<string | null>(null);
   const [filter, setFilter] = useState<Filter>('All'),
     [sort, setSort] = useState<Sort>('ovr'),
     [ascending, setAscending] = useState(false);
@@ -147,8 +149,7 @@ export function SquadScreen({
           <Card key={p.id} className="space-y-2 p-3">
             <button
               type="button"
-              disabled={!onPlayer}
-              onClick={() => onPlayer?.(p.id)}
+              onClick={() => onPlayer ? onPlayer(p.id) : setProfileId(p.id)}
               className="flex min-h-11 w-full items-center gap-3 text-start"
             >
               <Badge>{p.primaryPosition}</Badge>
@@ -180,6 +181,7 @@ export function SquadScreen({
           </Card>
         );
       })}
+      <PlayerProfileModal store={store} playerId={profileId} onClose={() => setProfileId(null)} />
     </section>
   );
 }

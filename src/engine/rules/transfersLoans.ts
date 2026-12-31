@@ -3,7 +3,7 @@ import type { RngProvider } from '../interfaces';
 import type { Club } from '../types/club';
 import type { Player, LoanContract } from '../types/player';
 import type { TransferOffer, WorldState } from '../types/world';
-import { countSquadGoalkeepers, markRecentlySigned, MIN_GOALKEEPERS, recentlySignedLock, SQUAD_MAX, SQUAD_MIN } from './squadGuards';
+import { countSquadGoalkeepers, markRecentlySigned, removeSquadPlayer, MIN_GOALKEEPERS, recentlySignedLock, SQUAD_MAX, SQUAD_MIN } from './squadGuards';
 
 export const RELEASE_CLAUSES_ENABLED = false;
 export const LOAN_DURATION_YEARS = 1;
@@ -84,7 +84,7 @@ function executeOffer(state: WorldState,offer: TransferOffer): WorldState|null {
   }
   const locked=offer.kind==='free_agent'||offer.kind==='scout_pool'?markRecentlySigned(incoming,getCareerAbsoluteDay(state)):incoming;
   const clubs={...state.clubs,[buyer.id]:{...buyer,cash:buyer.cash-cost,squadIds:[...buyer.squadIds,p.id]}};
-  if(seller)clubs[seller.id]={...seller,cash:seller.cash+offer.fee,squadIds:seller.squadIds.filter(id=>id!==p.id)};
+  if(seller)clubs[seller.id]={...removeSquadPlayer(seller,p.id),cash:seller.cash+offer.fee};
   const freeAgents={...state.freeAgents};delete freeAgents[p.id];
   return {...state,clubs,players:{...state.players,[p.id]:locked},freeAgents,
     freeAgentIds:state.freeAgentIds.filter(id=>id!==p.id),scoutPoolIds:state.scoutPoolIds.filter(id=>id!==p.id)};

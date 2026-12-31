@@ -24,6 +24,11 @@
         "type": "integer",
         "minimum": 16
       },
+      "heightCm": {
+        "type": "number",
+        "minimum": 100,
+        "maximum": 250
+      },
       "primaryPosition": {
         "$ref": "#/definitions/Position"
       },

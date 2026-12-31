@@ -110,6 +110,8 @@ export interface Player extends RegenFields, PlayerFlags {
   clubId: string | null;
   nationality: string;
   age: number;
+  /** Optional verified height in centimetres; unknown heights are not fabricated. */
+  heightCm?: number;
   primaryPosition: Position;
   secondaryPositions: Position[];
   skills: PlayerSkills;

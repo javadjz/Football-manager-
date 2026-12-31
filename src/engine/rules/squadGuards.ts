@@ -29,6 +29,17 @@ export function validateSquad(club: Club, players: Readonly<Record<string,Player
   return { valid: size===club.squadIds.length && size>=SQUAD_MIN && size<=SQUAD_MAX && goalkeepers>=MIN_GOALKEEPERS &&
     club.squadIds.every(id=>players[id]!==undefined && isClubMember(players[id]!,club.id)), size, goalkeepers };
 }
+/** Remove a departing player and any saved assignments that would reference them. */
+export function removeSquadPlayer(club: Club, playerId: string): Club {
+  const next = { ...club, squadIds: club.squadIds.filter(id => id !== playerId),
+    teamRoles: { ...club.teamRoles }, individualFocusMap: { ...club.individualFocusMap } };
+  for (const role of Object.keys(next.teamRoles) as (keyof Club['teamRoles'])[])
+    if (next.teamRoles[role] === playerId) next.teamRoles[role] = null;
+  delete next.individualFocusMap[playerId];
+  if (next.tactics?.startingXI.some(slot => slot.playerId === playerId) || next.tactics?.benchIds.includes(playerId))
+    delete next.tactics;
+  return next;
+}
 export function recentlySignedLock(player: Player, absoluteDayIndex: number, exceptions: { severeDebt?: boolean; goalkeeperCrisis?: boolean } = {}): boolean {
   return !(exceptions.severeDebt || exceptions.goalkeeperCrisis) && player.recentlySignedUntilDay !== undefined && absoluteDayIndex < player.recentlySignedUntilDay;
 }
