@@ -4,6 +4,7 @@ import { calculateOVR } from '@/engine/math/ovr';
 import { recentlySignedLock } from '@/engine/rules/squadGuards';
 import { getCareerAbsoluteDay } from '@/engine/rules/transfersLoans';
 import { LineupScreen } from './LineupScreen';
+import { TacticsScreen } from './TacticsScreen';
 import { getLocale } from '@/i18n';
 import type { Player, WorldState } from '@/engine/types';
 import { Badge, Button, Card, Chip, EmptyState, StatBar } from '../components';
@@ -43,10 +44,12 @@ export function SquadScreen({
   const { world } = useGameStore(store),
     fa = getLocale() === 'fa';
   const [showLineup, setShowLineup] = useState(false);
+  const [showTactics, setShowTactics] = useState(false);
   const [filter, setFilter] = useState<Filter>('All'),
     [sort, setSort] = useState<Sort>('ovr'),
     [ascending, setAscending] = useState(false);
   const form = useMemo(() => (world ? recentForm(world) : {}), [world]);
+  if (showTactics) return <TacticsScreen store={store} onBack={() => setShowTactics(false)} />;
   if (showLineup) return <LineupScreen store={store} onBack={() => setShowLineup(false)} />;
   if (!world) return <EmptyState title={fa ? 'بازی فعال نیست' : 'No active career'} />;
   const club = world.clubs[world.playerClubId]!,
@@ -84,11 +87,14 @@ export function SquadScreen({
           <h1 className="text-xl font-semibold">{fa ? 'ترکیب تیم' : 'Squad'}</h1>
           <p className="text-sm text-muted">{club.squadIds.length}/28</p>
         </div>
-        {
+        <div className="flex flex-wrap justify-end gap-2">
           <Button variant="secondary" onClick={onLineup ?? (() => setShowLineup(true))}>
             {fa ? 'زمین بازی' : 'Lineup'}
           </Button>
-        }
+          <Button variant="secondary" onClick={() => setShowTactics(true)}>
+            {fa ? 'تاکتیک' : 'Tactics'}
+          </Button>
+        </div>
       </header>
       <div
         className="flex gap-2 overflow-x-auto pb-1"
