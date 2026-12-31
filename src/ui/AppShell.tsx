@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { Capacitor } from '@capacitor/core';
 import { App } from '@capacitor/app';
-import { dir, getLocale } from '@/i18n';
+import { dir, setLocale } from '@/i18n';
 import type { AudioAdapter } from '@/engine/interfaces';
+import { getPreferences, subscribePreferences } from './preferences';
 import { Button, Modal, Toast, dismissTopOverlay } from './components';
 import { gameStore, useGameStore, type GameStore } from './hooks/useGameStore';
 export const NAV_ITEMS = ['home', 'squad', 'match', 'market', 'club'] as const;
@@ -22,7 +23,9 @@ export function AppShell({ renderScreen, store = gameStore, audio, onPause, onEx
   const { world, busy, navigationBlocked, error, actions } = useGameStore(store);
   const [route, setRoute] = useState<AppRoute>('home');
   const [exit, setExit] = useState(false);
-  const locale = getLocale();
+  const prefs=useSyncExternalStore(subscribePreferences,getPreferences,getPreferences);
+  const locale = prefs.locale;
+  setLocale(locale);
   const blocked = navigationBlocked || world?.rolloverState.phase === 'in_progress';
   const navigate = (next: AppRoute) => {
     if (!blocked) setRoute(next);

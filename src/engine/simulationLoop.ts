@@ -6,7 +6,7 @@ import { getCalendarWeek, dayIndexToUtcDate, getSeasonLength, COMPETITION_CALEND
 import type { WorldState, MatchFixture, MatchResult, MonthlyLedger, FinancialAccrual } from './types';
 import type { RngProvider, StateStore } from './interfaces';
 import { matchSeed, createRng, hashString } from './rng';
-import { calculateMonthlyClubOpEx, getSponsorInstallment } from './math/opex';
+import { calculateCampCost, calculateMonthlyClubOpEx, getClubStars, getSponsorInstallment } from './math/opex';
 import { runJan1Transition, runJuly1Rollover } from './rules/rolloverRegenAwards';
 import { getCareerAbsoluteDay, resolveEndOfDayOffers } from './rules/transfersLoans';
 import { resolveKnockoutFixture } from './rules/fixtures';
@@ -14,6 +14,7 @@ import { computeStandings } from './rules/standings';
 import { revealScoutedPlayer } from './rules/scoutingAcademy';
 import { npcFinanceStaff } from './ai/npcFinanceStaff';
 import { TRAINING_MODE_CONFIG } from './config/ageCurve';
+import { applyDebtModeGuards } from './rules/stadiumFinance';
 export interface AdvanceOptions {
   store: StateStore<WorldState>;
   slot?: string;
@@ -28,6 +29,7 @@ function prepare(s: WorldState) {
     today = getCareerAbsoluteDay(s);
   const rest = COMPETITION_CALENDAR[currentCW - 1]?.week === null;
   for (let c of Object.values(s.clubs)) {
+    c = s.clubs[c.id] = applyDebtModeGuards(c).club;
     if (date.day === 1) {
       if (dayIndex || season > 1) {
         const entry = {
@@ -53,6 +55,12 @@ function prepare(s: WorldState) {
       a.staffExpenses += m.totalStaffWages;
       a.stadiumExpenses += m.stadiumMaintenance;
       a.otherExpenses += m.academyBase + m.academyPlayers + m.adminUtilities + m.insurance + m.payrollTax;
+      c = s.clubs[c.id] = applyDebtModeGuards(c).club;
+      if (dayIndex === 0) {
+        const camp = calculateCampCost(getClubStars(c.reputation), c.opexPolicies.preSeasonCampTier);
+        c.cash -= camp;
+        c.currentMonthAccrued.campExpenses += camp;
+      }
     }
     for (const id of [...c.squadIds, ...c.academyIds]) {
       const p = s.players[id]!;
