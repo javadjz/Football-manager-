@@ -1,3 +1,5 @@
+import { useState } from 'react';
+import { AcademyScreen } from './AcademyScreen';
 import { dayIndexToUtcDate, COMPETITION_CALENDAR } from '@/engine/calendar';
 import { getAcademyPromotionQueue } from '@/engine/rules/scoutingAcademy';
 import { countSquadGoalkeepers } from '@/engine/rules/squadGuards';
@@ -31,6 +33,8 @@ export interface DashboardScreenProps {
 export function DashboardScreen({ store = gameStore, navigate, onAcademyQueue }: DashboardScreenProps) {
   const { world, busy, navigationBlocked, paused, deferred, actions } = useGameStore(store),
     fa = getLocale() === 'fa';
+  const [resolveQueue,setResolveQueue]=useState(false);
+  if(resolveQueue)return <AcademyScreen store={store} initialQueue onBack={()=>setResolveQueue(false)}/>;
   if (!world) return <EmptyState title={fa ? 'بازی فعال نیست' : 'No active career'} />;
   const c = world.clubs[world.playerClubId]!,
     date = dayIndexToUtcDate(world.calendar.utcYear, world.calendar.dayIndex);
@@ -47,7 +51,7 @@ export function DashboardScreen({ store = gameStore, navigate, onAcademyQueue }:
       ? [
           {
             label: (fa ? 'آکادمی ۲۱ سال' : 'Academy 21+') + ' · ' + youth.length,
-            action: onAcademyQueue ?? (() => navigate?.('club')),
+            action: onAcademyQueue ?? (() => setResolveQueue(true)),
           },
         ]
       : []),
@@ -55,11 +59,11 @@ export function DashboardScreen({ store = gameStore, navigate, onAcademyQueue }:
       ? [
           {
             label: (fa ? 'تعداد بازیکنان' : 'Squad size') + ' · ' + c.squadIds.length,
-            action: () => navigate?.('squad'),
+            action: () => setResolveQueue(true),
           },
         ]
       : []),
-    ...(gks < 3 ? [{ label: 'GK · ' + gks + '/3', action: () => navigate?.('squad') }] : []),
+    ...(gks < 3 ? [{ label: 'GK · ' + gks + '/3', action: () => setResolveQueue(true) }] : []),
   ];
   const alerts = (world.inbox ?? []).filter((a) => !a.read);
   const advance = async () => {

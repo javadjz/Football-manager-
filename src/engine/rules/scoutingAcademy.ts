@@ -76,16 +76,16 @@ export function getAcademyPromotionQueue(club: Club,players: Readonly<Record<str
 }
 export function resolveAcademyDecision(state: WorldState,clubId:string,playerId:string,decision:'promote'|'release'): WorldState {
   const club=state.clubs[clubId],player=state.players[playerId];
-  if(!club||!player||!club.academyIds.includes(playerId)||player.age<21)throw new Error('Player is not in mandatory academy queue');
+  if(!club||!player||!club.academyIds.includes(playerId)||player.age<16)throw new Error('Player is not in academy');
   const academyIds=club.academyIds.filter(id=>id!==playerId);
   if(decision==='promote'){
     const crisis=player.primaryPosition==='GK'&&countSquadGoalkeepers(club,state.players)<MIN_GOALKEEPERS;
     if(club.squadIds.length>=SQUAD_MAX||((club.cash<0||club.debtSeasons>0)&&!crisis))throw new Error('Promotion blocked by squad cap or debt');
     const promoted=markRecentlySigned({...player,clubId},getCareerAbsoluteDay(state));
-    return {...state,clubs:{...state.clubs,[clubId]:{...club,academyIds,squadIds:[...club.squadIds,playerId]}},players:{...state.players,[playerId]:promoted}};
+    return {...state,academyQueue:state.academyQueue?.filter(id=>id!==playerId),clubs:{...state.clubs,[clubId]:{...club,academyIds,squadIds:[...club.squadIds,playerId]}},players:{...state.players,[playerId]:promoted}};
   }
   const entry={playerId,releasedDayIndex:state.calendar.dayIndex,releasedSeason:state.calendar.season};
-  return {...state,clubs:{...state.clubs,[clubId]:{...club,academyIds}},players:{...state.players,[playerId]:{...player,clubId:null}},
+  return {...state,academyQueue:state.academyQueue?.filter(id=>id!==playerId),clubs:{...state.clubs,[clubId]:{...club,academyIds}},players:{...state.players,[playerId]:{...player,clubId:null}},
     freeAgentIds:[...state.freeAgentIds,playerId],freeAgents:{...state.freeAgents,[playerId]:entry}};
 }
 
