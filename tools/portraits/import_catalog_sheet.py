@@ -20,6 +20,30 @@ def crop_sprite(image):
         raise ValueError("Sprite too small")
     return image.crop(box)
 
+def split_gutters(alpha, count, axis):
+    """Choose real transparent gutters near each nominal grid boundary.
+
+    Generators may shift sprites a few pixels off the nominal grid. Refuse
+    sheets without a clear gutter instead of silently assigning cut fragments
+    to the next catalog cell.
+    """
+    length = alpha.width if axis == "x" else alpha.height
+    mask = alpha.point(lambda a: 255 if a >= 160 else 0)
+    cuts = [0]
+    for i in range(1, count):
+        expected = round(i * length / count)
+        radius = max(1, round(length / count * .20))
+        candidates = []
+        for pos in range(max(1, expected-radius), min(length-1, expected+radius)+1):
+            strip = (pos-1, 0, pos+1, mask.height) if axis == "x" else (0, pos-1, mask.width, pos+1)
+            if mask.crop(strip).getbbox() is None:
+                candidates.append(pos)
+        if not candidates:
+            raise ValueError(f"No transparent {axis} gutter near boundary {i}")
+        cuts.append(min(candidates, key=lambda pos: abs(pos-expected)))
+    return cuts + [length]
+
+
 def pack(sheet_id, source):
     spec=json.loads((CAT/"specification.json").read_text())
     sheet=next((s for g in spec["groups"] for s in g["sheets"] if s["id"]==sheet_id),None)
@@ -31,9 +55,14 @@ def pack(sheet_id, source):
         raise ValueError("Sheet has no transparent region")
     atlas=Image.new("RGBA",(SIZE*5,SIZE*2))
     bounds={}
+    row_cuts = split_gutters(image.getchannel("A"), 2, "y")
+    column_cuts = [
+        split_gutters(image.crop((0, row_cuts[r], image.width, row_cuts[r+1])).getchannel("A"), 5, "x")
+        for r in range(2)
+    ]
     for i,cell in enumerate(sheet["cells"]):
         col,row=i%5,i//5
-        raw=image.crop((round(col*image.width/5),round(row*image.height/2),round((col+1)*image.width/5),round((row+1)*image.height/2)))
+        raw=image.crop((column_cuts[row][col],row_cuts[row],column_cuts[row][col+1],row_cuts[row+1]))
         sprite=crop_sprite(raw)
         sprite.thumbnail((SIZE-4,SIZE-4),Image.Resampling.LANCZOS)
         x=col*SIZE+(SIZE-sprite.width)//2

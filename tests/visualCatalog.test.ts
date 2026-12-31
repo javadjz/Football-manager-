@@ -30,3 +30,31 @@ it('composes a complete deterministic portrait from installed approved sprites f
     expect(createVisualIdentity({...player,portrait:{...player.portrait,portraitType:'real'}},installedCatalogIds)).toBeUndefined();
   }
 });
+
+it('registers the three newly rendered owner sheets as all ten exact cell IDs',()=>{
+  for(const sheetId of ['HAIR_02','EXPR_02','JERSEY_SS_02']){
+    const sheet=config.groups.flatMap(group=>group.sheets).find(s=>s.id===sheetId)!;
+    expect(sheet.cells).toHaveLength(10);
+    for(const id of sheet.cells)expect(installedCatalogIds.has(id),id).toBe(true);
+  }
+  expect(installedCatalogIds.size).toBeGreaterThanOrEqual(170);
+});
+
+it('uses the new catalog hair and expressions in generated prospects without changing identity on aging',()=>{
+  const seen=new Set<string>();
+  for(const country of countries){
+    for(let i=0;i<8;i++){
+      const player:Pick<Player,'id'|'nationality'|'portrait'|'generation'|'age'|'primaryPosition'>={
+        id:'talent:'+country.countryId+':'+i,nationality:country.countryId,generation:1,age:17,primaryPosition:'ST',
+        portrait:{portraitType:'fictional',regionBucket:country.regionBucket as RegionBucket,isPortraitRevealed:true},
+      };
+      const colors={primary:'#219eb5',secondary:'#141414'};
+      const recipe=installedPortraitRecipe(player,colors)!;
+      expect(recipe[0]?.id).toBe('JERSEY_SS_02_01');
+      expect(installedPortraitRecipe({...player,age:27},colors)).toEqual(recipe);
+      for(const sprite of recipe)seen.add(sprite.id);
+    }
+  }
+  expect([...seen].some(id=>id.startsWith('HAIR_02_'))).toBe(true);
+  expect([...seen].some(id=>id.startsWith('EXPR_02_'))).toBe(true);
+});
